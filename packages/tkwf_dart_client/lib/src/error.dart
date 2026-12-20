@@ -187,7 +187,66 @@ num? parseRetryAfterSeconds({
 }
 
 DateTime _parseHttpDate(String raw) {
-  // IMF-fixdate: "Wed, 21 Oct 2015 07:28:00 GMT"
+  // IMF-fixdate: "Wed, 21 Oct 2015 07:28:00 GMT" (RFC 9110 preferred form).
+  final imf = RegExp(
+    r'^[A-Za-z]{3},\s+(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+'
+    r'(\d{2}):(\d{2}):(\d{2})\s+GMT$',
+  ).firstMatch(raw);
+  if (imf != null) {
+    return _buildHttpDate(
+      imf.group(3)!,
+      imf.group(2)!,
+      imf.group(1)!,
+      imf.group(4)!,
+      imf.group(5)!,
+      imf.group(6)!,
+    );
+  }
+  // Obsolete RFC 850 form: "Sunday, 06-Nov-94 08:49:37 GMT".
+  final rfc850 = RegExp(
+    r'^[A-Za-z]+,\s+(\d{1,2})-([A-Za-z]{3})-(\d{2})\s+'
+    r'(\d{2}):(\d{2}):(\d{2})\s+GMT$',
+  ).firstMatch(raw);
+  if (rfc850 != null) {
+    final twoDigitYear = int.parse(rfc850.group(3)!);
+    final year =
+        (twoDigitYear >= 70 ? 1900 + twoDigitYear : 2000 + twoDigitYear)
+            .toString();
+    return _buildHttpDate(
+      year,
+      rfc850.group(2)!,
+      rfc850.group(1)!,
+      rfc850.group(4)!,
+      rfc850.group(5)!,
+      rfc850.group(6)!,
+    );
+  }
+  // Obsolete asctime form: "Sun Nov  6 08:49:37 1994".
+  final asctime = RegExp(
+    r'^[A-Za-z]{3}\s+([A-Za-z]{3})\s+(\d{1,2})\s+'
+    r'(\d{2}):(\d{2}):(\d{2})\s+(\d{4})$',
+  ).firstMatch(raw);
+  if (asctime != null) {
+    return _buildHttpDate(
+      asctime.group(6)!,
+      asctime.group(1)!,
+      asctime.group(2)!,
+      asctime.group(3)!,
+      asctime.group(4)!,
+      asctime.group(5)!,
+    );
+  }
+  throw const FormatException('Invalid HTTP-date');
+}
+
+DateTime _buildHttpDate(
+  String yearText,
+  String monthText,
+  String dayText,
+  String hourText,
+  String minuteText,
+  String secondText,
+) {
   const months = {
     'Jan': 1,
     'Feb': 2,
@@ -202,40 +261,43 @@ DateTime _parseHttpDate(String raw) {
     'Nov': 11,
     'Dec': 12,
   };
-  final match = RegExp(
-    r'^[A-Za-z]{3},\s+(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+'
-    r'(\d{2}):(\d{2}):(\d{2})\s+GMT$',
-  ).firstMatch(raw);
-  if (match == null) throw const FormatException('Invalid HTTP-date');
-  final day = int.parse(match.group(1)!);
-  final month = months[match.group(2)!];
+  final month = months[monthText];
   if (month == null) throw const FormatException('Invalid HTTP-date month');
-  final year = int.parse(match.group(3)!);
-  final hour = int.parse(match.group(4)!);
-  final minute = int.parse(match.group(5)!);
-  final second = int.parse(match.group(6)!);
-  return DateTime.utc(year, month, day, hour, minute, second);
+  return DateTime.utc(
+    int.parse(yearText),
+    month,
+    int.parse(dayText),
+    int.parse(hourText),
+    int.parse(minuteText),
+    int.parse(secondText),
+  );
 }
 
 /// Canonical error code constants (server 16 from `error-codes.json` + client-only codes).
 class TkwfErrorCodes {
-  // Server codes (single source: framework ErrorCodeMetadata → error-codes.json).
-  static const String authRequired = 'AUTH_REQUIRED';
-  static const String authFailed = 'AUTH_FAILED';
-  static const String forbidden = 'FORBIDDEN';
-  static const String notFound = 'NOT_FOUND';
-  static const String validationError = 'VALIDATION_ERROR';
-  static const String conflict = 'CONFLICT';
-  static const String domainError = 'DOMAIN_ERROR';
-  static const String internalError = 'INTERNAL_ERROR';
-  static const String networkError = 'NETWORK_ERROR';
-  static const String domainInitError = 'DOMAIN_INIT_ERROR';
-  static const String systemSetupRequired = 'SYSTEM_SETUP_REQUIRED';
-  static const String infrastructureOffline = 'INFRASTRUCTURE_OFFLINE';
-  static const String rateLimited = 'RATE_LIMITED';
-  static const String invalidCredentials = 'INVALID_CREDENTIALS';
-  static const String serviceNotConfigured = 'SERVICE_NOT_CONFIGURED';
-  static const String upstreamServiceError = 'UPSTREAM_SERVICE_ERROR';
+  // Server codes: alias generated constants (single source: framework
+  // ErrorCodeMetadata → error-codes.json → server_error_codes.g.dart).
+  static const String authRequired = TkwfServerErrorCodes.authRequired;
+  static const String authFailed = TkwfServerErrorCodes.authFailed;
+  static const String forbidden = TkwfServerErrorCodes.forbidden;
+  static const String notFound = TkwfServerErrorCodes.notFound;
+  static const String validationError = TkwfServerErrorCodes.validationError;
+  static const String conflict = TkwfServerErrorCodes.conflict;
+  static const String domainError = TkwfServerErrorCodes.domainError;
+  static const String internalError = TkwfServerErrorCodes.internalError;
+  static const String networkError = TkwfServerErrorCodes.networkError;
+  static const String domainInitError = TkwfServerErrorCodes.domainInitError;
+  static const String systemSetupRequired =
+      TkwfServerErrorCodes.systemSetupRequired;
+  static const String infrastructureOffline =
+      TkwfServerErrorCodes.infrastructureOffline;
+  static const String rateLimited = TkwfServerErrorCodes.rateLimited;
+  static const String invalidCredentials =
+      TkwfServerErrorCodes.invalidCredentials;
+  static const String serviceNotConfigured =
+      TkwfServerErrorCodes.serviceNotConfigured;
+  static const String upstreamServiceError =
+      TkwfServerErrorCodes.upstreamServiceError;
 
   // Client-only codes.
   static const String authExpired = 'AUTH_EXPIRED';

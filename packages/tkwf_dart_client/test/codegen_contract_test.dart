@@ -559,6 +559,66 @@ void main() {
       }
     }, timeout: const Timeout(Duration(minutes: 2)));
 
+    test('generated contract compiles in a consumer package (path dependency)',
+        () async {
+      for (final entry in rendered.entries) {
+        expect(entry.value, isNot(contains('../src/')), reason: entry.key);
+      }
+      final packageRoot = findPackageRoot();
+      final consumer =
+          Directory.systemTemp.createTempSync('tkwf_dart_consumer_');
+      try {
+        final contractDir = Directory(
+          '${consumer.path}${Platform.pathSeparator}lib'
+          '${Platform.pathSeparator}contract',
+        )..createSync(recursive: true);
+        _writeRendered(contractDir, rendered);
+        final pubspecPath = packageRoot.path.replaceAll(r'\', '/');
+        File('${consumer.path}${Platform.pathSeparator}pubspec.yaml')
+            .writeAsStringSync(
+          'name: tkwf_dart_consumer_test\n'
+          'environment:\n'
+          '  sdk: ">=3.5.0 <4.0.0"\n'
+          'dependencies:\n'
+          '  tkwf_dart_client:\n'
+          '    path: $pubspecPath\n',
+        );
+        File('${consumer.path}${Platform.pathSeparator}lib'
+                '${Platform.pathSeparator}main.dart')
+            .writeAsStringSync(
+          "import 'package:tkwf_dart_consumer_test/contract/tkwf_contract.g.dart';\n"
+          '\n'
+          'void main() {\n'
+          '  print(tkwfContracts);\n'
+          '}\n',
+        );
+        final pubGet = await Process.run(
+          Platform.resolvedExecutable,
+          const <String>['pub', 'get', '--offline'],
+          workingDirectory: consumer.path,
+          stdoutEncoding: utf8,
+          stderrEncoding: utf8,
+        );
+        expect(pubGet.exitCode, 0, reason: _cliOutput(pubGet));
+        final analyze = await Process.run(
+          Platform.resolvedExecutable,
+          const <String>['analyze', '--no-fatal-warnings', 'lib'],
+          workingDirectory: consumer.path,
+          stdoutEncoding: utf8,
+          stderrEncoding: utf8,
+        );
+        final output = _cliOutput(analyze);
+        expect(analyze.exitCode, 0, reason: output);
+        expect(
+          RegExp(r'\berror\b\s*[-•]').hasMatch(output),
+          isFalse,
+          reason: output,
+        );
+      } finally {
+        if (consumer.existsSync()) consumer.deleteSync(recursive: true);
+      }
+    }, timeout: const Timeout(Duration(minutes: 2)));
+
     test('real DMP CLI --check passes and fails on manifest tamper', () async {
       final tmp = Directory.systemTemp.createTempSync('tkwf_codegen_dmp_');
       try {

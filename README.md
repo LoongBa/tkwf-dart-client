@@ -45,11 +45,17 @@ in `tkwf-tsclient` (`tkwf-contract extract`) and renders the Dart contract files
 dart run tkwf_dart_client:codegen --ir .TKWF/merchant/contract.ir.json --out lib/contract --check
 ```
 
-Error code constants are generated from `contracts/error-codes.json`:
+Error code constants are generated from `contracts/error-codes.json` **inside this
+SDK repository only** (consumers do not run this step; the checked-in constants ship
+with the package):
 
 ```powershell
 dart run tkwf_dart_client:codegen error-codes --input contracts/error-codes.json --out lib/src/generated/server_error_codes.g.dart --check
 ```
+
+Generated contract files import the SDK via
+`package:tkwf_dart_client/tkwf_dart_client.dart`, so they compile in any consuming
+package (the codegen contract tests include a path-dependency consumer package).
 
 `--check` compares the rendered output byte-for-byte (including CRLF drift) and fails
 on missing, drifted, or unexpected `.g.dart` / `contract-manifest.json` files.

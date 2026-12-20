@@ -292,6 +292,22 @@ void main() {
       );
       expect(
         parseRetryAfterSeconds(
+          retryAfterHeader: 'Wednesday, 21-Oct-15 07:28:00 GMT',
+          now: () => now,
+        ),
+        15,
+        reason: 'obsolete RFC 850 HTTP-date (matches ts-client Date.parse)',
+      );
+      expect(
+        parseRetryAfterSeconds(
+          retryAfterHeader: 'Wed Oct 21 07:28:00 2015',
+          now: () => now,
+        ),
+        15,
+        reason: 'obsolete asctime HTTP-date (matches ts-client Date.parse)',
+      );
+      expect(
+        parseRetryAfterSeconds(
           retryAfterHeader: 'Wed, 21 Oct 2015 07:28:00 GMT',
           now: () => DateTime.utc(2015, 10, 21, 7, 30),
         ),
@@ -340,6 +356,32 @@ void main() {
       expect(TkwfErrorCodes.all, contains(TkwfErrorCodes.invalidArgument));
       expect(TkwfErrorCodes.all, contains(TkwfErrorCodes.jwtSessionInvalid));
       expect(TkwfErrorCodes.all.toSet().length, TkwfErrorCodes.all.length);
+    });
+
+    test('TkwfErrorCodes server constants alias generated constants', () {
+      expect(TkwfErrorCodes.authRequired, TkwfServerErrorCodes.authRequired);
+      expect(TkwfErrorCodes.authFailed, TkwfServerErrorCodes.authFailed);
+      expect(TkwfErrorCodes.forbidden, TkwfServerErrorCodes.forbidden);
+      expect(TkwfErrorCodes.notFound, TkwfServerErrorCodes.notFound);
+      expect(
+          TkwfErrorCodes.validationError, TkwfServerErrorCodes.validationError);
+      expect(TkwfErrorCodes.conflict, TkwfServerErrorCodes.conflict);
+      expect(TkwfErrorCodes.domainError, TkwfServerErrorCodes.domainError);
+      expect(TkwfErrorCodes.internalError, TkwfServerErrorCodes.internalError);
+      expect(TkwfErrorCodes.networkError, TkwfServerErrorCodes.networkError);
+      expect(
+          TkwfErrorCodes.domainInitError, TkwfServerErrorCodes.domainInitError);
+      expect(TkwfErrorCodes.systemSetupRequired,
+          TkwfServerErrorCodes.systemSetupRequired);
+      expect(TkwfErrorCodes.infrastructureOffline,
+          TkwfServerErrorCodes.infrastructureOffline);
+      expect(TkwfErrorCodes.rateLimited, TkwfServerErrorCodes.rateLimited);
+      expect(TkwfErrorCodes.invalidCredentials,
+          TkwfServerErrorCodes.invalidCredentials);
+      expect(TkwfErrorCodes.serviceNotConfigured,
+          TkwfServerErrorCodes.serviceNotConfigured);
+      expect(TkwfErrorCodes.upstreamServiceError,
+          TkwfServerErrorCodes.upstreamServiceError);
     });
 
     test(

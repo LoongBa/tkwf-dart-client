@@ -15,6 +15,11 @@ import 'naming.dart';
 const Set<String> _skipTypes = {'Mutation', 'Query', 'Subscription'};
 const Set<String> _skipMethods = {'toDto', 'toEntity', 'applyToEntity'};
 
+/// Generated files live in the consumer's `lib/contract/`; they must import
+/// the SDK through its published library (package URI), never via `../src/`.
+const String _runtimeImport =
+    "import 'package:tkwf_dart_client/tkwf_dart_client.dart';";
+
 final RegExp _identifierPattern = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
 final RegExp _decodeEncodePattern =
     RegExp(r'\btkwf(?:Decode|Encode)[A-Za-z]*\b');
@@ -695,7 +700,7 @@ String _renderModels(_EmitPlan plan) {
   final body = bodyLines.join('\n');
   final imports = <String>[];
   if (_decodeEncodePattern.hasMatch(body)) {
-    imports.add("import '../src/decode.dart';");
+    imports.add(_runtimeImport);
   }
   final identifiers = _identifiersOf(body);
   final usesEnum = ir.enums.any(
@@ -722,7 +727,7 @@ String _renderOperations(_EmitPlan plan) {
     header,
     '// ignore_for_file: constant_identifier_names',
     '',
-    "import '../src/request.dart';",
+    _runtimeImport,
     '',
     '/// Compile-time operation metadata (field/kind/selection/variableTypes).',
     'class TkwfOperations {',
@@ -838,13 +843,7 @@ String _renderServices(_EmitPlan plan) {
   }
   final body = bodyLines.join('\n');
   final identifiers = _identifiersOf(body);
-  final imports = <String>[
-    "import '../src/cancel.dart';",
-    "import '../src/contracts.dart';",
-  ];
-  if (_decodeEncodePattern.hasMatch(body)) {
-    imports.add("import '../src/decode.dart';");
-  }
+  final imports = <String>[_runtimeImport];
   if (ir.enums.any(
     (e) => identifiers.contains(plan._typeNaming.dartName(e.name)),
   )) {
@@ -1091,13 +1090,7 @@ String _renderQueryBuilders(_EmitPlan plan) {
 
   final body = bodyLines.join('\n');
   final identifiers = _identifiersOf(body);
-  final imports = <String>[
-    "import '../src/cancel.dart';",
-    "import '../src/contracts.dart';",
-    "import '../src/decode.dart';",
-    "import '../src/query_builder_base.dart';",
-    "import '../src/query_builder_types.dart';",
-  ];
+  final imports = <String>[_runtimeImport];
   if (ir.enums.any(
     (e) => identifiers.contains(plan._typeNaming.dartName(e.name)),
   )) {
@@ -1121,10 +1114,7 @@ String _renderQueryBuilders(_EmitPlan plan) {
 String _renderRegistry(_EmitPlan plan) {
   final ir = plan.ir;
   final header = _header(ir);
-  final imports = <String>[
-    "import '../src/contracts.dart';",
-    "import '../src/error.dart';",
-  ];
+  final imports = <String>[_runtimeImport];
   if (plan._sortedEntities.isNotEmpty) {
     imports.add("import 'models.g.dart';");
     imports.add("import 'query_builders.g.dart';");
