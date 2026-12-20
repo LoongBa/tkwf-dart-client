@@ -402,7 +402,11 @@ abstract class BaseHttpTransport extends TkwfTransport {
     RequestContext ctx,
     bool retryMutations,
   ) {
-    if (err.code == TkwfErrorCodes.rateLimited) return false;
+    if (err.code == TkwfErrorCodes.rateLimited ||
+        err.code == TkwfErrorCodes.invalidArgument ||
+        err.code == TkwfErrorCodes.cancelled) {
+      return false;
+    }
     if (ctx.type == TkwfOperationKind.query) return true;
     if (!retryMutations) return false;
     final vars = ctx.variables ?? const <String, dynamic>{};

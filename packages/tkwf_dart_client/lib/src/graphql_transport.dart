@@ -34,21 +34,7 @@ class GraphQLTransport extends BaseHttpTransport
     final document =
         '${request.kind.name}$varDecl { ${request.field}$varPass$sel }';
 
-    final sessionKey = request.sessionKey ?? '';
-    final bearerToken = request.bearerToken ?? '';
-    if (sessionKey.trim().isNotEmpty && bearerToken.trim().isNotEmpty) {
-      throw DomainClientError(
-        'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
-        TkwfErrorCodes.invalidArgument,
-      );
-    }
-    final headers = <String, String>{'Content-Type': 'application/json'};
-    if (sessionKey.isNotEmpty) {
-      headers['X-Session-Key'] = sessionKey;
-    }
-    if (bearerToken.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $bearerToken';
-    }
+    final headers = _authHeaders(request.sessionKey, request.bearerToken);
 
     final timestamp = DateTime.now().toUtc().toIso8601String();
     final ctx = RequestContext(
@@ -138,22 +124,7 @@ class GraphQLTransport extends BaseHttpTransport
     String? bearerToken,
     TkwfCancelToken? cancel,
   }) {
-    final effectiveSessionKey = sessionKey ?? '';
-    final effectiveBearerToken = bearerToken ?? '';
-    if (effectiveSessionKey.trim().isNotEmpty &&
-        effectiveBearerToken.trim().isNotEmpty) {
-      throw DomainClientError(
-        'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
-        TkwfErrorCodes.invalidArgument,
-      );
-    }
-    final headers = <String, String>{'Content-Type': 'application/json'};
-    if (effectiveSessionKey.isNotEmpty) {
-      headers['X-Session-Key'] = effectiveSessionKey;
-    }
-    if (effectiveBearerToken.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $effectiveBearerToken';
-    }
+    final headers = _authHeaders(sessionKey, bearerToken);
     final timestamp = DateTime.now().toUtc().toIso8601String();
     final ctx = RequestContext(
       field: 'raw',
@@ -171,6 +142,44 @@ class GraphQLTransport extends BaseHttpTransport
       ctx,
     );
   }
+}
+
+/// Builds authentication headers using trimmed credentials.
+///
+/// Whitespace-only credentials and supplying both `X-Session-Key` and
+/// `Authorization: Bearer` fail loud as `INVALID_ARGUMENT` before any HTTP call.
+Map<String, String> _authHeaders(
+    String? rawSessionKey, String? rawBearerToken) {
+  final rawSession = rawSessionKey ?? '';
+  final rawBearer = rawBearerToken ?? '';
+  final sessionKey = rawSession.trim();
+  final bearerToken = rawBearer.trim();
+  if (rawSession.isNotEmpty && sessionKey.isEmpty) {
+    throw DomainClientError(
+      'X-Session-Key 凭据不能为空白。',
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+  if (rawBearer.isNotEmpty && bearerToken.isEmpty) {
+    throw DomainClientError(
+      'Authorization Bearer 凭据不能为空白。',
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+  if (sessionKey.isNotEmpty && bearerToken.isNotEmpty) {
+    throw DomainClientError(
+      'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+  final headers = <String, String>{'Content-Type': 'application/json'};
+  if (sessionKey.isNotEmpty) {
+    headers['X-Session-Key'] = sessionKey;
+  }
+  if (bearerToken.isNotEmpty) {
+    headers['Authorization'] = 'Bearer $bearerToken';
+  }
+  return headers;
 }
 
 /// Resolves one GraphQL variable declaration type.
@@ -205,6 +214,13 @@ String _resolveVariableType(
         throw DomainClientError(
           'Cannot infer GraphQL type for list variable "\$$name" containing '
           '${item == null ? 'null' : 'object'} entries; provide variableTypes.',
+          TkwfErrorCodes.invalidArgument,
+        );
+      }
+      if (item is List) {
+        throw DomainClientError(
+          'Cannot infer GraphQL type for nested list variable "\$$name"; '
+          'provide variableTypes.',
           TkwfErrorCodes.invalidArgument,
         );
       }

@@ -229,27 +229,37 @@ class TkwfHost implements TkwfContextDelegate, TkwfHostBridge {
     _emitState();
     try {
       final raw = await _storage.read(storageKey);
-      if (raw != null && raw.isNotEmpty) {
-        try {
-          final session = TkwfSession.fromJsonString(raw);
-          if (session != null) {
-            _facade.applyRestoredSession(session);
-          } else {
-            // Valid JSON that carries no usable session (e.g. `{}` or an empty
-            // accessToken): clear the stale key and report like corrupted JSON.
-            await _storage.delete(storageKey);
-            _reportDiagnostic(DomainClientError(
-              'Stored session JSON has no usable session and was cleared.',
-              TkwfErrorCodes.unknown,
-            ));
-          }
-        } on FormatException catch (err) {
+      if (raw != null) {
+        if (raw.trim().isEmpty) {
+          // N-6: empty/whitespace stored values are stale too — clear the key
+          // and report once instead of re-reading them on every cold start.
           await _storage.delete(storageKey);
           _reportDiagnostic(DomainClientError(
-            'Stored session is corrupted and was cleared.',
+            'Stored session is empty or has no usable session and was cleared.',
             TkwfErrorCodes.unknown,
-            cause: err,
           ));
+        } else {
+          try {
+            final session = TkwfSession.fromJsonString(raw);
+            if (session != null) {
+              _facade.applyRestoredSession(session);
+            } else {
+              // Valid JSON that carries no usable session (e.g. `{}` or an empty
+              // accessToken): clear the stale key and report like corrupted JSON.
+              await _storage.delete(storageKey);
+              _reportDiagnostic(DomainClientError(
+                'Stored session JSON has no usable session and was cleared.',
+                TkwfErrorCodes.unknown,
+              ));
+            }
+          } on FormatException catch (err) {
+            await _storage.delete(storageKey);
+            _reportDiagnostic(DomainClientError(
+              'Stored session is corrupted and was cleared.',
+              TkwfErrorCodes.unknown,
+              cause: err,
+            ));
+          }
         }
       }
     } catch (err) {

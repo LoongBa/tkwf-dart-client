@@ -224,6 +224,17 @@ void main() {
               sessionKey: 'sk',
               bearerToken: 'jwt',
             ),
+        // N-3: whitespace-only credentials fail loud instead of slipping past
+        // the trim-based mutex check and emitting a blank header.
+        () => transport.execute(const TkwfRequest(
+              field: 'me',
+              kind: TkwfOperationKind.query,
+              sessionKey: '   ',
+            )),
+        () => transport.executeRawGraphQL(
+              'query { me }',
+              bearerToken: '  ',
+            ),
       ]) {
         await expectLater(
           Future<Object?>.sync(call),
@@ -251,6 +262,17 @@ void main() {
         {
           'items': [
             {'a': 1}
+          ]
+        },
+        // N-4: nested lists require explicit variableTypes (no heuristic shape).
+        {
+          'nested': [
+            [1]
+          ]
+        },
+        {
+          'nestedNull': [
+            [null]
           ]
         },
       ];
@@ -293,7 +315,13 @@ void main() {
         var calls = 0;
         final transport = GraphQLTransport(TransportOptions(
           url: url,
-          retry: const TkwfRetryConfig(maxAttempts: 3, baseDelaySeconds: 0),
+          // N-2: even when misconfigured retryOn lists non-transient codes,
+          // INVALID_ARGUMENT endpoint errors never retry.
+          retry: const TkwfRetryConfig(
+            maxAttempts: 3,
+            baseDelaySeconds: 0,
+            retryOn: ['INVALID_ARGUMENT', 'CANCELLED'],
+          ),
           httpClient: MockClient((_) async {
             calls++;
             return _jsonResponse({'data': {}});
@@ -931,6 +959,20 @@ void main() {
           isTrue);
       expect(
           BaseHttpTransport.isOperationRetryable(rateLimited, queryCtx, false),
+          isFalse);
+      // N-2: non-transient client errors never retry even when retryOn lists them.
+      final invalidArgument =
+          DomainClientError('x', TkwfErrorCodes.invalidArgument);
+      final cancelled = DomainClientError('x', TkwfErrorCodes.cancelled);
+      expect(
+          BaseHttpTransport.isOperationRetryable(
+              invalidArgument, queryCtx, false),
+          isFalse);
+      expect(
+          BaseHttpTransport.isOperationRetryable(
+              invalidArgument, mutationCtx, true),
+          isFalse);
+      expect(BaseHttpTransport.isOperationRetryable(cancelled, queryCtx, false),
           isFalse);
       expect(
           BaseHttpTransport.isOperationRetryable(

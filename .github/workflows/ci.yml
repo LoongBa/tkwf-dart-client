@@ -47,3 +47,30 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Run tests
         run: flutter test
+
+  example-merchant-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/merchant_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Verify generated contract drift
+        run: >-
+          flutter pub run tkwf_dart_client:codegen
+          --ir ../../fixtures/dmp-merchant-contract.ir.json
+          --out lib/contract --check
+      - name: Check formatting (sources only; lib/contract is byte-gated)
+        run: >-
+          dart format --output=none --set-exit-if-changed
+          lib/main.dart lib/app.dart lib/pages lib/src tool test
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Run tests
+        run: flutter test

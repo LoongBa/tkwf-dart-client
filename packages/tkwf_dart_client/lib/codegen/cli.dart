@@ -148,21 +148,55 @@ int _runContract(List<String> args) {
     file.parent.createSync(recursive: true);
     file.writeAsStringSync(entry.value, flush: true);
   }
-  final stale = _listGeneratedFiles(outDir).difference(rendered.keys.toSet());
-  for (final relative in stale) {
+  final staleCandidates =
+      _listGeneratedFiles(outDir).difference(rendered.keys.toSet());
+  final stale = <String>[];
+  final foreign = <String>[];
+  for (final relative in staleCandidates) {
     final path = relative.replaceAll('/', Platform.pathSeparator);
     final file = File('${outDir.path}${Platform.pathSeparator}$path');
-    if (file.existsSync()) file.deleteSync();
+    if (!file.existsSync()) continue;
+    if (_isOwnedCodegenArtifact(file)) {
+      file.deleteSync();
+      stale.add(relative);
+    } else {
+      foreign.add(relative);
+    }
   }
   if (stale.isNotEmpty) {
     stdout.writeln(
       'tkwf_dart_codegen: 已清理过期生成物 ${stale.join('、')}',
     );
   }
+  if (foreign.isNotEmpty) {
+    stderr.writeln(
+      '[tkwf_dart_codegen] 保留非本生成器生成的文件（未删除）：'
+      '${foreign.join('、')}；请手工清理或确认 --out 未误指目录',
+    );
+    return 1;
+  }
   stdout.writeln(
     'tkwf_dart_codegen: 已生成 ${rendered.length} 个契约文件到 ${outDir.path}',
   );
   return 0;
+}
+
+/// Whether [file] carries this generator's ownership marker in its prefix.
+///
+/// Stale cleanup may delete only artifacts emitted by `tkwf_dart_codegen`;
+/// unrelated `*.g.dart` files under a mis-pointed `--out` must never be removed.
+bool _isOwnedCodegenArtifact(File file) {
+  RandomAccessFile? handle;
+  try {
+    handle = file.openSync();
+    final head = utf8.decode(handle.readSync(512), allowMalformed: true);
+    return head.contains('generator=tkwf_dart_codegen') ||
+        head.contains('"generator": "tkwf_dart_codegen');
+  } catch (_) {
+    return false;
+  } finally {
+    handle?.closeSync();
+  }
 }
 
 /// Recursively lists generated artifacts (`*.g.dart` / `contract-manifest.json`)

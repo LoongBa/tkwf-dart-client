@@ -241,6 +241,9 @@ void main() {
     test('valid JSON without a usable session is cleared and reported (m-11)',
         () async {
       for (final raw in <String>[
+        // N-6: empty/whitespace storage values are stale and cleared too.
+        '',
+        '   ',
         '{}',
         '{"sessionKey":""}',
         jsonEncode({'externalSession': <String, Object?>{}}),
