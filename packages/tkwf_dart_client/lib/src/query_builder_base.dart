@@ -1,0 +1,356 @@
+import 'dart:convert';
+
+import 'cancel.dart';
+import 'contracts.dart';
+import 'error.dart';
+import 'query_builder_types.dart';
+
+class _SortEntry {
+  _SortEntry(this.field, this.desc);
+
+  final String field;
+  final bool desc;
+}
+
+/// Runtime base for generated `XxxQueryBuilder` classes.
+///
+/// One type parameter ([TEntity]) keeps `user.query<T>()` statically typed;
+/// generated per-entity extensions on `QueryBuilderBase<Xxx>` expose the
+/// strongly typed chain API (`where/orderBy/select/page/...`). The technical
+/// methods below are the implementation surface those extensions call.
+///
+/// Ports ts-client `QueryBuilderBase` semantics (filters, sort, cursor cache,
+/// invalidate rules, GraphQL compilation). `aggregate()`/`toAggregate()` and
+/// OR grouping are P2 and intentionally not stubbed.
+abstract class QueryBuilderBase<TEntity> {
+  QueryBuilderBase(
+    this.context, {
+    required this.resolverField,
+    required List<String> defaultFields,
+    required TEntity Function(Object? json) decodeEntity,
+  })  : _defaultFields = List.unmodifiable(defaultFields),
+        _decode = decodeEntity;
+
+  final TkwfContext context;
+  final String resolverField;
+  final List<String> _defaultFields;
+  final TEntity Function(Object? json) _decode;
+
+  final List<Map<String, dynamic>> _filters = [];
+  final List<_SortEntry> _sorts = [];
+  List<String> _fields = [];
+  int _page = 1;
+  int _pageSize = 100;
+  String? _afterCursor;
+  String? _latestCursor;
+  final Map<int, String> _cursorCache = {};
+
+  List<String> get defaultFields => _defaultFields;
+  int get pageNumber => _page;
+  int get pageSize => _pageSize;
+
+  /// Creates a fresh instance of the concrete builder (same context).
+  QueryBuilderBase<TEntity> newInstance();
+
+  // ── Technical state mutators (called by generated typed extensions) ──
+
+  void addPredicateFilter(Map<String, dynamic> filter) {
+    _filters.add(filter);
+    invalidateCursor();
+  }
+
+  void setSort(String field, {bool desc = false}) {
+    _sorts
+      ..clear()
+      ..add(_SortEntry(field, desc));
+    invalidateCursor();
+  }
+
+  void addSort(String field, {bool desc = false}) {
+    _sorts.add(_SortEntry(field, desc));
+    invalidateCursor();
+  }
+
+  void applyOrderByField(String field, String direction) {
+    setSort(field, desc: _parseDirection(direction));
+  }
+
+  void applyThenByField(String field, String direction) {
+    addSort(field, desc: _parseDirection(direction));
+  }
+
+  static bool _parseDirection(String direction) {
+    final upper = direction.toUpperCase();
+    if (upper == 'ASC') return false;
+    if (upper == 'DESC') return true;
+    throw DomainClientError(
+      "QueryBuilder: invalid sort direction '$direction' (expected ASC or DESC).",
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+
+  void setSelectedFields(Iterable<String> names) {
+    _fields = names.toList();
+    invalidateCursor();
+  }
+
+  void applyPage(int page, [int pageSize = 20]) {
+    final normalizedPage = page < 1 ? 1 : page;
+    final normalizedPageSize =
+        pageSize < 1 ? 1 : (pageSize > 100 ? 100 : pageSize);
+    if (normalizedPage > 1) {
+      final cursor = _cursorCache[normalizedPage - 1];
+      if (cursor == null || cursor.isEmpty) {
+        throw DomainClientError(
+          'page($normalizedPage) 缺少前序页游标：请按顺序调用 nextPage()/prevPage()，或改用 offset 分页（skip/take）随机跳页。',
+          TkwfErrorCodes.invalidArgument,
+        );
+      }
+      _afterCursor = cursor;
+    } else {
+      _afterCursor = null;
+    }
+    _page = normalizedPage;
+    _pageSize = normalizedPageSize;
+  }
+
+  void applyTake(int count) {
+    _pageSize = count < 1 ? 1 : (count > 100 ? 100 : count);
+  }
+
+  void advancePage([int? pageSize]) {
+    _page++;
+    if (pageSize != null && pageSize != 0) {
+      _pageSize = pageSize < 1 ? 1 : (pageSize > 100 ? 100 : pageSize);
+    }
+    _afterCursor = _latestCursor;
+  }
+
+  void retreatPage([int? pageSize]) {
+    if (_page > 1) _page--;
+    if (pageSize != null && pageSize != 0) {
+      _pageSize = pageSize < 1 ? 1 : (pageSize > 100 ? 100 : pageSize);
+    }
+    _afterCursor = (_page > 0 && _cursorCache.containsKey(_page - 1))
+        ? _cursorCache[_page - 1]
+        : null;
+  }
+
+  // ── Execution ──
+
+  Future<List<TEntity>> executeList([TkwfCancelToken? cancel]) async {
+    final result = await _executeAsync(cancel);
+    if (result == null) return [];
+    if (result is! Map) {
+      throw StateError(
+        "QueryBuilder: expected 'nodes' array in GraphQL response for '$resolverField'.",
+      );
+    }
+    final nodes = result['nodes'];
+    if (nodes is! List) {
+      throw StateError(
+        "QueryBuilder: expected 'nodes' array in GraphQL response for '$resolverField'.",
+      );
+    }
+    return nodes.map<TEntity>((node) => _decodeEntity(node)).toList();
+  }
+
+  Future<TkwfPagedResponse<TEntity>> executePage(
+      [TkwfCancelToken? cancel]) async {
+    final raw = await _executeAsync(cancel);
+    if (raw == null) {
+      throw StateError(
+        "QueryBuilder: GraphQL response missing resolver field '$resolverField'.",
+      );
+    }
+    if (raw is! Map) {
+      throw StateError(
+        "QueryBuilder: GraphQL response missing resolver field '$resolverField'.",
+      );
+    }
+    final rawNodes = raw['nodes'];
+    final List<TEntity>? nodes = rawNodes is List
+        ? rawNodes.map<TEntity>((n) => _decodeEntity(n)).toList()
+        : null;
+    final rawTotal = raw['totalCount'];
+    final result = TkwfPagedResponse<TEntity>(
+      nodes: nodes,
+      totalCount: rawTotal is num ? rawTotal.toInt() : 0,
+      pageNumber: _page,
+      pageSize: _pageSize,
+      pageInfo: raw['pageInfo'] == null
+          ? null
+          : TkwfPageInfoData.fromJson(raw['pageInfo']),
+    );
+    cacheCursor(result);
+    return result;
+  }
+
+  Future<int> executeCount([TkwfCancelToken? cancel]) async {
+    final query = compileGraphQLCountMode();
+    final body = await context.executeRawGraphQL(query, cancel: cancel);
+    final data = body['data'];
+    if (data is! Map || !data.containsKey(resolverField)) {
+      final available = data is Map ? data.keys.join(', ') : 'none';
+      throw StateError(
+        "QueryBuilder: GraphQL response missing resolver field '$resolverField'. Available fields: $available.",
+      );
+    }
+    final result = data[resolverField];
+    if (result is! Map) return 0;
+    final total = result['totalCount'];
+    return total is num ? total.toInt() : 0;
+  }
+
+  /// Deep-copies builder state; the returned builder is independent.
+  QueryBuilderBase<TEntity> cloneBuilder() {
+    final cloned = newInstance();
+    cloned._filters.addAll(_filters.map((f) => _deepCopyMap(f)));
+    cloned._sorts.addAll(_sorts.map((s) => _SortEntry(s.field, s.desc)));
+    cloned._fields = List<String>.from(_fields);
+    cloned._page = _page;
+    cloned._pageSize = _pageSize;
+    cloned._afterCursor = _afterCursor;
+    cloned._latestCursor = _latestCursor;
+    cloned._cursorCache.addAll(_cursorCache);
+    return cloned;
+  }
+
+  TEntity _decodeEntity(Object? node) {
+    try {
+      return _decode(node);
+    } on FormatException catch (err) {
+      throw DomainClientError(
+        'Invalid "$resolverField" entity: ${err.message}',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+    }
+  }
+
+  // ── Internals ──
+
+  Future<Object?> _executeAsync(TkwfCancelToken? cancel) async {
+    final query = compileGraphQL();
+    final body = await context.executeRawGraphQL(query, cancel: cancel);
+    final data = body['data'];
+    if (data is! Map || !data.containsKey(resolverField)) {
+      final available = data is Map ? data.keys.join(', ') : 'none';
+      throw StateError(
+        "QueryBuilder: GraphQL response missing resolver field '$resolverField'. Available fields: $available.",
+      );
+    }
+    return data[resolverField];
+  }
+
+  void cacheCursor(TkwfPagedResponse<TEntity> result) {
+    final endCursor = result.pageInfo?.endCursor;
+    if (endCursor != null && endCursor.isNotEmpty) {
+      _cursorCache[_page] = endCursor;
+      _latestCursor = endCursor;
+      _cursorCache.removeWhere((key, _) => key > _page);
+    }
+  }
+
+  void invalidateCursor() {
+    _cursorCache.clear();
+    _afterCursor = null;
+    _latestCursor = null;
+  }
+
+  // ── GraphQL compilation ──
+
+  String buildWhereClause() {
+    if (_filters.isEmpty) return '';
+    final conditions = _filters.map(toHCWhereCondition).toList();
+    return _filters.length == 1
+        ? ' where: ${conditions[0]}'
+        : ' where: { and: [${conditions.join(', ')}] }';
+  }
+
+  String buildOrderClause() {
+    if (_sorts.isEmpty) return '';
+    final entries = _sorts.map((s) => '${s.field}: ${s.desc ? 'DESC' : 'ASC'}');
+    return ' order: { ${entries.join(' ')} }';
+  }
+
+  static String toHCWhereCondition(Map<String, dynamic> condition) {
+    final parts = <String>[];
+    condition.forEach((key, value) {
+      if (value is Map) {
+        parts.add(
+            '$key: ${toHCWhereCondition(Map<String, dynamic>.from(value))}');
+      } else if (value is List) {
+        final items = value.map((v) {
+          if (v is Map) return toHCWhereCondition(Map<String, dynamic>.from(v));
+          return formatScalar(v);
+        }).join(', ');
+        parts.add('$key: [$items]');
+      } else {
+        parts.add('$key: ${formatScalar(value)}');
+      }
+    });
+    return '{ ${parts.join(', ')} }';
+  }
+
+  static String formatScalar(Object? value) {
+    if (value == null) return 'null';
+    if (value is String) return jsonEncode(value);
+    if (value is bool) return value ? 'true' : 'false';
+    if (value is num) {
+      if (!value.isFinite) {
+        throw ArgumentError(
+          'QueryBuilder: unsupported filter value $value. NaN, Infinity, and -0 are not valid GraphQL values.',
+        );
+      }
+      if (value == 0 && value.isNegative) {
+        throw ArgumentError(
+          'QueryBuilder: unsupported filter value $value. NaN, Infinity, and -0 are not valid GraphQL values.',
+        );
+      }
+      return value.toString();
+    }
+    if (value is DateTime) {
+      return jsonEncode(value.toUtc().toIso8601String());
+    }
+    return value.toString();
+  }
+
+  String compileGraphQL() {
+    final selected =
+        _fields.isNotEmpty ? _fields.join(' ') : _defaultFields.join(' ');
+    final whereClause = buildWhereClause();
+    final orderClause = buildOrderClause();
+    final afterClause = (_afterCursor != null && _afterCursor!.isNotEmpty)
+        ? ', after: "$_afterCursor"'
+        : '';
+    final pageInfo = (_cursorCache.isNotEmpty || _afterCursor != null)
+        ? ' pageInfo { endCursor hasNextPage }'
+        : '';
+    return 'query { $resolverField(first: $_pageSize$afterClause$whereClause$orderClause) '
+        '{ totalCount nodes { $selected }$pageInfo } }';
+  }
+
+  String compileGraphQLCountMode() {
+    final whereClause = buildWhereClause();
+    return 'query { $resolverField(first: 1$whereClause) { totalCount } }';
+  }
+
+  static Map<String, dynamic> _deepCopyMap(Map<String, dynamic> source) {
+    final out = <String, dynamic>{};
+    source.forEach((key, value) {
+      out[key] = _deepCopyValue(value);
+    });
+    return out;
+  }
+
+  static Object? _deepCopyValue(Object? value) {
+    if (value is Map) {
+      return _deepCopyMap(Map<String, dynamic>.from(value));
+    }
+    if (value is List) {
+      return value.map<Object?>((item) => _deepCopyValue(item)).toList();
+    }
+    return value;
+  }
+}

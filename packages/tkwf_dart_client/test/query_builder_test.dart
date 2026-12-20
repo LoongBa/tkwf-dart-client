@@ -1,0 +1,713 @@
+import 'package:test/test.dart';
+import 'package:tkwf_dart_client/tkwf_dart_client.dart';
+
+class MockEntity {
+  MockEntity(this.id, this.userName);
+
+  final int id;
+  final String userName;
+
+  @override
+  String toString() => 'MockEntity($id, $userName)';
+}
+
+MockEntity _decodeMockEntity(Object? node) {
+  final map = tkwfDecodeMap(node, 'node');
+  return MockEntity(
+    tkwfDecodeInt(map['id'], 'node.id'),
+    tkwfDecodeString(map['userName'], 'node.userName'),
+  );
+}
+
+class _MockQb extends QueryBuilderBase<MockEntity> {
+  _MockQb(super.context)
+      : super(
+          resolverField: 'mockEntities',
+          defaultFields: const ['id', 'userName'],
+          decodeEntity: _decodeMockEntity,
+        );
+
+  @override
+  QueryBuilderBase<MockEntity> newInstance() => _MockQb(context);
+
+  String get gql => compileGraphQL();
+
+  String get countGql => compileGraphQLCountMode();
+}
+
+class _MockFields {
+  late final NumberFieldOperators<_MockFields> id =
+      NumberFieldOperators<_MockFields>('id', this);
+  late final StringFieldOperators<_MockFields> userName =
+      StringFieldOperators<_MockFields>('userName', this);
+}
+
+class _TestDelegate implements TkwfContextDelegate {
+  _TestDelegate(this.transport);
+
+  @override
+  TkwfTransport transport;
+  String? sessionKey;
+  String? bearerToken;
+  final List<Object> dispatchedErrors = [];
+
+  @override
+  ({String? sessionKey, String? bearerToken}) resolveAuth() =>
+      (sessionKey: sessionKey, bearerToken: bearerToken);
+
+  @override
+  Future<void> dispatchError(Object error) async {
+    dispatchedErrors.add(error);
+  }
+}
+
+class _RawHarness {
+  _RawHarness();
+
+  final List<TkwfRequest> requests = [];
+  final List<String> documents = [];
+  Object? Function(TkwfRequest request)? responder;
+
+  late final TkwfMockTransport transport = TkwfMockTransport((request) async {
+    requests.add(request);
+    final query = request.variables?['query'];
+    if (query is String) documents.add(query);
+    final result = responder?.call(request);
+    return result is Map<String, dynamic>
+        ? result
+        : <String, dynamic>{'data': <String, dynamic>{}};
+  });
+
+  late final _TestDelegate delegate = _TestDelegate(transport);
+  late final TkwfContext context = TkwfContext(delegate);
+  late final _MockQb builder = _MockQb(context);
+}
+
+Map<String, dynamic> _pageResponse({
+  List<Map<String, dynamic>>? nodes,
+  int totalCount = 0,
+  String? endCursor,
+  bool hasNextPage = false,
+}) {
+  return {
+    'data': {
+      'mockEntities': {
+        'totalCount': totalCount,
+        if (nodes != null)
+          'nodes': nodes.map((n) => <String, dynamic>{...n}).toList(),
+        'pageInfo': {
+          'endCursor': endCursor,
+          'hasNextPage': hasNextPage,
+        },
+      }
+    }
+  };
+}
+
+void main() {
+  group('QueryBuilder compileGraphQL', () {
+    test('default document', () {
+      final harness = _RawHarness();
+      expect(
+        harness.builder.gql,
+        'query { mockEntities(first: 100) { totalCount nodes { id userName } } }',
+      );
+      expect(harness.builder.defaultFields, ['id', 'userName']);
+      expect(harness.builder.pageNumber, 1);
+      expect(harness.builder.pageSize, 100);
+    });
+
+    test('single and multiple filters compile where clauses', () {
+      final harness = _RawHarness();
+      final builder = harness.builder;
+      builder.addPredicateFilter({
+        'status': {'eq': 'ACTIVE'}
+      });
+      expect(
+        builder.gql,
+        'query { mockEntities(first: 100 where: { status: { eq: "ACTIVE" } }) '
+        '{ totalCount nodes { id userName } } }',
+      );
+
+      builder.addPredicateFilter({
+        'name': {'contains': 'a"b'}
+      });
+      expect(
+        builder.gql,
+        'query { mockEntities(first: 100 where: { and: ['
+        '{ status: { eq: "ACTIVE" } }, '
+        '{ name: { contains: "a\\"b" } }] }) '
+        '{ totalCount nodes { id userName } } }',
+      );
+      expect(
+          builder.countGql,
+          'query { mockEntities(first: 1 where: { and: [{ status: { eq: "ACTIVE" } }, '
+          '{ name: { contains: "a\\"b" } }] }) { totalCount } }');
+    });
+
+    test('filters support nested maps, lists and scalar formatting', () {
+      final harness = _RawHarness();
+      final builder = harness.builder;
+      builder.addPredicateFilter({
+        'or': [
+          {
+            'amount': {'gt': 10}
+          },
+          {
+            'code': {
+              'in': ['a', 'b']
+            }
+          },
+          {
+            'flag': {'eq': true}
+          },
+        ],
+        'nested': {'eq': null},
+        'date': {'gte': DateTime.utc(2026, 1, 2, 3, 4, 5)},
+      });
+      expect(
+        builder.gql,
+        contains(
+          'where: { or: [{ amount: { gt: 10 } }, { code: { in: ["a", "b"] } }, '
+          '{ flag: { eq: true } }], nested: { eq: null }, '
+          'date: { gte: "2026-01-02T03:04:05.000Z" } }',
+        ),
+      );
+    });
+
+    test('formatScalar rejects NaN, Infinity and negative zero', () {
+      expect(QueryBuilderBase.formatScalar(null), 'null');
+      expect(QueryBuilderBase.formatScalar('x'), '"x"');
+      expect(QueryBuilderBase.formatScalar(true), 'true');
+      expect(QueryBuilderBase.formatScalar(false), 'false');
+      expect(QueryBuilderBase.formatScalar(3), '3');
+      expect(QueryBuilderBase.formatScalar(2.5), '2.5');
+      expect(QueryBuilderBase.formatScalar(0), '0');
+      expect(
+        QueryBuilderBase.formatScalar(DateTime.utc(2020, 1, 1)),
+        '"2020-01-01T00:00:00.000Z"',
+      );
+      expect(
+        QueryBuilderBase.formatScalar(
+          DateTime.parse('2020-01-01T08:00:00+08:00'),
+        ),
+        '"2020-01-01T00:00:00.000Z"',
+      );
+      for (final bad in <num>[
+        double.nan,
+        double.infinity,
+        double.negativeInfinity,
+        -0.0
+      ]) {
+        expect(
+          () => QueryBuilderBase.formatScalar(bad),
+          throwsA(
+            isA<ArgumentError>().having(
+              (e) => e.message.toString(),
+              'message',
+              contains('NaN, Infinity, and -0'),
+            ),
+          ),
+        );
+      }
+    });
+
+    test('sort and selection compile order/selected field clauses', () {
+      final harness = _RawHarness();
+      final builder = harness.builder;
+      builder.applyOrderByField('userName', 'asc');
+      builder.applyThenByField('id', 'DESC');
+      builder.setSelectedFields(['id', 'userName']);
+      expect(
+        builder.gql,
+        'query { mockEntities(first: 100 order: { userName: ASC id: DESC }) '
+        '{ totalCount nodes { id userName } } }',
+      );
+      builder.setSort('id');
+      expect(builder.gql, contains('order: { id: ASC }'));
+
+      expect(
+        () => builder.applyOrderByField('id', 'sideways'),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('sideways'))),
+      );
+    });
+
+    test('applyPage/applyTake clamp values and require cursors for >1', () {
+      final harness = _RawHarness();
+      final builder = harness.builder;
+      builder.applyPage(0, 0);
+      expect(builder.pageNumber, 1);
+      expect(builder.pageSize, 1);
+      builder.applyPage(1, 500);
+      expect(builder.pageSize, 100);
+      builder.applyTake(0);
+      expect(builder.pageSize, 1);
+      builder.applyTake(999);
+      expect(builder.pageSize, 100);
+
+      expect(
+        () => builder.applyPage(3),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('page(3)'))),
+      );
+      expect(builder.pageNumber, 1);
+    });
+  });
+
+  group('QueryBuilder pagination and cursor cache', () {
+    test('page flow compiles after cursor/pageInfo and caches cursors',
+        () async {
+      final harness = _RawHarness();
+      final builder = harness.builder;
+      final responses = <Map<String, dynamic>>[
+        _pageResponse(
+          nodes: [
+            {'id': 1, 'userName': 'a'}
+          ],
+          totalCount: 5,
+          endCursor: 'c1',
+          hasNextPage: true,
+        ),
+        _pageResponse(
+          nodes: [
+            {'id': 2, 'userName': 'b'}
+          ],
+          totalCount: 5,
+          endCursor: 'c2',
+          hasNextPage: true,
+        ),
+        _pageResponse(
+          nodes: [
+            {'id': 3, 'userName': 'c'}
+          ],
+          totalCount: 5,
+          endCursor: 'c3',
+          hasNextPage: false,
+        ),
+      ];
+      var index = 0;
+      harness.responder = (_) => responses[index++];
+
+      final page1 = await builder.executePage();
+      expect(page1.pageNumber, 1);
+      expect(page1.pageSize, 100);
+      expect(page1.totalCount, 5);
+      expect(page1.items.map((e) => e.id), [1]);
+      expect(page1.pageInfo!.endCursor, 'c1');
+      expect(page1.pageInfo!.hasNextPage, isTrue);
+      expect(harness.documents.last, isNot(contains('after:')));
+
+      builder.advancePage(20);
+      expect(builder.pageNumber, 2);
+      expect(builder.pageSize, 20);
+      final page2 = await builder.executePage();
+      expect(page2.pageNumber, 2);
+      expect(page2.items.map((e) => e.id), [2]);
+      expect(
+        harness.documents.last,
+        'query { mockEntities(first: 20, after: "c1") { totalCount '
+        'nodes { id userName } pageInfo { endCursor hasNextPage } } }',
+      );
+
+      builder.advancePage();
+      expect(builder.pageNumber, 3);
+      final page3 = await builder.executePage();
+      expect(page3.items.map((e) => e.id), [3]);
+      expect(harness.documents.last, contains('after: "c2"'));
+
+      builder.retreatPage(10);
+      expect(builder.pageNumber, 2);
+      expect(builder.pageSize, 10);
+      expect(builder.gql, contains('after: "c1"'));
+
+      builder.retreatPage();
+      expect(builder.pageNumber, 1);
+      expect(builder.gql, isNot(contains('after:')));
+      expect(builder.gql, contains('pageInfo { endCursor hasNextPage }'));
+
+      builder.applyPage(2, 15);
+      expect(builder.gql, contains('first: 15'));
+      expect(builder.gql, contains('after: "c1"'));
+
+      // Fresh builder cannot jump to page > 1.
+      final fresh = _MockQb(harness.context);
+      expect(
+        () => fresh.applyPage(2),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)),
+      );
+    });
+
+    test('filter/sort/select mutations invalidate cursors', () async {
+      final harness = _RawHarness();
+      harness.responder = (_) => _pageResponse(
+            nodes: [
+              {'id': 1, 'userName': 'a'}
+            ],
+            endCursor: 'c1',
+            hasNextPage: true,
+          );
+
+      Future<void> prime(_MockQb builder) async {
+        await builder.executePage();
+        builder.advancePage();
+        expect(builder.gql, contains('after: "c1"'));
+      }
+
+      for (final mutate in <void Function(_MockQb)>[
+        (b) => b.addPredicateFilter({
+              'id': {'eq': 1}
+            }),
+        (b) => b.setSort('id'),
+        (b) => b.addSort('userName'),
+        (b) => b.setSelectedFields(['id']),
+      ]) {
+        final builder = _MockQb(harness.context);
+        await prime(builder);
+        mutate(builder);
+        expect(builder.gql, isNot(contains('after:')));
+        expect(builder.gql, isNot(contains('pageInfo')));
+        // cursor cache was cleared: jumping to page N+1 fails.
+        expect(
+          () => builder.applyPage(builder.pageNumber),
+          throwsA(isA<DomainClientError>()),
+          reason: 'cursor cache must be empty after invalidation',
+        );
+      }
+    });
+
+    test('executePage allows missing nodes and tolerates missing pageInfo',
+        () async {
+      final harness = _RawHarness();
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {'totalCount': 0}
+            }
+          };
+      final result = await harness.builder.executePage();
+      expect(result.nodes, isNull);
+      expect(result.items, isEmpty);
+      expect(result.totalCount, 0);
+      expect(result.pageInfo, isNull);
+    });
+
+    test('executePage fails loud on malformed resolver payloads', () async {
+      final nullHarness = _RawHarness();
+      nullHarness.responder = (_) => {
+            'data': {'mockEntities': null}
+          };
+      await expectLater(
+        nullHarness.builder.executePage(),
+        throwsA(isA<StateError>()),
+      );
+      final badHarness = _RawHarness();
+      badHarness.responder = (_) => {
+            'data': {'mockEntities': 'oops'}
+          };
+      await expectLater(
+        badHarness.builder.executePage(),
+        throwsA(isA<StateError>()),
+      );
+      final missingHarness = _RawHarness();
+      missingHarness.responder = (_) => {'data': {}};
+      await expectLater(
+        missingHarness.builder.executePage(),
+        throwsA(isA<StateError>()
+            .having((e) => e.message, 'message', contains('mockEntities'))),
+      );
+    });
+
+    test('executeList decodes nodes and rejects missing nodes', () async {
+      final harness = _RawHarness();
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {
+                'nodes': [
+                  {'id': 1, 'userName': 'a'},
+                  {'id': 2, 'userName': 'b'},
+                ]
+              }
+            }
+          };
+      final list = await harness.builder.executeList();
+      expect(list.map((e) => '${e.id}:${e.userName}'), ['1:a', '2:b']);
+
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {'nodes': null}
+            }
+          };
+      await expectLater(
+        harness.builder.executeList(),
+        throwsA(isA<StateError>()),
+      );
+
+      harness.responder = (_) => {
+            'data': {'mockEntities': null}
+          };
+      expect(await harness.builder.executeList(), isEmpty);
+
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {'nodes': 'bad'}
+            }
+          };
+      await expectLater(
+        harness.builder.executeList(),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('entity decode errors wrap FormatException as INVALID_ARGUMENT',
+        () async {
+      final harness = _RawHarness();
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {
+                'nodes': [
+                  {'id': 'not-an-int', 'userName': 'a'}
+                ]
+              }
+            }
+          };
+      await expectLater(
+        harness.builder.executeList(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('Invalid "mockEntities" entity'))
+            .having((e) => e.cause, 'cause', isA<FormatException>())),
+      );
+    });
+
+    test('executeCount compiles count mode and reads totalCount', () async {
+      final harness = _RawHarness();
+      harness.builder.addPredicateFilter({
+        'id': {'eq': 7}
+      });
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {'totalCount': 42}
+            }
+          };
+      expect(await harness.builder.executeCount(), 42);
+      expect(
+        harness.documents.single,
+        'query { mockEntities(first: 1 where: { id: { eq: 7 } }) { totalCount } }',
+      );
+
+      harness.responder = (_) => {
+            'data': {'mockEntities': 'weird'}
+          };
+      expect(await harness.builder.executeCount(), 0);
+
+      harness.responder = (_) => {'data': {}};
+      await expectLater(
+        harness.builder.executeCount(),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('cloneBuilder deep-copies state independently', () async {
+      final harness = _RawHarness();
+      harness.responder = (_) => _pageResponse(
+            nodes: [
+              {'id': 1, 'userName': 'a'}
+            ],
+            endCursor: 'c1',
+            hasNextPage: true,
+          );
+      final original = harness.builder;
+      final filter = <String, dynamic>{
+        'status': {'eq': 'ACTIVE'},
+        'tags': ['a']
+      };
+      original.addPredicateFilter(filter);
+      original.applyOrderByField('id', 'asc');
+      original.setSelectedFields(['id']);
+      original.applyPage(1, 10);
+      await original.executePage();
+      original.advancePage();
+
+      final clone = original.cloneBuilder() as _MockQb;
+      expect(clone.gql, original.gql);
+      expect(identical(clone, original), isFalse);
+
+      // Mutating the source filter map after cloning does not affect clone.
+      (filter['status'] as Map)['eq'] = 'MUTATED';
+      (filter['tags'] as List).add('b');
+      original.addPredicateFilter({
+        'extra': {'eq': true}
+      });
+      expect(clone.gql, isNot(contains('MUTATED')));
+      expect(clone.gql, contains('"a"'));
+      expect(clone.gql, isNot(contains('"b"')));
+      expect(clone.gql, isNot(contains('extra')));
+      expect(clone.gql, contains('after: "c1"'));
+      expect(original.gql, isNot(contains('after:')));
+    });
+  });
+
+  group('QueryBuilder typed operator surface', () {
+    test('leaf/compound predicates and GroupBuilder AND-only', () {
+      final fields = _MockFields();
+      final leaf = fields.userName.eq('alice');
+      expect(leaf.toFilter(), {
+        'userName': {'eq': 'alice'}
+      });
+      final combined = fields.userName.eq('alice').and((f) => fields.id.gt(3));
+      expect(combined.toFilter(), {
+        'and': [
+          {
+            'userName': {'eq': 'alice'}
+          },
+          {
+            'id': {'gt': 3}
+          },
+        ]
+      });
+      final orNode = leaf.or(fields.userName.contains('bob'));
+      expect(orNode.toFilter(), {
+        'or': [
+          {
+            'userName': {'eq': 'alice'}
+          },
+          {
+            'userName': {'contains': 'bob'}
+          },
+        ]
+      });
+      expect(fields.userName.isNull().toFilter(), {
+        'userName': {'eq': null}
+      });
+      expect(fields.id.inList([1, 2]).toFilter(), {
+        'id': {
+          'in': [1, 2]
+        }
+      });
+
+      final group = GroupBuilder<_MockFields>();
+      expect(group.build(fields), <String, dynamic>{});
+      group.and((f) => f.userName.eq('a'));
+      expect(group.build(fields), {
+        'userName': {'eq': 'a'}
+      });
+      group.and((f) => f.id.gte(1));
+      expect(group.build(fields), {
+        'and': [
+          {
+            'userName': {'eq': 'a'}
+          },
+          {
+            'id': {'gte': 1}
+          },
+        ]
+      });
+      expect(identical(group.and((f) => f.id.eq(1)), group), isTrue);
+    });
+
+    test('all operator families produce expected wire operators', () {
+      final fields = _MockFields();
+      expect(fields.userName.startsWith('x').toFilter(), {
+        'userName': {'startsWith': 'x'}
+      });
+      expect(fields.userName.endsWith('x').toFilter(), {
+        'userName': {'endsWith': 'x'}
+      });
+      expect(fields.userName.notInList(['x']).toFilter(), {
+        'userName': {
+          'nin': ['x']
+        }
+      });
+      expect(fields.userName.isNotNull().toFilter(), {
+        'userName': {'neq': null}
+      });
+      expect(fields.id.lt(1).toFilter(), {
+        'id': {'lt': 1}
+      });
+      expect(fields.id.lte(1).toFilter(), {
+        'id': {'lte': 1}
+      });
+      expect(fields.id.neq(1).toFilter(), {
+        'id': {'neq': 1}
+      });
+
+      final date = DateFieldOperators<_MockFields>('createTime', fields);
+      expect(date.gt(DateTime.utc(2020)).toFilter(), {
+        'createTime': {'gt': DateTime.utc(2020)}
+      });
+      final boolean = BooleanFieldOperators<_MockFields>('isDeleted', fields);
+      expect(boolean.isTrue().toFilter(), {
+        'isDeleted': {'eq': true}
+      });
+      expect(boolean.isFalse().toFilter(), {
+        'isDeleted': {'eq': false}
+      });
+      expect(boolean.neq(false).toFilter(), {
+        'isDeleted': {'neq': false}
+      });
+      final enumOps = EnumFieldOperators<_MockFields, String>(
+          'status', fields, (v) => v.toUpperCase());
+      expect(enumOps.eq('active').toFilter(), {
+        'status': {'eq': 'ACTIVE'}
+      });
+      expect(enumOps.inList(['a', 'b']).toFilter(), {
+        'status': {
+          'in': ['A', 'B']
+        }
+      });
+
+      expect(fields.userName.asc().field, 'userName');
+      expect(fields.userName.asc().isDesc, isFalse);
+      expect(fields.id.desc().isDesc, isTrue);
+      const sort = SortNode('id');
+      expect(sort.desc().isDesc, isTrue);
+      expect(const SelectFieldToken('id').name, 'id');
+    });
+  });
+
+  group('TkwfContext raw execution', () {
+    test('injects auth, forwards cancel and routes transport errors', () async {
+      final harness = _RawHarness();
+      harness.delegate.sessionKey = 'sk_ctx';
+      harness.delegate.bearerToken = 'jwt_ctx';
+      harness.responder = (_) => {
+            'data': {
+              'mockEntities': {'nodes': <Object?>[]}
+            }
+          };
+      await harness.builder.executeList();
+      final rawReq = harness.requests.single;
+      expect(rawReq.field, 'raw');
+      expect(rawReq.kind, TkwfOperationKind.query);
+      expect(rawReq.sessionKey, 'sk_ctx');
+      expect(rawReq.bearerToken, 'jwt_ctx');
+
+      final error = DomainClientError('boom', TkwfErrorCodes.domainError);
+      harness.delegate.transport = TkwfMockTransport((_) => throw error);
+      await expectLater(
+        harness.context.executeRawGraphQL('query { x }'),
+        throwsA(same(error)),
+      );
+      expect(harness.delegate.dispatchedErrors, [same(error)]);
+
+      harness.delegate.transport = _PlainTransport();
+      await expectLater(
+        harness.context.executeRawGraphQL('query { x }'),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('does not support raw GraphQL execution'))),
+      );
+    });
+  });
+}
+
+class _PlainTransport extends TkwfTransport {
+  @override
+  Future<Map<String, dynamic>> execute(TkwfRequest request) async =>
+      <String, dynamic>{};
+}

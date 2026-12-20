@@ -1,0 +1,79 @@
+# tkwf-dart-client
+
+TKWF Dart/Flutter client SDK monorepo (v4.10.169 / D07D §10 minimal slice).
+Not published to pub.dev in the internal phase; consumers use a git or path dependency.
+
+## Packages
+
+- `packages/tkwf_dart_client` — pure Dart runtime (`TkwfHost`, `DomainClientUser`,
+  `GraphQLTransport`, retry/heartbeat, error model, `QueryBuilderBase`, event bus,
+  host bridge, crypto) + IR-driven Dart code generator (`bin/codegen.dart`).
+  The current slice is GraphQL-only; `TkwfRestTransport` is a typed fail-loud
+  skeleton (full REST support is P2).
+- `packages/tkwf_dart_flutter` — optional thin Flutter adapter (`TkwfScope`,
+  `TkwfAuthNotifier`). No persistence, no transport logic.
+
+## Repository layout
+
+```text
+packages/
+  tkwf_dart_client/
+    bin/codegen.dart                  CLI entry (contract + error-codes)
+    contracts/error-codes.json        input for server error code constants
+    lib/codegen/                      IR parser, emitters, CLI, naming rules
+    lib/src/                          runtime SDK (GraphQL transport, host, query builder, ...)
+    lib/src/generated/                generated error code constants (checked in)
+    test/                             runtime + cross-SDK vectors + codegen contract tests
+  tkwf_dart_flutter/
+    lib/src/                          TkwfScope + TkwfAuthNotifier
+    test/
+fixtures/
+  cross-sdk-vectors.json              shared with tkwf-tsclient/test-fixtures/cross-sdk/
+  dmp-merchant-contract.ir.json       real DMP merchant contract IR snapshot
+```
+
+## Codegen
+
+The generator consumes the shared contract IR produced by the TypeScript extractor
+in `tkwf-tsclient` (`tkwf-contract extract`) and renders the Dart contract files
+(`lib/contract/` in a consuming app, 8 files + `--check` drift gate):
+
+```powershell
+# 1) Refresh contract.ir.json from the backend repo:
+#    tkwf-contract extract --schema ... --api-contract ... --error-codes ... --config ... --out contract.ir.json
+# 2) Dart emitter (reads IR only):
+dart run tkwf_dart_client:codegen --ir .TKWF/merchant/contract.ir.json --out lib/contract --check
+```
+
+Error code constants are generated from `contracts/error-codes.json`:
+
+```powershell
+dart run tkwf_dart_client:codegen error-codes --input contracts/error-codes.json --out lib/src/generated/server_error_codes.g.dart --check
+```
+
+`--check` compares the rendered output byte-for-byte (including CRLF drift) and fails
+on missing, drifted, or unexpected `.g.dart` / `contract-manifest.json` files.
+
+## Local verification
+
+Pure Dart package:
+
+```powershell
+cd packages/tkwf_dart_client
+dart pub get
+dart format --output=none --set-exit-if-changed .
+dart analyze --fatal-infos
+dart test
+```
+
+Flutter adapter:
+
+```powershell
+cd packages/tkwf_dart_flutter
+flutter pub get
+flutter analyze --fatal-infos
+flutter test
+```
+
+CI (`.github/workflows/ci.yml`) runs the same checks on push/PR to `master`.
+This repository does not use the framework's MinVer / tag flow.

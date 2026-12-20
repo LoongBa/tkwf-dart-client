@@ -1,0 +1,494 @@
+/// Parsed, validated view of `contract.ir.json`.
+///
+/// The Dart emitter consumes IR only (no SDL parsing, no grouping/selection
+/// derivation); every rule violation fails loud with an actionable message.
+library;
+
+class ContractIR {
+  ContractIR({
+    required this.irSchemaVersion,
+    required this.schemaVersion,
+    required this.contractHash,
+    required this.schemaHash,
+    required this.domain,
+    required this.operations,
+    required this.types,
+    required this.enums,
+    required this.queryableEntities,
+  });
+
+  final int irSchemaVersion;
+  final int schemaVersion;
+  final String contractHash;
+  final String schemaHash;
+  final String domain;
+  final List<IrOperation> operations;
+  final List<IrType> types;
+  final List<IrEnum> enums;
+  final List<IrQueryableEntity> queryableEntities;
+}
+
+class IrOperation {
+  IrOperation({
+    required this.field,
+    required this.kind,
+    required this.service,
+    required this.args,
+    required this.returnType,
+    required this.returnIsList,
+    required this.returnIsNonNull,
+    required this.returnListElemNonNull,
+    required this.selection,
+    required this.variableTypes,
+  });
+
+  final String field;
+  final String kind;
+  final String service;
+  final List<IrArg> args;
+  final String returnType;
+  final bool returnIsList;
+  final bool returnIsNonNull;
+  final bool? returnListElemNonNull;
+  final String? selection;
+  final Map<String, String> variableTypes;
+
+  bool get isQuery => kind == 'query';
+}
+
+class IrArg {
+  IrArg({
+    required this.name,
+    required this.gqlType,
+    required this.isNonNull,
+    required this.isList,
+    required this.variableType,
+    required this.listElemNonNull,
+  });
+
+  final String name;
+  final String gqlType;
+  final bool isNonNull;
+  final bool isList;
+  final String variableType;
+  final bool? listElemNonNull;
+}
+
+class IrType {
+  IrType({
+    required this.name,
+    required this.kind,
+    required this.fields,
+    required this.description,
+  });
+
+  final String name;
+  final String kind;
+  final List<IrField> fields;
+  final String? description;
+}
+
+class IrField {
+  IrField({
+    required this.name,
+    required this.gqlType,
+    required this.isNonNull,
+    required this.isList,
+    required this.listElemNonNull,
+    required this.description,
+  });
+
+  final String name;
+  final String gqlType;
+  final bool isNonNull;
+  final bool isList;
+  final bool? listElemNonNull;
+  final String? description;
+}
+
+class IrEnum {
+  IrEnum({required this.name, required this.values});
+
+  final String name;
+  final List<String> values;
+}
+
+class IrQueryableEntity {
+  IrQueryableEntity({
+    required this.name,
+    required this.resolverField,
+    required this.defaultFields,
+    required this.fields,
+  });
+
+  final String name;
+  final String resolverField;
+  final List<String> defaultFields;
+  final List<IrQueryableEntityField> fields;
+}
+
+class IrQueryableEntityField {
+  IrQueryableEntityField({
+    required this.name,
+    required this.gqlType,
+    required this.operatorFamily,
+  });
+
+  final String name;
+  final String gqlType;
+  final String operatorFamily;
+}
+
+class IrFormatError implements Exception {
+  IrFormatError(this.message);
+  final String message;
+
+  @override
+  String toString() => '[tkwf_dart_codegen] $message';
+}
+
+Never _fail(String message) => throw IrFormatError(message);
+
+T _require<T>(Object? value, String context) {
+  if (value is T) return value;
+  _fail('$context: expected $T, got ${value.runtimeType}');
+}
+
+String _requireString(Object? value, String context,
+    {bool allowEmpty = false}) {
+  final str = _require<String>(value, context);
+  if (!allowEmpty && str.trim().isEmpty) {
+    _fail('$context: must be a non-empty string');
+  }
+  return str;
+}
+
+List<Object?> _requireList(Object? value, String context) =>
+    _require<List<Object?>>(value, context);
+
+String? _optionalString(Object? value, String context) {
+  if (value == null) return null;
+  if (value is! String) {
+    _fail('$context: expected String?, got ${value.runtimeType}');
+  }
+  return value;
+}
+
+bool _boolOrFalse(Object? value, String context) {
+  if (value == null) return false;
+  return _require<bool>(value, context);
+}
+
+bool? _optionalBool(Object? value, String context) {
+  if (value == null) return null;
+  return _require<bool>(value, context);
+}
+
+const Set<String> _operatorFamilies = {
+  'string',
+  'number',
+  'date',
+  'boolean',
+  'enum',
+};
+
+/// Parses and validates the decoded JSON of `contract.ir.json`.
+ContractIR parseContractIr(Object? raw) {
+  final map = _require<Map<String, Object?>>(raw, 'IR root');
+  final irSchemaVersion =
+      _require<int>(map['irSchemaVersion'], 'IR.irSchemaVersion');
+  if (irSchemaVersion != 1) {
+    _fail('不支持的 IR（irSchemaVersion 必须为 1，实际 $irSchemaVersion）。');
+  }
+  final schemaVersionRaw = map['schemaVersion'];
+  final schemaVersion = schemaVersionRaw is int ? schemaVersionRaw : 1;
+  if (schemaVersion < 1) {
+    _fail('IR.schemaVersion 非法：$schemaVersion');
+  }
+  final contractHash = _requireString(map['contractHash'], 'IR.contractHash');
+  final schemaHash = _requireString(map['schemaHash'], 'IR.schemaHash');
+  final domain = map['domain'] is String ? map['domain'] as String : '';
+
+  final rawOperations = _requireList(map['operations'], 'IR.operations');
+  if (rawOperations.isEmpty) {
+    _fail('IR operations 为空，无法生成 Dart 客户端契约（fail-loud）。');
+  }
+  final operations = <IrOperation>[];
+  final seenOps = <String>{};
+  for (var i = 0; i < rawOperations.length; i++) {
+    final ctx = 'IR.operations[$i]';
+    final opMap = _require<Map<String, Object?>>(rawOperations[i], ctx);
+    final field = _requireString(opMap['field'], '$ctx.field');
+    if (!seenOps.add(field)) {
+      _fail('IR 存在重复操作 field "$field"');
+    }
+    final kind = _requireString(opMap['kind'], '$ctx.kind');
+    if (kind != 'query' && kind != 'mutation') {
+      _fail("IR 操作 '$field' kind 非法：$kind");
+    }
+    final exposure =
+        _optionalString(opMap['exposureStatus'], '$ctx.exposureStatus');
+    if (exposure == 'unexposed') {
+      // Hidden operations are not generated (IR may carry the marker).
+      continue;
+    }
+    final service = _requireString(opMap['service'], '$ctx.service');
+    final returnType = _requireString(opMap['returnType'], '$ctx.returnType');
+    final returnIsList =
+        _boolOrFalse(opMap['returnIsList'], '$ctx.returnIsList');
+    final returnIsNonNull = _boolOrFalse(
+      opMap['returnIsNonNull'],
+      '$ctx.returnIsNonNull',
+    );
+    final returnListElemNonNull = _optionalBool(
+      opMap['returnListElemNonNull'],
+      '$ctx.returnListElemNonNull',
+    );
+    final selectionRaw = opMap['selection'];
+    if (selectionRaw != null && selectionRaw is! String) {
+      _fail(
+          '$ctx.selection: expected String?, got ${selectionRaw.runtimeType}');
+    }
+    final selection = selectionRaw is String ? selectionRaw : null;
+
+    final rawVariableTypes = opMap['variableTypes'];
+    final variableTypes = <String, String>{};
+    if (rawVariableTypes != null) {
+      final vtMap = _require<Map<String, Object?>>(
+        rawVariableTypes,
+        '$ctx.variableTypes',
+      );
+      vtMap.forEach((key, value) {
+        final vt = _requireString(value, '$ctx.variableTypes.$key');
+        variableTypes[key] = vt;
+      });
+    }
+
+    final rawArgs = _requireList(opMap['args'], '$ctx.args');
+    final args = <IrArg>[];
+    final seenArgs = <String>{};
+    for (var j = 0; j < rawArgs.length; j++) {
+      final argCtx = '$ctx.args[$j]';
+      final argMap = _require<Map<String, Object?>>(rawArgs[j], argCtx);
+      final name = _requireString(argMap['name'], '$argCtx.name');
+      if (!seenArgs.add(name)) {
+        _fail("IR 操作 '$field' 存在重复参数 '$name'");
+      }
+      final gqlType = _requireString(argMap['gqlType'], '$argCtx.gqlType');
+      final isNonNull = _boolOrFalse(argMap['isNonNull'], '$argCtx.isNonNull');
+      final isList = _boolOrFalse(argMap['isList'], '$argCtx.isList');
+      final variableType =
+          _requireString(argMap['variableType'], '$argCtx.variableType');
+      final fromOp = variableTypes[name];
+      if (fromOp != null && fromOp != variableType) {
+        _fail(
+          "IR 操作 '$field' 参数 '$name' 的 variableType 冲突："
+          "args.variableType=$variableType vs variableTypes=$fromOp",
+        );
+      }
+      variableTypes[name] = variableType;
+      final listElemNonNull = _optionalBool(
+        argMap['listElemNonNull'],
+        '$argCtx.listElemNonNull',
+      );
+      args.add(IrArg(
+        name: name,
+        gqlType: gqlType,
+        isNonNull: isNonNull,
+        isList: isList,
+        variableType: variableType,
+        listElemNonNull: listElemNonNull,
+      ));
+    }
+
+    operations.add(IrOperation(
+      field: field,
+      kind: kind,
+      service: service,
+      args: args,
+      returnType: returnType,
+      returnIsList: returnIsList,
+      returnIsNonNull: returnIsNonNull,
+      returnListElemNonNull: returnListElemNonNull,
+      selection: selection,
+      variableTypes: Map.unmodifiable(variableTypes),
+    ));
+  }
+  if (operations.isEmpty) {
+    _fail('IR 过滤 unexposed 后无可用操作（fail-loud）。');
+  }
+
+  final rawTypes = _requireList(map['types'], 'IR.types');
+  final types = <IrType>[];
+  final seenTypes = <String>{};
+  for (var i = 0; i < rawTypes.length; i++) {
+    final ctx = 'IR.types[$i]';
+    final typeMap = _require<Map<String, Object?>>(rawTypes[i], ctx);
+    final name = _requireString(typeMap['name'], '$ctx.name');
+    if (!seenTypes.add(name)) _fail('IR 存在重复类型 "$name"');
+    final kind = _requireString(typeMap['kind'], '$ctx.kind');
+    if (kind != 'object' && kind != 'input') {
+      _fail('IR 类型 "$name" kind 非法：$kind（仅支持 object|input）');
+    }
+    final rawFields = _requireList(typeMap['fields'], '$ctx.fields');
+    final fields = <IrField>[];
+    final seenFields = <String>{};
+    for (var j = 0; j < rawFields.length; j++) {
+      final fCtx = '$ctx.fields[$j]';
+      final fMap = _require<Map<String, Object?>>(rawFields[j], fCtx);
+      final fName = _requireString(fMap['name'], '$fCtx.name');
+      if (!seenFields.add(fName)) {
+        _fail('IR 类型 "$name" 存在重复字段 "$fName"');
+      }
+      final gqlType = _requireString(fMap['gqlType'], '$fCtx.gqlType');
+      final isNonNull = _boolOrFalse(fMap['isNonNull'], '$fCtx.isNonNull');
+      final isList = _boolOrFalse(fMap['isList'], '$fCtx.isList');
+      final listElemNonNull = _optionalBool(
+        fMap['listElemNonNull'],
+        '$fCtx.listElemNonNull',
+      );
+      final description =
+          _optionalString(fMap['description'], '$fCtx.description');
+      fields.add(IrField(
+        name: fName,
+        gqlType: gqlType,
+        isNonNull: isNonNull,
+        isList: isList,
+        listElemNonNull: listElemNonNull,
+        description: description,
+      ));
+    }
+    types.add(IrType(
+      name: name,
+      kind: kind,
+      fields: List.unmodifiable(fields),
+      description: _optionalString(typeMap['description'], '$ctx.description'),
+    ));
+  }
+
+  final rawEnums = _requireList(map['enums'], 'IR.enums');
+  final enums = <IrEnum>[];
+  final seenEnums = <String>{};
+  for (var i = 0; i < rawEnums.length; i++) {
+    final ctx = 'IR.enums[$i]';
+    final enumMap = _require<Map<String, Object?>>(rawEnums[i], ctx);
+    final name = _requireString(enumMap['name'], '$ctx.name');
+    if (!seenEnums.add(name)) _fail('IR 存在重复枚举 "$name"');
+    if (seenTypes.contains(name)) {
+      _fail('IR 名称 "$name" 同时被类型和枚举使用');
+    }
+    final rawValues = _requireList(enumMap['values'], '$ctx.values');
+    final values = <String>[];
+    for (var j = 0; j < rawValues.length; j++) {
+      final value = _requireString(rawValues[j], '$ctx.values[$j]');
+      if (!RegExp(r'^[A-Za-z][A-Za-z0-9_]*$').hasMatch(value)) {
+        _fail('IR 枚举 "$name" 成员值非法：$value');
+      }
+      if (values.contains(value)) {
+        _fail('IR 枚举 "$name" 存在重复成员值：$value');
+      }
+      values.add(value);
+    }
+    if (values.isEmpty) {
+      _fail('IR 枚举 "$name" values 为空（fail-loud）');
+    }
+    enums.add(IrEnum(name: name, values: List.unmodifiable(values)));
+  }
+
+  final enumNames = seenEnums;
+  final rawQueryables =
+      _requireList(map['queryableEntities'], 'IR.queryableEntities');
+  final queryables = <IrQueryableEntity>[];
+  final seenQueryables = <String>{};
+  for (var i = 0; i < rawQueryables.length; i++) {
+    final ctx = 'IR.queryableEntities[$i]';
+    final entityMap = _require<Map<String, Object?>>(rawQueryables[i], ctx);
+    final name = _requireString(entityMap['name'], '$ctx.name');
+    if (!seenQueryables.add(name)) _fail('IR 存在重复可查询实体 "$name"');
+    if (!seenTypes.contains(name)) {
+      _fail('IR 可查询实体 "$name" 不在 types 中（fail-loud）');
+    }
+    final resolverField = _requireString(
+      entityMap['resolverField'],
+      '$ctx.resolverField',
+    );
+    final rawDefault =
+        _requireList(entityMap['defaultFields'], '$ctx.defaultFields');
+    final defaultFields = <String>[];
+    for (var j = 0; j < rawDefault.length; j++) {
+      final df = _requireString(rawDefault[j], '$ctx.defaultFields[$j]');
+      if (defaultFields.contains(df)) {
+        _fail('IR 可查询实体 "$name" defaultFields 重复：$df');
+      }
+      defaultFields.add(df);
+    }
+    if (defaultFields.isEmpty) {
+      _fail('IR 可查询实体 "$name" 缺少 defaultFields（禁止启发式回退，fail-loud）。');
+    }
+    final rawFields = _requireList(entityMap['fields'], '$ctx.fields');
+    if (rawFields.isEmpty) {
+      _fail("IR 可查询实体 '$name' fields 为空 → fail-loud。");
+    }
+    final fields = <IrQueryableEntityField>[];
+    final seenFields = <String>{};
+    for (var j = 0; j < rawFields.length; j++) {
+      final fCtx = '$ctx.fields[$j]';
+      final fMap = _require<Map<String, Object?>>(rawFields[j], fCtx);
+      final fName = _requireString(fMap['name'], '$fCtx.name');
+      if (!seenFields.add(fName)) {
+        _fail('IR 可查询实体 "$name" 存在重复字段 "$fName"');
+      }
+      final gqlType = _requireString(fMap['gqlType'], '$fCtx.gqlType');
+      final family =
+          _requireString(fMap['operatorFamily'], '$fCtx.operatorFamily');
+      if (!_operatorFamilies.contains(family)) {
+        _fail('IR 可查询实体 "$name" 字段 "$fName" operatorFamily 非法：$family');
+      }
+      if (family == 'enum' && !enumNames.contains(_namedType(gqlType))) {
+        _fail(
+          'IR 可查询实体 "$name" 字段 "$fName" 为 enum 家族，但 "$gqlType" 不是已知枚举',
+        );
+      }
+      fields.add(IrQueryableEntityField(
+        name: fName,
+        gqlType: gqlType,
+        operatorFamily: family,
+      ));
+    }
+    queryables.add(IrQueryableEntity(
+      name: name,
+      resolverField: resolverField,
+      defaultFields: List.unmodifiable(defaultFields),
+      fields: List.unmodifiable(fields),
+    ));
+  }
+
+  return ContractIR(
+    irSchemaVersion: irSchemaVersion,
+    schemaVersion: schemaVersion,
+    contractHash: contractHash,
+    schemaHash: schemaHash,
+    domain: domain,
+    operations: List.unmodifiable(operations),
+    types: List.unmodifiable(types),
+    enums: List.unmodifiable(enums),
+    queryableEntities: List.unmodifiable(queryables),
+  );
+}
+
+/// Strips GraphQL list/non-null wrappers: `[Foo!]!` → `Foo`.
+String namedType(String gqlType) => _namedType(gqlType);
+
+String _namedType(String gqlType) {
+  var value = gqlType.trim();
+  while (value.endsWith('!')) {
+    value = value.substring(0, value.length - 1).trim();
+  }
+  if (value.startsWith('[') && value.endsWith(']')) {
+    value = value.substring(1, value.length - 1).trim();
+    while (value.endsWith('!')) {
+      value = value.substring(0, value.length - 1).trim();
+    }
+  }
+  return value;
+}
