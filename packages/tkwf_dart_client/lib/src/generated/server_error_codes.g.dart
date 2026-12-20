@@ -1,4 +1,4 @@
-// GENERATED — DO NOT EDIT. sourceHash=sha256:b65e4f0204cc71d82114345b28f3b23975788a372eb18e97b0c0547e0de89945 generator=tkwf_dart_codegen v0.1.0 codeCount=16
+// GENERATED — DO NOT EDIT. sourceHash=sha256:2d3bf92d95b605d9a949fc8a72f9ac413b12dcd5ecff03c35e1eb1acf73442a4 generator=tkwf_dart_codegen v0.1.0 codeCount=16
 
 /// Server error codes generated from `contracts/error-codes.json`.
 ///

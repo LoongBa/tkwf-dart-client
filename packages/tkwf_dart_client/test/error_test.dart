@@ -396,10 +396,16 @@ void main() {
       );
       final rendered = renderServerErrorCodes(source);
       expect(artifact.readAsStringSync(), rendered);
-      final expectedHash =
-          'sha256:${crypto.sha256.convert(utf8.encode(source))}';
+      final normalizedSource =
+          source.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+      final expectedHash = 'sha256:'
+          '${crypto.sha256.convert(utf8.encode(normalizedSource))}';
       expect(artifact.readAsStringSync(), contains('sourceHash=$expectedHash'));
       expect(artifact.readAsStringSync(), contains('codeCount=16'));
+      expect(
+        renderServerErrorCodes(normalizedSource.replaceAll('\n', '\r\n')),
+        rendered,
+      );
     });
   });
 }

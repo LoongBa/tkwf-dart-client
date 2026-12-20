@@ -46,11 +46,17 @@ const Set<String> _classMemberReserved = {
   'noSuchMethod',
 };
 
+/// Normalizes CRLF / CR to LF so codegen output and its source hash are
+/// byte-identical on Windows, Linux and macOS regardless of checkout EOL.
+String normalizeCodegenLineEndings(String text) =>
+    text.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+
 /// Renders `server_error_codes.g.dart` from the raw `error-codes.json` text.
 String renderServerErrorCodes(String sourceText) {
+  final normalizedSource = normalizeCodegenLineEndings(sourceText);
   Object? decoded;
   try {
-    decoded = jsonDecode(sourceText);
+    decoded = jsonDecode(normalizedSource);
   } on FormatException catch (err) {
     _fail('error-codes.json 不是合法 JSON：${err.message}');
   }
@@ -118,7 +124,7 @@ String renderServerErrorCodes(String sourceText) {
     ));
   }
 
-  final sourceHash = 'sha256:${sha256Hex(sourceText)}';
+  final sourceHash = 'sha256:${sha256Hex(normalizedSource)}';
   final lines = <String>[
     '// GENERATED — DO NOT EDIT. sourceHash=$sourceHash '
         'generator=$codegenGenerator v$codegenVersion '
