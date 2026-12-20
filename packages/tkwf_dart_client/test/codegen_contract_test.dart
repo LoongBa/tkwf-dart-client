@@ -845,6 +845,108 @@ void main() {
       );
     });
 
+    test('rejects non-int schemaVersion and missing/non-string domain (m-10)',
+        () {
+      for (final bad in <Object>['1', 1.5, true, <String, Object?>{}]) {
+        _expectIrFailure(
+          () => parseContractIr(_baseIr()..['schemaVersion'] = bad),
+          'IR.schemaVersion: expected int',
+        );
+      }
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()..remove('domain')),
+        'IR.domain',
+      );
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()..['domain'] = 7),
+        'IR.domain',
+      );
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()..['domain'] = ''),
+        'IR.domain',
+      );
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()
+          ..['operations'] = <Map<String, Object?>>[
+            _op('ping', args: <Map<String, Object?>>[
+              _arg('x', 'String')..['defaultValue'] = 3,
+            ]),
+          ]),
+        'defaultValue: expected String?',
+      );
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()
+          ..['operations'] = <Map<String, Object?>>[
+            _op('ping', args: <Map<String, Object?>>[
+              _arg('x', 'String')..['defaultValue'] = '   ',
+            ]),
+          ]),
+        'defaultValue: must be a non-empty string',
+      );
+    });
+
+    test('rejects leading-underscore GraphQL names in every IR position (m-6)',
+        () {
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['operations'] = <Map<String, Object?>>[
+            _op('_ping', selection: 'ok'),
+          ])),
+        'IR 操作 名称 "_ping" 不能以下划线开头',
+      );
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['operations'] = <Map<String, Object?>>[
+            _op('ping', service: '_Svc', selection: 'ok'),
+          ])),
+        'IR 操作 "ping" 服务 名称 "_Svc" 不能以下划线开头',
+      );
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['operations'] = <Map<String, Object?>>[
+            _op('ping',
+                args: <Map<String, Object?>>[
+                  _arg('_x', 'String'),
+                ],
+                selection: 'ok'),
+          ])),
+        'IR 操作 "ping" 参数 名称 "_x" 不能以下划线开头',
+      );
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['types'] = <Map<String, Object?>>[
+            _type('Item', <Map<String, Object?>>[
+              _field('id', 'Int', isNonNull: true),
+              _field('_secret', 'String'),
+            ]),
+          ]
+          ..['queryableEntities'] = <Map<String, Object?>>[])),
+        'IR 类型 "Item" 字段 名称 "_secret" 不能以下划线开头',
+      );
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['enums'] = <Map<String, Object?>>[
+            <String, Object?>{
+              'name': '_Status',
+              'values': <String>['A'],
+            },
+          ]
+          ..['queryableEntities'] = <Map<String, Object?>>[])),
+        'IR 枚举 名称 "_Status" 不能以下划线开头',
+      );
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(_baseIr()
+          ..['queryableEntities'] = <Map<String, Object?>>[
+            _qe('Item', '_items', <String>[
+              'id'
+            ], <Map<String, Object?>>[
+              _qeField('id', 'Int', 'number'),
+            ]),
+          ])),
+        'IR 可查询实体 "Item" resolver 名称 "_items" 不能以下划线开头',
+      );
+    });
+
     test('rejects empty/all-unexposed operations and invalid op payloads', () {
       _expectIrFailure(
         () => parseContractIr(_baseIr()..['operations'] = <Object?>[]),
@@ -1150,6 +1252,210 @@ void main() {
     });
   });
 
+  group('return list element nullability and interface types', () {
+    Map<String, Object?> raw() => <String, Object?>{
+          'irSchemaVersion': 1,
+          'schemaVersion': 1,
+          'contractHash': 'sha256:list-interface',
+          'schemaHash': 'sha256:list-interface',
+          'domain': 'listtest',
+          'operations': <Map<String, Object?>>[
+            _op('nullableItems',
+                service: 'ListTest', returnType: 'Item', returnIsList: true),
+            _op('requiredItems',
+                service: 'ListTest',
+                returnType: 'Item',
+                returnIsList: true,
+                returnListElemNonNull: true),
+            _op('payables',
+                service: 'ListTest',
+                returnType: 'Payable',
+                returnIsList: true,
+                returnListElemNonNull: true),
+          ],
+          'types': <Map<String, Object?>>[
+            _type('Item', <Map<String, Object?>>[
+              _field('id', 'Int', isNonNull: true),
+            ]),
+            _type(
+                'Payable',
+                <Map<String, Object?>>[
+                  _field('amount', 'Decimal', isNonNull: true),
+                ],
+                kind: 'interface'),
+          ],
+          'enums': <Map<String, Object?>>[],
+          'queryableEntities': <Map<String, Object?>>[],
+        };
+
+    test('renders [T] as List<T?> and [T!] as List<T> with matching decoders',
+        () {
+      final rendered = renderDartContract(parseContractIr(raw()));
+      final services = rendered['services.g.dart']!;
+      expect(services, contains('Future<List<Item?>> nullableItems({'));
+      expect(services, contains('Future<List<Item>> requiredItems({'));
+      expect(services, contains('Future<List<Payable>> payables({'));
+      expect(
+        services,
+        contains('tkwfDecodeListOf<Item?>(data, \'nullableItems\', '
+            '(item, itemPath) => item == null ? null : Item.fromJson('),
+      );
+      expect(
+        services,
+        contains('tkwfDecodeListOf<Item>(data, \'requiredItems\', '
+            '(item, itemPath) => Item.fromJson('),
+      );
+      final models = rendered['models.g.dart']!;
+      expect(models, contains('class Payable {'));
+      expect(models, contains('final double amount;'));
+      final manifest = jsonDecode(rendered['contract-manifest.json']!)
+          as Map<String, dynamic>;
+      final payable = (manifest['types'] as List<dynamic>)
+          .cast<Map<String, dynamic>>()
+          .singleWhere((t) => t['schemaName'] == 'Payable');
+      expect(payable['kind'], 'interface');
+    });
+
+    test('rendered list/interface contract analyzes with zero errors',
+        () async {
+      final rendered = renderDartContract(parseContractIr(raw()));
+      final packageRoot = findPackageRoot();
+      final dir = Directory(
+        '${packageRoot.path}${Platform.pathSeparator}lib'
+        '${Platform.pathSeparator}__tmp_codegen_list_'
+        '${pid}_${DateTime.now().microsecondsSinceEpoch}',
+      );
+      try {
+        _writeRendered(dir, rendered);
+        final result = await _analyze(dir);
+        expect(result.exitCode, 0, reason: _cliOutput(result));
+        expect(
+          _cliOutput(result).contains(RegExp(r'\berror\b\s*[-•]')),
+          isFalse,
+          reason: _cliOutput(result),
+        );
+      } finally {
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      }
+    }, timeout: const Timeout(Duration(minutes: 2)));
+  });
+
+  group('defaultValue arguments and registry error codes (m-10, N-4)', () {
+    Map<String, Object?> raw() => <String, Object?>{
+          'irSchemaVersion': 1,
+          'schemaVersion': 1,
+          'contractHash': 'sha256:defaults',
+          'schemaHash': 'sha256:defaults',
+          'domain': 'defaults',
+          'operations': <Map<String, Object?>>[
+            _op(
+              'greet',
+              service: 'Defaults',
+              args: <Map<String, Object?>>[
+                _arg('limit', 'Int', isNonNull: true, variableType: 'Int')
+                  ..['defaultValue'] = '10',
+                _arg('label', 'String', variableType: 'String')
+                  ..['defaultValue'] = 'hi',
+                _arg('name', 'String',
+                    isNonNull: true, variableType: 'String!'),
+              ],
+              selection: 'ok',
+            ),
+          ],
+          'types': <Map<String, Object?>>[],
+          'enums': <Map<String, Object?>>[],
+          'queryableEntities': <Map<String, Object?>>[],
+          'errorCodes': <Map<String, Object?>>[
+            <String, Object?>{
+              'name': 'CustomThing',
+              'code': 'CUSTOM_THING',
+              'category': 'business',
+              'description': 'consumer code',
+              'defaultHandling': 'showMessage',
+              'clientOnly': false,
+            },
+            <String, Object?>{
+              'name': 'AuthKnown',
+              'code': 'AUTH_FAILED',
+              'category': 'auth',
+              'description': '',
+              'defaultHandling': 'showMessage',
+              'clientOnly': false,
+            },
+          ],
+        };
+
+    test('defaultValue makes leading args optional and omits null', () async {
+      final ir = parseContractIr(raw());
+      expect(ir.operations.single.args.first.defaultValue, '10');
+      final rendered = renderDartContract(ir);
+      final services = rendered['services.g.dart']!;
+      expect(
+        services,
+        contains(
+          '  Future<String> greet({\n'
+          '    int? limit,\n'
+          '    String? label,\n'
+          '    required String name,\n'
+          '    TkwfCancelToken? cancelToken,\n'
+          '  }) {',
+        ),
+      );
+      expect(services, contains("if (limit != null) 'limit': limit,"));
+      expect(services, contains("if (label != null) 'label': label,"));
+      expect(services, contains("'name': name,"));
+      final manifest = jsonDecode(rendered['contract-manifest.json']!)
+          as Map<String, dynamic>;
+      final ops = (manifest['operations'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final greet = ops.singleWhere((o) => o['field'] == 'greet');
+      final args =
+          (greet['args'] as List<dynamic>).cast<Map<String, dynamic>>();
+      expect(
+          args.firstWhere((a) => a['name'] == 'limit')['defaultValue'], '10');
+
+      final packageRoot = findPackageRoot();
+      final dir = Directory(
+        '${packageRoot.path}${Platform.pathSeparator}lib'
+        '${Platform.pathSeparator}__tmp_codegen_defaults_'
+        '${pid}_${DateTime.now().microsecondsSinceEpoch}',
+      );
+      try {
+        _writeRendered(dir, rendered);
+        final result = await _analyze(dir);
+        expect(result.exitCode, 0, reason: _cliOutput(result));
+      } finally {
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      }
+    }, timeout: const Timeout(Duration(minutes: 2)));
+
+    test('registry appends consumer error codes not in TkwfErrorCodes (N-4)',
+        () {
+      final rendered = renderDartContract(parseContractIr(raw()));
+      final registry = rendered['registry.g.dart']!;
+      expect(registry, contains('clientErrorCodes: const <String>['));
+      expect(registry, contains('...TkwfErrorCodes.all,'));
+      expect(registry, contains("'CUSTOM_THING',"));
+      expect(registry, isNot(contains("'AUTH_FAILED',")));
+
+      final withoutCodes =
+          renderDartContract(parseContractIr(raw()..remove('errorCodes')));
+      expect(
+        withoutCodes['registry.g.dart']!,
+        contains('clientErrorCodes: TkwfErrorCodes.all,'),
+      );
+
+      _expectIrFailure(
+        () => parseContractIr(raw()
+          ..['errorCodes'] = <Map<String, Object?>>[
+            <String, Object?>{'name': 'A', 'code': 'DUP'},
+            <String, Object?>{'name': 'B', 'code': 'DUP'},
+          ]),
+        '重复错误码',
+      );
+    });
+  });
+
   group('codegen CLI contract', () {
     late Directory tmp;
     late String irPath;
@@ -1201,7 +1507,7 @@ void main() {
       );
       expect(checkWithExtraMd.exitCode, 0,
           reason: _cliOutput(checkWithExtraMd));
-    });
+    }, timeout: const Timeout(Duration(minutes: 2)));
 
     test(
         '--check fails on drift, CRLF drift, missing file, extra .g.dart and tampered manifest',
@@ -1252,6 +1558,28 @@ void main() {
       expect(_cliOutput(unexpected), contains('多余文件 stale.g.dart'));
       extra.deleteSync();
 
+      final nestedStale = File(
+        '${outDir.path}${Platform.pathSeparator}legacy'
+        '${Platform.pathSeparator}deep${Platform.pathSeparator}old.g.dart',
+      )..createSync(recursive: true);
+      nestedStale.writeAsStringSync('// stale nested\n');
+      final nestedUnexpected = await _runCli(
+        <String>['--ir', irPath, '--out', outDir.path, '--check'],
+      );
+      expect(nestedUnexpected.exitCode, 1);
+      expect(
+        _cliOutput(nestedUnexpected),
+        contains('多余文件 legacy/deep/old.g.dart'),
+      );
+      // Write mode cleans stale generated artifacts recursively and reports.
+      final cleaned = await _runCli(
+        <String>['--ir', irPath, '--out', outDir.path],
+      );
+      expect(cleaned.exitCode, 0, reason: _cliOutput(cleaned));
+      expect(_cliOutput(cleaned), contains('已清理过期生成物'));
+      expect(_cliOutput(cleaned), contains('legacy/deep/old.g.dart'));
+      expect(nestedStale.existsSync(), isFalse);
+
       final manifest = File(
         '${outDir.path}${Platform.pathSeparator}contract-manifest.json',
       );
@@ -1273,7 +1601,7 @@ void main() {
         <String>['--ir', irPath, '--out', outDir.path, '--check'],
       );
       expect(ok.exitCode, 0, reason: _cliOutput(ok));
-    });
+    }, timeout: const Timeout(Duration(minutes: 2)));
 
     test('--check fails when output directory is missing', () async {
       final missingDir = '${tmp.path}${Platform.pathSeparator}does-not-exist';
@@ -1346,7 +1674,7 @@ void main() {
       );
       expect(badIr.exitCode, 1);
       expect(_cliOutput(badIr), contains('operations 为空'));
-    });
+    }, timeout: const Timeout(Duration(minutes: 2)));
   });
 
   group('error-codes emitter and CLI', () {

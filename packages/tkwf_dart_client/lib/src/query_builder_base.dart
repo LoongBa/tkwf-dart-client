@@ -119,11 +119,18 @@ abstract class QueryBuilderBase<TEntity> {
   }
 
   void advancePage([int? pageSize]) {
+    final cursor = _latestCursor;
+    if (cursor == null || cursor.isEmpty) {
+      throw DomainClientError(
+        'nextPage() 缺少上一页游标：请先成功执行当前页（executePage）并确认 pageInfo.endCursor 非空；若已无下一页请勿调用 nextPage()。',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
     _page++;
     if (pageSize != null && pageSize != 0) {
       _pageSize = pageSize < 1 ? 1 : (pageSize > 100 ? 100 : pageSize);
     }
-    _afterCursor = _latestCursor;
+    _afterCursor = cursor;
   }
 
   void retreatPage([int? pageSize]) {
@@ -140,66 +147,114 @@ abstract class QueryBuilderBase<TEntity> {
 
   Future<List<TEntity>> executeList([TkwfCancelToken? cancel]) async {
     final result = await _executeAsync(cancel);
-    if (result == null) return [];
+    if (result == null) {
+      await _failInvalid(
+        "QueryBuilder: GraphQL response returned null for resolver field "
+        "'$resolverField' (expected { nodes: [...] }).",
+      );
+    }
     if (result is! Map) {
-      throw StateError(
-        "QueryBuilder: expected 'nodes' array in GraphQL response for '$resolverField'.",
+      await _failInvalid(
+        "QueryBuilder: expected an object for resolver field '$resolverField', "
+        'got ${result.runtimeType}.',
       );
     }
     final nodes = result['nodes'];
     if (nodes is! List) {
-      throw StateError(
-        "QueryBuilder: expected 'nodes' array in GraphQL response for '$resolverField'.",
+      await _failInvalid(
+        "QueryBuilder: expected 'nodes' array in GraphQL response for "
+        "'$resolverField'.",
       );
     }
-    return nodes.map<TEntity>((node) => _decodeEntity(node)).toList();
+    return _runWithDispatch(
+      () => nodes.map<TEntity>((node) => _decodeEntity(node)).toList(),
+      "QueryBuilder: invalid entity in '$resolverField'",
+    );
   }
 
   Future<TkwfPagedResponse<TEntity>> executePage(
       [TkwfCancelToken? cancel]) async {
     final raw = await _executeAsync(cancel);
-    if (raw == null) {
-      throw StateError(
-        "QueryBuilder: GraphQL response missing resolver field '$resolverField'.",
-      );
-    }
-    if (raw is! Map) {
-      throw StateError(
-        "QueryBuilder: GraphQL response missing resolver field '$resolverField'.",
+    if (raw == null || raw is! Map) {
+      await _failInvalid(
+        "QueryBuilder: GraphQL response missing resolver field "
+        "'$resolverField'.",
       );
     }
     final rawNodes = raw['nodes'];
-    final List<TEntity>? nodes = rawNodes is List
-        ? rawNodes.map<TEntity>((n) => _decodeEntity(n)).toList()
-        : null;
+    List<TEntity>? nodes;
+    if (rawNodes != null) {
+      if (rawNodes is! List) {
+        await _failInvalid(
+          "QueryBuilder: expected 'nodes' array in GraphQL response for "
+          "'$resolverField'.",
+        );
+      }
+      nodes = await _runWithDispatch(
+        () => rawNodes.map<TEntity>((n) => _decodeEntity(n)).toList(),
+        "QueryBuilder: invalid entity in '$resolverField'",
+      );
+    }
     final rawTotal = raw['totalCount'];
+    if (rawTotal is! num) {
+      await _failInvalid(
+        "QueryBuilder: expected numeric 'totalCount' in GraphQL response for "
+        "'$resolverField'.",
+      );
+    }
+    TkwfPageInfoData? pageInfo;
+    final rawPageInfo = raw['pageInfo'];
+    if (rawPageInfo != null) {
+      pageInfo = await _runWithDispatch(
+        () {
+          if (rawPageInfo is! Map) {
+            throw const FormatException('pageInfo must be an object.');
+          }
+          return TkwfPageInfoData.fromJson(
+            Map<String, dynamic>.from(rawPageInfo),
+          );
+        },
+        "QueryBuilder: invalid 'pageInfo' in GraphQL response for "
+        "'$resolverField'",
+      );
+    }
     final result = TkwfPagedResponse<TEntity>(
       nodes: nodes,
-      totalCount: rawTotal is num ? rawTotal.toInt() : 0,
+      totalCount: rawTotal.toInt(),
       pageNumber: _page,
       pageSize: _pageSize,
-      pageInfo: raw['pageInfo'] == null
-          ? null
-          : TkwfPageInfoData.fromJson(raw['pageInfo']),
+      pageInfo: pageInfo,
     );
     cacheCursor(result);
     return result;
   }
 
   Future<int> executeCount([TkwfCancelToken? cancel]) async {
-    final query = compileGraphQLCountMode();
+    final query = await _compileWithDispatch(compileGraphQLCountMode);
     final body = await context.executeRawGraphQL(query, cancel: cancel);
     final data = body['data'];
     if (data is! Map || !data.containsKey(resolverField)) {
       final available = data is Map ? data.keys.join(', ') : 'none';
-      throw StateError(
-        "QueryBuilder: GraphQL response missing resolver field '$resolverField'. Available fields: $available.",
+      await _failInvalid(
+        "QueryBuilder: GraphQL response missing resolver field "
+        "'$resolverField'. Available fields: $available.",
       );
     }
     final result = data[resolverField];
-    if (result is! Map) return 0;
+    if (result is! Map) {
+      await _failInvalid(
+        "QueryBuilder: expected an object for resolver field '$resolverField' "
+        'in count response, got ${result.runtimeType}.',
+      );
+    }
     final total = result['totalCount'];
-    return total is num ? total.toInt() : 0;
+    if (total is! num) {
+      await _failInvalid(
+        "QueryBuilder: expected numeric 'totalCount' in count response for "
+        "'$resolverField'.",
+      );
+    }
+    return total.toInt();
   }
 
   /// Deep-copies builder state; the returned builder is independent.
@@ -219,9 +274,12 @@ abstract class QueryBuilderBase<TEntity> {
   TEntity _decodeEntity(Object? node) {
     try {
       return _decode(node);
-    } on FormatException catch (err) {
+    } on DomainClientError {
+      rethrow;
+    } catch (err) {
       throw DomainClientError(
-        'Invalid "$resolverField" entity: ${err.message}',
+        'Invalid "$resolverField" entity: '
+        '${err is FormatException ? err.message : err}',
         TkwfErrorCodes.invalidArgument,
         cause: err,
       );
@@ -230,14 +288,65 @@ abstract class QueryBuilderBase<TEntity> {
 
   // ── Internals ──
 
+  Future<Never> _failInvalid(String message, {Object? cause}) async {
+    final error = DomainClientError(
+      message,
+      TkwfErrorCodes.invalidArgument,
+      cause: cause,
+    );
+    await context.dispatchError(error);
+    throw error;
+  }
+
+  /// Runs [action], normalising decode/shape failures to
+  /// `DomainClientError(INVALID_ARGUMENT)` and routing them through
+  /// `handleError` once before rethrowing.
+  Future<T> _runWithDispatch<T>(
+    T Function() action,
+    String errorMessage,
+  ) async {
+    try {
+      return action();
+    } on DomainClientError catch (err) {
+      await context.dispatchError(err);
+      rethrow;
+    } catch (err) {
+      final wrapped = DomainClientError(
+        '$errorMessage: ${err is FormatException ? err.message : err}',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+      await context.dispatchError(wrapped);
+      throw wrapped;
+    }
+  }
+
+  Future<String> _compileWithDispatch(String Function() compile) async {
+    try {
+      return compile();
+    } on DomainClientError catch (err) {
+      await context.dispatchError(err);
+      rethrow;
+    } catch (err) {
+      final wrapped = DomainClientError(
+        'QueryBuilder: $err',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+      await context.dispatchError(wrapped);
+      throw wrapped;
+    }
+  }
+
   Future<Object?> _executeAsync(TkwfCancelToken? cancel) async {
-    final query = compileGraphQL();
+    final query = await _compileWithDispatch(compileGraphQL);
     final body = await context.executeRawGraphQL(query, cancel: cancel);
     final data = body['data'];
     if (data is! Map || !data.containsKey(resolverField)) {
       final available = data is Map ? data.keys.join(', ') : 'none';
-      throw StateError(
-        "QueryBuilder: GraphQL response missing resolver field '$resolverField'. Available fields: $available.",
+      await _failInvalid(
+        "QueryBuilder: GraphQL response missing resolver field "
+        "'$resolverField'. Available fields: $available.",
       );
     }
     return data[resolverField];
@@ -249,6 +358,10 @@ abstract class QueryBuilderBase<TEntity> {
       _cursorCache[_page] = endCursor;
       _latestCursor = endCursor;
       _cursorCache.removeWhere((key, _) => key > _page);
+    } else {
+      // 响应缺/空 endCursor：不缓存，且清除前进游标，令 advancePage() fail-loud。
+      _cursorCache.remove(_page);
+      _latestCursor = null;
     }
   }
 
@@ -298,14 +411,11 @@ abstract class QueryBuilderBase<TEntity> {
     if (value is String) return jsonEncode(value);
     if (value is bool) return value ? 'true' : 'false';
     if (value is num) {
-      if (!value.isFinite) {
-        throw ArgumentError(
-          'QueryBuilder: unsupported filter value $value. NaN, Infinity, and -0 are not valid GraphQL values.',
-        );
-      }
-      if (value == 0 && value.isNegative) {
-        throw ArgumentError(
-          'QueryBuilder: unsupported filter value $value. NaN, Infinity, and -0 are not valid GraphQL values.',
+      if (!value.isFinite || (value == 0 && value.isNegative)) {
+        throw DomainClientError(
+          'QueryBuilder: unsupported filter value $value. '
+          'NaN, Infinity, and -0 are not valid GraphQL values.',
+          TkwfErrorCodes.invalidArgument,
         );
       }
       return value.toString();
@@ -324,11 +434,9 @@ abstract class QueryBuilderBase<TEntity> {
     final afterClause = (_afterCursor != null && _afterCursor!.isNotEmpty)
         ? ', after: "$_afterCursor"'
         : '';
-    final pageInfo = (_cursorCache.isNotEmpty || _afterCursor != null)
-        ? ' pageInfo { endCursor hasNextPage }'
-        : '';
+    // ADR152 G18: 首页起即请求 pageInfo，保证 advancePage() 始终有权威游标。
     return 'query { $resolverField(first: $_pageSize$afterClause$whereClause$orderClause) '
-        '{ totalCount nodes { $selected }$pageInfo } }';
+        '{ totalCount nodes { $selected } pageInfo { endCursor hasNextPage } } }';
   }
 
   String compileGraphQLCountMode() {

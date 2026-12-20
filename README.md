@@ -77,6 +77,7 @@ Flutter adapter:
 ```powershell
 cd packages/tkwf_dart_flutter
 flutter pub get
+dart format --output=none --set-exit-if-changed .
 flutter analyze --fatal-infos
 flutter test
 ```

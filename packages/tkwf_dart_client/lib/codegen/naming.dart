@@ -299,7 +299,8 @@ String escapeIdentifier(String name, Iterable<String> reserved) {
     buffer.write(valid ? ch : '_');
   }
   var candidate = buffer.toString();
-  if (!_isValidIdentifier(candidate)) candidate = '_';
+  if (!_isValidIdentifier(candidate)) candidate = 'x_';
+  if (candidate.startsWith('_')) candidate = 'x$candidate';
   while (set.contains(candidate)) {
     candidate = _withSuffix(candidate);
   }

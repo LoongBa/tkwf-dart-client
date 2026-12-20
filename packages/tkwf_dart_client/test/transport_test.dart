@@ -138,9 +138,9 @@ void main() {
           'whole': 2.0,
           'none': null,
         },
+        variableTypes: const {'meta': 'JSON', 'none': 'String!'},
         selection: 'id name',
         sessionKey: 'sk_1',
-        bearerToken: 'jwt_1',
       ));
       expect(result, {
         'data': {'me': 'ok'}
@@ -149,7 +149,7 @@ void main() {
       expect(captured.url.toString(), _url);
       expect(captured.headers['content-type'], startsWith('application/json'));
       expect(captured.headers['X-Session-Key'], 'sk_1');
-      expect(captured.headers['Authorization'], 'Bearer jwt_1');
+      expect(captured.headers.containsKey('Authorization'), isFalse);
 
       final payload = jsonDecode(captured.body) as Map<String, dynamic>;
       expect(
@@ -203,6 +203,129 @@ void main() {
       });
       expect(bodies[1]['query'], 'mutation { logout { success } }');
       expect(bodies[1].containsKey('variables'), isFalse);
+    });
+
+    test('rejects requests carrying both sessionKey and bearerToken (m-4)',
+        () async {
+      var calls = 0;
+      final transport = _graphQlTransport((_) async {
+        calls++;
+        return _jsonResponse({'data': {}});
+      });
+      for (final call in <Future<Object?> Function()>[
+        () => transport.execute(const TkwfRequest(
+              field: 'me',
+              kind: TkwfOperationKind.query,
+              sessionKey: 'sk',
+              bearerToken: ' jwt ',
+            )),
+        () => transport.executeRawGraphQL(
+              'query { me }',
+              sessionKey: 'sk',
+              bearerToken: 'jwt',
+            ),
+      ]) {
+        await expectLater(
+          Future<Object?>.sync(call),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)),
+        );
+      }
+      expect(calls, 0);
+    });
+
+    test('rejects untyped null/Map/list-with-null variables (m-5)', () async {
+      var calls = 0;
+      final transport = _graphQlTransport((_) async {
+        calls++;
+        return _jsonResponse({'data': {}});
+      });
+      final invalid = <Map<String, Object?>>[
+        {'x': null},
+        {
+          'input': {'a': 1}
+        },
+        {
+          'ids': [1, null]
+        },
+        {
+          'items': [
+            {'a': 1}
+          ]
+        },
+      ];
+      for (final variables in invalid) {
+        final key = variables.keys.single;
+        await expectLater(
+          Future<Object?>.sync(() => transport.execute(TkwfRequest(
+                field: 'me',
+                kind: TkwfOperationKind.query,
+                variables: variables,
+              ))),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message', contains('"\$$key"'))),
+          reason: 'variables=$variables',
+        );
+      }
+      expect(calls, 0);
+
+      // Explicit variableTypes lift the restriction.
+      await transport.execute(TkwfRequest(
+        field: 'me',
+        kind: TkwfOperationKind.query,
+        variables: {
+          'input': {'a': 1}
+        },
+        variableTypes: const {'input': 'JSON'},
+      ));
+      expect(calls, 1);
+    });
+
+    test('rejects invalid endpoint URLs without sending or retrying (m-3)',
+        () async {
+      for (final url in <String>[
+        '/graphql',
+        'ftp://example.test/graphql',
+        'https:///graphql',
+        'not a url',
+      ]) {
+        var calls = 0;
+        final transport = GraphQLTransport(TransportOptions(
+          url: url,
+          retry: const TkwfRetryConfig(maxAttempts: 3, baseDelaySeconds: 0),
+          httpClient: MockClient((_) async {
+            calls++;
+            return _jsonResponse({'data': {}});
+          }),
+        ));
+        await expectLater(
+          transport.execute(
+            const TkwfRequest(field: 'me', kind: TkwfOperationKind.query),
+          ),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message', contains('Invalid'))),
+          reason: 'url=$url',
+        );
+        expect(calls, 0, reason: 'url=$url');
+      }
+    });
+
+    test('non-network failures are rethrown, not mapped to NETWORK_ERROR (m-3)',
+        () async {
+      var calls = 0;
+      final transport = _graphQlTransport((_) async {
+        calls++;
+        throw StateError('boom');
+      });
+      await expectLater(
+        transport.execute(
+          const TkwfRequest(field: 'me', kind: TkwfOperationKind.query),
+        ),
+        throwsA(isA<StateError>()),
+      );
+      expect(calls, 1);
     });
 
     test('inferGraphQLType covers primitives, lists, maps and strings', () {
@@ -328,6 +451,44 @@ void main() {
         ),
         throwsA(isA<DomainClientError>()
             .having((e) => e.retryAfterSeconds, 'retryAfterSeconds', 5)),
+      );
+
+      // m-8: header lookup is case-insensitive even for custom clients.
+      final upper = _graphQlTransport((_) async {
+        return http.Response.bytes(
+          utf8.encode(jsonEncode({'errorCode': 'RATE_LIMITED'})),
+          429,
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'RETRY-AFTER': '17',
+          },
+        );
+      });
+      await expectLater(
+        upper.execute(
+          const TkwfRequest(field: 'me', kind: TkwfOperationKind.query),
+        ),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.rateLimited)
+            .having((e) => e.retryAfterSeconds, 'retryAfterSeconds', 17)),
+      );
+
+      final pastDate = _graphQlTransport((_) async {
+        return http.Response.bytes(
+          utf8.encode(jsonEncode({'errorCode': 'RATE_LIMITED'})),
+          429,
+          headers: {
+            'content-type': 'application/json; charset=utf-8',
+            'Retry-After': 'Wed, 21 Oct 2015 07:28:00 GMT',
+          },
+        );
+      });
+      await expectLater(
+        pastDate.execute(
+          const TkwfRequest(field: 'me', kind: TkwfOperationKind.query),
+        ),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.retryAfterSeconds, 'retryAfterSeconds', 0)),
       );
     });
 
@@ -489,6 +650,25 @@ void main() {
           reason: 'error type ${error.runtimeType}',
         );
       }
+    });
+
+    test('pre-cancelled execution fails loud without handler call', () async {
+      var calls = 0;
+      final transport = TkwfMockTransport((_) async {
+        calls++;
+        return {'data': {}};
+      });
+      final token = TkwfCancelToken()..cancel();
+      await expectLater(
+        transport.execute(TkwfRequest(
+          field: 'me',
+          kind: TkwfOperationKind.query,
+          cancel: token,
+        )),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.cancelled)),
+      );
+      expect(calls, 0);
     });
 
     test('cancelled tokens fail loud without or during HTTP send', () async {
@@ -853,6 +1033,24 @@ void main() {
         );
       });
       expect(headers.last.containsKey('X-Tenant-Id'), isFalse);
+
+      await TkwfTenantScope.runWithTenant(null, () {
+        return TkwfTenantScope.runWithTenantValue(
+          const TenantInherit(),
+          () => transport.execute(
+            const TkwfRequest(field: 'x', kind: TkwfOperationKind.query),
+          ),
+        );
+      });
+      expect(headers.last['X-Tenant-Id'], 'tenant-provider');
+
+      await TkwfTenantScope.runWithTenantValue(
+        const TenantSpecific('tenant-explicit'),
+        () => transport.execute(
+          const TkwfRequest(field: 'x', kind: TkwfOperationKind.query),
+        ),
+      );
+      expect(headers.last['X-Tenant-Id'], 'tenant-explicit');
 
       providerValue = '   ';
       await transport.execute(

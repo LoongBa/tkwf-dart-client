@@ -98,6 +98,24 @@ class _SlowWriteStorage extends RecordingStorage {
   }
 }
 
+/// Storage whose delete pauses on a gate, recording start/finish events so
+/// tests can assert callback ordering relative to persistence completion.
+class _GatedDeleteStorage extends RecordingStorage {
+  _GatedDeleteStorage(this.events);
+
+  final List<String> events;
+  Completer<void>? deleteGate;
+
+  @override
+  Future<void> delete(String key) async {
+    events.add('delete-start');
+    final gate = deleteGate;
+    if (gate != null) await gate.future;
+    await super.delete(key);
+    events.add('delete-done');
+  }
+}
+
 void main() {
   group('TkwfHost lifecycle', () {
     test(
@@ -218,6 +236,38 @@ void main() {
       expect(diagnostics, hasLength(1));
       expect(diagnostics.single.cause, isA<FormatException>());
       expect(host.authState, const TkwfAuthUnauthenticated());
+    });
+
+    test('valid JSON without a usable session is cleared and reported (m-11)',
+        () async {
+      for (final raw in <String>[
+        '{}',
+        '{"sessionKey":""}',
+        jsonEncode({'externalSession': <String, Object?>{}}),
+        jsonEncode({
+          'externalSession': {'accessToken': '', 'refreshToken': 'r'}
+        }),
+      ]) {
+        final diagnostics = <DomainClientError>[];
+        final storage = RecordingStorage(seed: {_sessionKey: raw});
+        final host = _createHost(
+          transport: TkwfMockTransport((_) => {'data': {}}),
+          storage: storage,
+          options: TkwfOptions(onGlobalError: diagnostics.add),
+        );
+        await host.bootstrap();
+        expect(storage.deleteCount, 1, reason: raw);
+        expect(storage.values.containsKey(_sessionKey), isFalse, reason: raw);
+        expect(diagnostics, hasLength(1), reason: raw);
+        expect(diagnostics.single.code, TkwfErrorCodes.unknown, reason: raw);
+        expect(
+          diagnostics.single.message,
+          contains('no usable session'),
+          reason: raw,
+        );
+        expect(diagnostics.single.cause, isNull, reason: raw);
+        expect(host.authState, const TkwfAuthUnauthenticated(), reason: raw);
+      }
     });
 
     test('storage read error propagates and allows retry', () async {
@@ -577,6 +627,174 @@ void main() {
       await expectLater(
           user.queryRaw<Object?>('explode'), throwsA(isA<DomainClientError>()));
       expect(authRequiredCalls, 2);
+    });
+
+    test(
+        'storage write failure during login keeps session/authChanges consistent',
+        () async {
+      final storage = RecordingStorage()
+        ..writeErrorOnce = StateError('disk full');
+      final host = _createHost(
+        transport: TkwfMockTransport((_) => _loginBody()),
+        storage: storage,
+      );
+      final states = <TkwfAuthState>[];
+      host.authChanges.listen(states.add);
+      await host.bootstrap();
+      states.clear();
+
+      await expectLater(
+        host.guest.loginAs(userName: 'admin', password: 'secret'),
+        throwsA(isA<StateError>()),
+      );
+      expect(host.isAuthenticated, isFalse);
+      expect(host.authState, const TkwfAuthUnauthenticated());
+      expect(host.currentUser, isNull);
+      expect(states, isEmpty);
+      expect(storage.values.containsKey(_sessionKey), isFalse);
+
+      // Retrying after storage recovers succeeds and emits once.
+      final payload =
+          await host.guest.loginAs(userName: 'admin', password: 'secret');
+      expect(payload.success, isTrue);
+      expect(host.isAuthenticated, isTrue);
+      expect(storage.values.containsKey(_sessionKey), isTrue);
+      expect(states, [isA<TkwfSessionKeyAuth>()]);
+    });
+
+    test(
+        'storage delete failure during logout keeps session/authChanges consistent',
+        () async {
+      final storage = RecordingStorage();
+      final host = _createHost(
+        transport: TkwfMockTransport((request) async {
+          if (request.field == 'loginByPassword') return _loginBody();
+          if (request.field == 'logout') {
+            return {
+              'data': {
+                'logout': {'success': true}
+              }
+            };
+          }
+          return {'data': {}};
+        }),
+        storage: storage,
+      );
+      await host.bootstrap();
+      await host.guest.loginAs(userName: 'admin', password: 'secret');
+      final states = <TkwfAuthState>[];
+      host.authChanges.listen(states.add);
+      storage.deleteErrorOnce = StateError('delete failed');
+
+      await expectLater(host.user.logout(), throwsA(isA<StateError>()));
+      expect(host.isAuthenticated, isTrue);
+      expect(host.authState, isA<TkwfSessionKeyAuth>());
+      expect(host.currentUser, isNotNull);
+      expect(states, isEmpty);
+      expect(storage.values.containsKey(_sessionKey), isTrue);
+
+      await host.user.logout();
+      expect(host.isAuthenticated, isFalse);
+      expect(host.authState, const TkwfAuthUnauthenticated());
+      expect(states, [const TkwfAuthUnauthenticated()]);
+      expect(storage.values.containsKey(_sessionKey), isFalse);
+    });
+
+    test(
+        'concurrent 401 cleanup joins one delete; onAuthRequired fires after delete completes',
+        () async {
+      final events = <String>[];
+      final storage = _GatedDeleteStorage(events);
+      final host = _createHost(
+        transport: TkwfMockTransport((request) async {
+          if (request.field == 'loginByPassword') return _loginBody();
+          throw DomainClientError(
+            'session expired',
+            TkwfErrorCodes.authExpired,
+            httpStatus: 401,
+          );
+        }),
+        storage: storage,
+        options:
+            TkwfOptions(onAuthRequired: () => events.add('onAuthRequired')),
+      );
+      await host.bootstrap();
+      await host.guest.loginAs(userName: 'admin', password: 'secret');
+      host.authChanges
+          .listen((state) => events.add('auth:${state.runtimeType}'));
+      storage.deleteGate = Completer<void>();
+
+      final user = host.user;
+      final first = user
+          .queryRaw<Object?>('a')
+          .then<Object?>((v) => v, onError: (e) => e);
+      final second = user
+          .queryRaw<Object?>('b')
+          .then<Object?>((v) => v, onError: (e) => e);
+      for (var i = 0; i < 500 && !events.contains('delete-start'); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      expect(events, ['delete-start']);
+      events.add('before-gate');
+      storage.deleteGate!.complete();
+      final results = await Future.wait([first, second]);
+
+      expect(results, everyElement(isA<DomainClientError>()));
+      expect(storage.deleteCount, 1);
+      expect(storage.values.containsKey(_sessionKey), isFalse);
+      expect(events, [
+        'delete-start',
+        'before-gate',
+        'delete-done',
+        'auth:TkwfAuthUnauthenticated',
+        'onAuthRequired',
+      ]);
+      expect(host.authState, const TkwfAuthUnauthenticated());
+    });
+
+    test(
+        'storage delete failure on 401 cleanup preserves session and skips onAuthRequired',
+        () async {
+      var throwAuth = false;
+      final storage = RecordingStorage();
+      final transport = TkwfMockTransport((request) async {
+        if (request.field == 'loginByPassword') return _loginBody();
+        if (throwAuth) {
+          throw DomainClientError(
+            '未登录或会话已过期',
+            TkwfErrorCodes.authRequired,
+            httpStatus: 401,
+          );
+        }
+        return {'data': {}};
+      });
+      var authRequiredCalls = 0;
+      final globalErrors = <DomainClientError>[];
+      final host = _createHost(
+        transport: transport,
+        storage: storage,
+        options: TkwfOptions(
+          onAuthRequired: () => authRequiredCalls++,
+          onGlobalError: globalErrors.add,
+        ),
+      );
+      await host.bootstrap();
+      await host.guest.loginAs(userName: 'admin', password: 'secret');
+      final states = <TkwfAuthState>[];
+      host.authChanges.listen(states.add);
+      throwAuth = true;
+      storage.deleteErrorOnce = StateError('storage unavailable');
+
+      await expectLater(
+          host.user.queryRaw<Object?>('explode'), throwsA(isA<StateError>()));
+      expect(authRequiredCalls, 0);
+      expect(host.isAuthenticated, isTrue);
+      expect(host.authState, isA<TkwfSessionKeyAuth>());
+      expect(host.currentUser, isNotNull);
+      expect(states, isEmpty);
+      expect(storage.values.containsKey(_sessionKey), isTrue);
+      expect(globalErrors, hasLength(1));
+      expect(globalErrors.single.code, TkwfErrorCodes.authRequired);
     });
 
     test('externalJwt 401 keeps refreshToken and session', () async {

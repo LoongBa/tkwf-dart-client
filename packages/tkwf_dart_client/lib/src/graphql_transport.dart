@@ -24,7 +24,7 @@ class GraphQLTransport extends BaseHttpTransport
     final varNames = variables?.keys.toList() ?? const <String>[];
     final varDecl = varNames.isEmpty
         ? ''
-        : '(${varNames.map((v) => '\$$v: ${variableTypes?[v] ?? inferGraphQLType(variables![v])}').join(', ')})';
+        : '(${varNames.map((v) => '\$$v: ${_resolveVariableType(v, variables![v], variableTypes?[v])}').join(', ')})';
     final varPass = varNames.isEmpty
         ? ''
         : '(${varNames.map((v) => '$v: \$$v').join(', ')})';
@@ -34,12 +34,20 @@ class GraphQLTransport extends BaseHttpTransport
     final document =
         '${request.kind.name}$varDecl { ${request.field}$varPass$sel }';
 
-    final headers = <String, String>{'Content-Type': 'application/json'};
-    if (request.sessionKey != null && request.sessionKey!.isNotEmpty) {
-      headers['X-Session-Key'] = request.sessionKey!;
+    final sessionKey = request.sessionKey ?? '';
+    final bearerToken = request.bearerToken ?? '';
+    if (sessionKey.trim().isNotEmpty && bearerToken.trim().isNotEmpty) {
+      throw DomainClientError(
+        'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
+        TkwfErrorCodes.invalidArgument,
+      );
     }
-    if (request.bearerToken != null && request.bearerToken!.isNotEmpty) {
-      headers['Authorization'] = 'Bearer ${request.bearerToken}';
+    final headers = <String, String>{'Content-Type': 'application/json'};
+    if (sessionKey.isNotEmpty) {
+      headers['X-Session-Key'] = sessionKey;
+    }
+    if (bearerToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $bearerToken';
     }
 
     final timestamp = DateTime.now().toUtc().toIso8601String();
@@ -130,12 +138,21 @@ class GraphQLTransport extends BaseHttpTransport
     String? bearerToken,
     TkwfCancelToken? cancel,
   }) {
-    final headers = <String, String>{'Content-Type': 'application/json'};
-    if (sessionKey != null && sessionKey.isNotEmpty) {
-      headers['X-Session-Key'] = sessionKey;
+    final effectiveSessionKey = sessionKey ?? '';
+    final effectiveBearerToken = bearerToken ?? '';
+    if (effectiveSessionKey.trim().isNotEmpty &&
+        effectiveBearerToken.trim().isNotEmpty) {
+      throw DomainClientError(
+        'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
+        TkwfErrorCodes.invalidArgument,
+      );
     }
-    if (bearerToken != null && bearerToken.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $bearerToken';
+    final headers = <String, String>{'Content-Type': 'application/json'};
+    if (effectiveSessionKey.isNotEmpty) {
+      headers['X-Session-Key'] = effectiveSessionKey;
+    }
+    if (effectiveBearerToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $effectiveBearerToken';
     }
     final timestamp = DateTime.now().toUtc().toIso8601String();
     final ctx = RequestContext(
@@ -156,7 +173,51 @@ class GraphQLTransport extends BaseHttpTransport
   }
 }
 
-/// Infers a GraphQL variable type for untyped Dart values.
+/// Resolves one GraphQL variable declaration type.
+///
+/// Explicit [variableTypes] always win. Without an explicit type, only pure
+/// scalar values (and lists of scalars) are inferred; `null` and object/Map
+/// shapes fail loud as `INVALID_ARGUMENT` instead of guessing `String!`/`JSON`.
+String _resolveVariableType(
+  String name,
+  Object? value,
+  String? explicit,
+) {
+  final trimmed = explicit?.trim() ?? '';
+  if (trimmed.isNotEmpty) return trimmed;
+  if (value == null) {
+    throw DomainClientError(
+      'Cannot infer GraphQL type for null variable "\$$name"; '
+      'provide variableTypes.',
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+  if (value is Map) {
+    throw DomainClientError(
+      'Cannot infer GraphQL type for object variable "\$$name"; '
+      'provide variableTypes.',
+      TkwfErrorCodes.invalidArgument,
+    );
+  }
+  if (value is List) {
+    for (final item in value) {
+      if (item == null || item is Map) {
+        throw DomainClientError(
+          'Cannot infer GraphQL type for list variable "\$$name" containing '
+          '${item == null ? 'null' : 'object'} entries; provide variableTypes.',
+          TkwfErrorCodes.invalidArgument,
+        );
+      }
+    }
+  }
+  return inferGraphQLType(value);
+}
+
+/// Infers a GraphQL variable type for untyped pure-scalar Dart values.
+///
+/// Runtime fallback only; used by [GraphQLTransport] when no explicit
+/// `variableTypes` entry was supplied for a scalar value. Null/object shapes
+/// are rejected before reaching this helper.
 String inferGraphQLType(Object? value) {
   if (value == null) return 'String!';
   if (value is bool) return 'Boolean!';

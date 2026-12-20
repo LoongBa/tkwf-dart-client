@@ -85,6 +85,26 @@ void main() {
         return TkwfTenantScope.current();
       });
       expect(suppressed, isA<TenantSuppress>());
+
+      final reInherited = await TkwfScope.runWithTenantValue(
+        host,
+        const TenantInherit(),
+        () async => TkwfTenantScope.current(),
+      );
+      expect(reInherited, isA<TenantInherit>());
+
+      final nestedInherit = TkwfScope.runWithTenantValue(
+        host,
+        const TenantSuppress(),
+        () => TkwfScope.runWithTenantValue(
+          host,
+          const TenantInherit(),
+          () => TkwfScope.runWithTenant(host, 'nested', () {
+            return TkwfTenantScope.current();
+          }),
+        ),
+      );
+      expect((nestedInherit as TenantSpecific).id, 'nested');
       await host.dispose();
     });
   });

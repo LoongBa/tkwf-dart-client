@@ -67,6 +67,10 @@ class TkwfContext {
       rethrow;
     }
   }
+
+  /// Routes a local decode/shape failure (already normalised to
+  /// [DomainClientError]) through `handleError` before the caller rethrows.
+  Future<void> dispatchError(Object error) => _delegate.dispatchError(error);
 }
 
 /// Base class for generated service facades (`AuthService`, etc.).
@@ -92,12 +96,18 @@ abstract class TkwfService {
     ));
     try {
       return decodeOperationField<T>(body, operation.field, decode);
-    } on FormatException catch (err) {
-      throw DomainClientError(
-        'Invalid "${operation.field}" response: ${err.message}',
+    } on DomainClientError catch (err) {
+      await context.dispatchError(err);
+      rethrow;
+    } catch (err) {
+      final wrapped = DomainClientError(
+        'Invalid "${operation.field}" response: '
+        '${err is FormatException ? err.message : err}',
         TkwfErrorCodes.invalidArgument,
         cause: err,
       );
+      await context.dispatchError(wrapped);
+      throw wrapped;
     }
   }
 }

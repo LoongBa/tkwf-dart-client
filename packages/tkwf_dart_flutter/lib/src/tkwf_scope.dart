@@ -34,10 +34,23 @@ class TkwfScope extends InheritedWidget {
     return context.dependOnInheritedWidgetOfExactType<TkwfScope>()?.host;
   }
 
-  /// Runs [body] with a Zone-scoped tenant override.
+  /// Runs [body] with an explicit three-state tenant override.
   ///
-  /// Delegates to [TkwfTenantScope.runWithTenant]; [host] identifies the
-  /// application host for call-site clarity (the override itself is ambient).
+  /// Delegates to [TkwfTenantScope.runWithTenantValue]; [host] identifies the
+  /// application host for call-site clarity (the override itself is ambient
+  /// to the current [Zone]/task and applies to every host called inside it).
+  static R runWithTenantValue<R>(
+    TkwfHost host,
+    TenantScopeValue value,
+    R Function() body,
+  ) {
+    return TkwfTenantScope.runWithTenantValue(value, body);
+  }
+
+  /// Convenience overload: null/blank suppresses `X-Tenant-Id`, non-empty
+  /// sends that id. Delegates to [TkwfTenantScope.runWithTenant]; the override
+  /// is Zone/task-scoped (applies to every host called inside [body]), not
+  /// scoped to [host].
   static R runWithTenant<R>(
     TkwfHost host,
     String? tenantId,

@@ -52,6 +52,16 @@ class DomainClientUser {
 
   final Set<void Function(DomainClientError error)> _globalErrorHandlers = {};
 
+  /// Serialized tail for session mutations: each mutation waits for the
+  /// previous one so storage and in-memory session always transition together
+  /// (persist-first, then swap memory, then notify). Errors stay with the
+  /// individual caller and never poison the chain.
+  Future<void> _sessionTail = Future<void>.value();
+
+  /// Single-flight in-progress local clear (logout / auth-expired cleanup) so
+  /// concurrent 401s share one storage delete and observe its completion.
+  Future<void>? _clearFuture;
+
   /// Called when the session expired / authentication is required.
   void Function()? onAuthRequired;
 
@@ -77,15 +87,6 @@ class DomainClientUser {
 
   String? get _bearerToken => _externalSession?.accessToken;
 
-  TkwfSession get _snapshot => TkwfSession(
-        sessionKey: (_sessionKey != null && _sessionKey!.isNotEmpty)
-            ? _sessionKey
-            : null,
-        userName: _userName,
-        displayName: _displayName,
-        externalSession: _externalSession,
-      );
-
   /// Internal wiring by [TkwfHost]; not intended for application code.
   void attach({
     required TkwfContext context,
@@ -107,25 +108,51 @@ class DomainClientUser {
 
   // ── Auth helpers ──
 
-  Future<void> _applySessionKeyPayload(TkwfLoginPayload payload) async {
-    _sessionKey = payload.sessionKey;
-    _userName = payload.userName;
-    _displayName = payload.displayName;
-    _externalSession = null;
-    _authExpiredNotified = false;
-    await _persist();
-    _notifySessionChanged();
+  Future<void> _applySessionKeyPayload(TkwfLoginPayload payload) {
+    final key = payload.sessionKey;
+    return _commitSession(
+      TkwfSession(
+        sessionKey: (key != null && key.isNotEmpty) ? key : null,
+        userName: payload.userName,
+        displayName: payload.displayName,
+      ),
+      resetAuthExpiredNotified: true,
+    );
   }
 
-  Future<void> _persist() async {
-    if (_sessionKey != null || _externalSession != null) {
-      await _storage.write(_storageKey, _encodeSnapshot());
+  Future<void> _commitSession(
+    TkwfSession next, {
+    required bool resetAuthExpiredNotified,
+  }) {
+    return _serialized(() async {
+      await _persistSession(next);
+      _applySessionFields(next);
+      if (resetAuthExpiredNotified) _authExpiredNotified = false;
+      _notifySessionChanged();
+    });
+  }
+
+  Future<T> _serialized<T>(Future<T> Function() action) {
+    final run = _sessionTail.then((_) => action());
+    _sessionTail =
+        run.then<void>((_) {}, onError: (Object _, StackTrace __) {});
+    return run;
+  }
+
+  Future<void> _persistSession(TkwfSession session) async {
+    if (session.isAuthenticated) {
+      await _storage.write(_storageKey, jsonEncode(session.toJson()));
     } else {
       await _storage.delete(_storageKey);
     }
   }
 
-  String _encodeSnapshot() => jsonEncode(_snapshot.toJson());
+  void _applySessionFields(TkwfSession session) {
+    _sessionKey = session.sessionKey;
+    _userName = session.sessionKey != null ? session.userName : null;
+    _displayName = session.sessionKey != null ? session.displayName : null;
+    _externalSession = session.externalSession;
+  }
 
   void _notifySessionChanged() {
     _bridge?.onSessionChanged();
@@ -158,6 +185,88 @@ class DomainClientUser {
       'Malformed response for "$field".',
       TkwfErrorCodes.invalidArgument,
     );
+  }
+
+  /// Decodes a response payload, normalising decode failures to
+  /// `DomainClientError(INVALID_ARGUMENT)` and routing them through
+  /// [handleError] before rethrowing.
+  Future<T> _runDecode<T>(
+    String operation,
+    FutureOr<T> Function() action,
+  ) async {
+    try {
+      return await action();
+    } on DomainClientError catch (err) {
+      await _dispatchError(err);
+      rethrow;
+    } catch (err) {
+      final wrapped = DomainClientError(
+        'Invalid "$operation" response: '
+        '${err is FormatException ? err.message : err}',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+      await _dispatchError(wrapped);
+      throw wrapped;
+    }
+  }
+
+  /// Runs a local crypto step, normalising crypto errors (invalid challenge
+  /// salt/token/iterations) to `DomainClientError(INVALID_ARGUMENT)` and
+  /// routing them through [handleError].
+  Future<T> _runCrypto<T>(
+    String operation,
+    FutureOr<T> Function() action,
+  ) async {
+    try {
+      return await action();
+    } on DomainClientError catch (err) {
+      await _dispatchError(err);
+      rethrow;
+    } catch (err) {
+      final wrapped = DomainClientError(
+        'Secure auth computation failed for "$operation": $err',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+      await _dispatchError(wrapped);
+      throw wrapped;
+    }
+  }
+
+  Future<Never> _failInvalidArgument(String operation, String message) async {
+    final err = DomainClientError(
+      '$operation: $message',
+      TkwfErrorCodes.invalidArgument,
+    );
+    await _dispatchError(err);
+    throw err;
+  }
+
+  /// Raw escape hatch (`queryRaw`/`mutate`) type guard: null/object variables
+  /// (and lists containing them) require an explicit `variableTypes` entry.
+  Future<void> _validateRawVariables(
+    String operation,
+    String field,
+    Map<String, dynamic>? variables,
+    Map<String, String>? variableTypes,
+  ) async {
+    if (variables == null) return;
+    for (final entry in variables.entries) {
+      final explicit = variableTypes?[entry.key]?.trim() ?? '';
+      if (explicit.isNotEmpty) continue;
+      final value = entry.value;
+      final invalid = value == null ||
+          value is Map ||
+          (value is List && value.any((item) => item == null || item is Map));
+      if (invalid) {
+        await _failInvalidArgument(
+          operation,
+          '变量 "${entry.key}" 为 null/对象（或含 null/对象的列表），'
+          '无法推断 GraphQL 类型；请显式提供 variableTypes。',
+        );
+      }
+    }
   }
 
   // ── Login ──
@@ -195,14 +304,21 @@ class DomainClientUser {
       field: 'loginByPassword',
       kind: TkwfOperationKind.mutation,
       variables: {'userName': userName, 'password': password},
+      variableTypes: const {
+        'userName': 'String!',
+        'password': 'String!',
+      },
       selection: _loginSelection,
       cancel: cancel,
     ));
-    final payload = decodeOperationField<TkwfLoginPayload>(
-      body,
+    final payload = await _runDecode(
       'loginByPassword',
-      (data) =>
-          TkwfLoginPayload.fromJson(_decodeObject(data, 'loginByPassword')),
+      () => decodeOperationField<TkwfLoginPayload>(
+        body,
+        'loginByPassword',
+        (data) =>
+            TkwfLoginPayload.fromJson(_decodeObject(data, 'loginByPassword')),
+      ),
     );
     if (payload.success) {
       await _applySessionKeyPayload(payload);
@@ -236,11 +352,14 @@ class DomainClientUser {
       selection: _loginSelection,
       cancel: cancel,
     ));
-    final payload = decodeOperationField<TkwfLoginPayload>(
-      body,
+    final payload = await _runDecode(
       'loginByContext',
-      (data) =>
-          TkwfLoginPayload.fromJson(_decodeObject(data, 'loginByContext')),
+      () => decodeOperationField<TkwfLoginPayload>(
+        body,
+        'loginByContext',
+        (data) =>
+            TkwfLoginPayload.fromJson(_decodeObject(data, 'loginByContext')),
+      ),
     );
     if (payload.success) {
       await _applySessionKeyPayload(payload);
@@ -266,21 +385,30 @@ class DomainClientUser {
       field: 'requestChallenge',
       kind: TkwfOperationKind.query,
       variables: {'userName': userName},
+      variableTypes: const {'userName': 'String!'},
       selection: 'challengeToken salt iterations',
       cancel: cancel,
     ));
-    final challenge = decodeOperationField<TkwfChallengeResponse>(
-      challengeBody,
+    final challenge = await _runDecode(
       'requestChallenge',
-      (data) => TkwfChallengeResponse.fromJson(
-          _decodeObject(data, 'requestChallenge')),
+      () => decodeOperationField<TkwfChallengeResponse>(
+        challengeBody,
+        'requestChallenge',
+        (data) => TkwfChallengeResponse.fromJson(
+            _decodeObject(data, 'requestChallenge')),
+      ),
     );
     final iters = iterations ?? challenge.iterations;
-    final clientHash = await cryptoImpl.pbkdf2(password, challenge.salt, iters);
+    final clientHash = await _runCrypto(
+      'loginSecure',
+      () => cryptoImpl.pbkdf2(password, challenge.salt, iters),
+    );
 
     onProgress?.call('signing');
-    final response =
-        await cryptoImpl.hmac(clientHash, challenge.challengeToken);
+    final response = await _runCrypto(
+      'loginSecure',
+      () => cryptoImpl.hmac(clientHash, challenge.challengeToken),
+    );
 
     onProgress?.call('submitting');
     return loginByContext(
@@ -302,9 +430,13 @@ class DomainClientUser {
   }) async {
     final cryptoImpl = crypto ?? AuthCrypto.instance;
     final iters = iterations ?? 600000;
-    final salt = cryptoImpl.randomSalt();
-    final clientHashBytes = await cryptoImpl.pbkdf2(password, salt, iters);
-    final clientHash = cryptoImpl.bytesToHex(clientHashBytes);
+    late String salt;
+    late String clientHash;
+    await _runCrypto('registerSecure', () async {
+      salt = cryptoImpl.randomSalt();
+      final clientHashBytes = await cryptoImpl.pbkdf2(password, salt, iters);
+      clientHash = cryptoImpl.bytesToHex(clientHashBytes);
+    });
     final body = await _send(TkwfRequest(
       field: 'registerSecure',
       kind: TkwfOperationKind.query,
@@ -315,11 +447,14 @@ class DomainClientUser {
       selection: 'success message',
       cancel: cancel,
     ));
-    return decodeOperationField<TkwfRegisterResult>(
-      body,
+    return _runDecode(
       'registerSecure',
-      (data) =>
-          TkwfRegisterResult.fromJson(_decodeObject(data, 'registerSecure')),
+      () => decodeOperationField<TkwfRegisterResult>(
+        body,
+        'registerSecure',
+        (data) =>
+            TkwfRegisterResult.fromJson(_decodeObject(data, 'registerSecure')),
+      ),
     );
   }
 
@@ -344,18 +479,17 @@ class DomainClientUser {
         TkwfErrorCodes.jwtSessionInvalid,
       );
     }
-    _sessionKey = null;
-    _externalSession = ExternalSession(
-      accessToken: result.accessToken,
-      refreshToken: result.refreshToken,
-      expiresAt:
-          DateTime.now().millisecondsSinceEpoch + result.expiresIn * 1000,
+    await _commitSession(
+      TkwfSession(
+        externalSession: ExternalSession(
+          accessToken: result.accessToken,
+          refreshToken: result.refreshToken,
+          expiresAt:
+              DateTime.now().millisecondsSinceEpoch + result.expiresIn * 1000,
+        ),
+      ),
+      resetAuthExpiredNotified: true,
     );
-    _userName = null;
-    _displayName = null;
-    _authExpiredNotified = false;
-    await _persist();
-    _notifySessionChanged();
   }
 
   /// External IdP login (JWT session). Requires an external-login-capable
@@ -436,24 +570,34 @@ class DomainClientUser {
           TkwfErrorCodes.jwtSessionInvalid,
         );
       }
-      _externalSession = ExternalSession(
-        accessToken: result.accessToken,
-        refreshToken: result.refreshToken,
-        expiresAt:
-            DateTime.now().millisecondsSinceEpoch + result.expiresIn * 1000,
+      await _commitSession(
+        TkwfSession(
+          externalSession: ExternalSession(
+            accessToken: result.accessToken,
+            refreshToken: result.refreshToken,
+            expiresAt:
+                DateTime.now().millisecondsSinceEpoch + result.expiresIn * 1000,
+          ),
+        ),
+        resetAuthExpiredNotified: true,
       );
-      _authExpiredNotified = false;
-      await _persist();
-      _notifySessionChanged();
       return result;
     } catch (err) {
+      Object? cleanupError;
+      StackTrace? cleanupStack;
       if (err is DomainClientError &&
           err.code == TkwfErrorCodes.jwtSessionInvalid) {
-        _externalSession = null;
-        await _persist();
-        _notifySessionChanged();
+        try {
+          await _clearLocalState();
+        } catch (e, st) {
+          cleanupError = e;
+          cleanupStack = st;
+        }
       }
       await _dispatchError(err);
+      if (cleanupError != null) {
+        Error.throwWithStackTrace(cleanupError, cleanupStack!);
+      }
       rethrow;
     }
   }
@@ -468,6 +612,7 @@ class DomainClientUser {
           field: 'logout',
           kind: TkwfOperationKind.mutation,
           variables: {'broadcast': broadcast},
+          variableTypes: const {'broadcast': 'Boolean!'},
           selection: 'success',
           cancel: cancel,
         ));
@@ -498,13 +643,22 @@ class DomainClientUser {
     }
   }
 
-  Future<void> _clearLocalState() async {
-    _sessionKey = null;
-    _userName = null;
-    _displayName = null;
-    _externalSession = null;
-    await _persist();
-    _notifySessionChanged();
+  Future<void> _clearLocalState() {
+    final inFlight = _clearFuture;
+    if (inFlight != null) return inFlight;
+    late final Future<void> future;
+    future = _serialized(() async {
+      try {
+        const empty = TkwfSession();
+        await _persistSession(empty);
+        _applySessionFields(empty);
+        _notifySessionChanged();
+      } finally {
+        if (identical(_clearFuture, future)) _clearFuture = null;
+      }
+    });
+    _clearFuture = future;
+    return future;
   }
 
   // ── Generic call surface ──
@@ -536,6 +690,7 @@ class DomainClientUser {
     T Function(Object? data)? decode,
     TkwfCancelToken? cancel,
   }) async {
+    await _validateRawVariables('queryRaw', field, variables, variableTypes);
     final body = await _send(TkwfRequest(
       field: field,
       kind: TkwfOperationKind.query,
@@ -544,10 +699,13 @@ class DomainClientUser {
       selection: selection,
       cancel: cancel,
     ));
-    return decodeOperationField<T>(
-      body,
-      field,
-      decode ?? (data) => data as T,
+    return _runDecode(
+      'queryRaw("$field")',
+      () => decodeOperationField<T>(
+        body,
+        field,
+        decode ?? (data) => data as T,
+      ),
     );
   }
 
@@ -560,6 +718,7 @@ class DomainClientUser {
     T Function(Object? data)? decode,
     TkwfCancelToken? cancel,
   }) async {
+    await _validateRawVariables('mutate', field, variables, variableTypes);
     final body = await _send(TkwfRequest(
       field: field,
       kind: TkwfOperationKind.mutation,
@@ -568,10 +727,13 @@ class DomainClientUser {
       selection: selection,
       cancel: cancel,
     ));
-    return decodeOperationField<T>(
-      body,
-      field,
-      decode ?? (data) => data as T,
+    return _runDecode(
+      'mutate("$field")',
+      () => decodeOperationField<T>(
+        body,
+        field,
+        decode ?? (data) => data as T,
+      ),
     );
   }
 
@@ -594,13 +756,16 @@ class DomainClientUser {
   /// memory and storage (awaited) before callbacks run; external JWT sessions
   /// are preserved. `onAuthRequired` is deduplicated across concurrent 401s.
   Future<void> handleError(DomainClientError error) async {
+    Object? cleanupError;
+    StackTrace? cleanupStack;
     switch (error.code) {
       case TkwfErrorCodes.authRequired:
       case TkwfErrorCodes.authExpired:
-        await _clearSessionOnAuthExpired();
-        if (!_authExpiredNotified) {
-          _authExpiredNotified = true;
-          _safeInvoke(onAuthRequired);
+        try {
+          await _clearSessionOnAuthExpired();
+        } catch (e, st) {
+          cleanupError = e;
+          cleanupStack = st;
         }
         break;
       case TkwfErrorCodes.authFailed:
@@ -626,12 +791,19 @@ class DomainClientUser {
         // Global handler exceptions are isolated.
       }
     }
+
+    if (cleanupError != null) {
+      Error.throwWithStackTrace(cleanupError, cleanupStack!);
+    }
   }
 
   Future<void> _clearSessionOnAuthExpired() async {
-    if (_externalSession != null) return;
-    if (_sessionKey != null || isAuthenticated) {
+    if (_externalSession == null && (_sessionKey != null || isAuthenticated)) {
       await _clearLocalState();
+    }
+    if (!_authExpiredNotified) {
+      _authExpiredNotified = true;
+      _safeInvoke(onAuthRequired);
     }
   }
 

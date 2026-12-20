@@ -528,10 +528,30 @@ void main() {
       expect(challenge.challengeToken, 'ct');
       expect(challenge.salt, 's');
       expect(challenge.iterations, 1000);
-      final emptyChallenge = TkwfChallengeResponse.fromJson({});
-      expect(emptyChallenge.challengeToken, '');
-      expect(emptyChallenge.salt, '');
-      expect(emptyChallenge.iterations, 0);
+      final emptyChallenge = <String, dynamic>{};
+      expect(
+        () => TkwfChallengeResponse.fromJson(emptyChallenge),
+        throwsFormatException,
+      );
+      expect(
+        () => TkwfChallengeResponse.fromJson({
+          'challengeToken': 'ct',
+          'salt': '',
+          'iterations': 1000,
+        }),
+        throwsFormatException,
+      );
+      for (final badIters in <Object?>[0, -1, 1.5, '1000', null]) {
+        expect(
+          () => TkwfChallengeResponse.fromJson({
+            'challengeToken': 'ct',
+            'salt': 's',
+            'iterations': badIters,
+          }),
+          throwsFormatException,
+          reason: 'iterations=$badIters',
+        );
+      }
 
       final register =
           TkwfRegisterResult.fromJson({'success': true, 'message': 'ok'});
@@ -702,6 +722,36 @@ void main() {
       );
       expect(delegate.dispatched, [same(error)]);
     });
+
+    test('service decode failures wrap and dispatch exactly once (m-2)',
+        () async {
+      final badValue = _RecordingDelegate(_PlainTransport((_) async => {
+            'data': {
+              'echo': {'value': 7}
+            }
+          }));
+      await expectLater(
+        _EchoService(TkwfContext(badValue)).echo(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('Invalid "echo" response'))
+            .having((e) => e.cause, 'cause', isA<FormatException>())),
+      );
+      expect(badValue.dispatched, hasLength(1));
+      expect(badValue.dispatched.single, isA<DomainClientError>());
+
+      final missing = _RecordingDelegate(
+          _PlainTransport((_) async => {'data': <String, dynamic>{}}));
+      await expectLater(
+        _EchoService(TkwfContext(missing)).echo(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having(
+                (e) => e.message, 'message', contains('missing field "echo"'))),
+      );
+      expect(missing.dispatched, hasLength(1));
+    });
   });
 
   group('DomainClientUser generic surface', () {
@@ -840,7 +890,190 @@ void main() {
       guest.offGlobalError(handler);
       await host.dispose();
     });
+
+    test(
+        'queryRaw/mutate reject untyped null/object variables and dispatch INVALID_ARGUMENT',
+        () async {
+      final transport = _PlainTransport((request) async => {
+            'data': {
+              request.field: {'value': request.kind.name}
+            }
+          });
+      final host = buildHost(transport);
+      final globalErrors = <DomainClientError>[];
+      host.guest.onGlobalError(globalErrors.add);
+      await host.bootstrap();
+      final guest = host.guest;
+
+      final invalidCases = <(Future<Object?> Function(), String)>[
+        (
+          () => guest.queryRaw<Object?>('q', variables: {'x': null}),
+          '变量 "x"',
+        ),
+        (
+          () => guest.mutate<Object?>('q', variables: {
+                'input': {'a': 1}
+              }),
+          '变量 "input"',
+        ),
+        (
+          () => guest.queryRaw<Object?>('q', variables: {
+                'ids': [1, null]
+              }),
+          '变量 "ids"',
+        ),
+      ];
+      for (final entry in invalidCases) {
+        await expectLater(
+          entry.$1(),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message', contains(entry.$2))
+              .having((e) => e.message, 'message', contains('variableTypes'))),
+        );
+      }
+      expect(globalErrors, hasLength(3));
+      expect(
+        globalErrors.every((e) => e.code == TkwfErrorCodes.invalidArgument),
+        isTrue,
+      );
+      expect(transport.requests, isEmpty);
+
+      // Explicit variableTypes make object/list-of-scalar variables accepted.
+      final ok = await guest.mutate<String>(
+        'q',
+        variables: {
+          'input': {'a': 1}
+        },
+        variableTypes: const {'input': 'QInput!'},
+        decode: (data) => (tkwfDecodeMap(data, 'q')['value'] as String),
+      );
+      expect(ok, 'mutation');
+      expect(transport.requests.single.variableTypes, {'input': 'QInput!'});
+      await host.dispose();
+    });
+
+    test('loginSecure malformed challenge and crypto failures dispatch once',
+        () async {
+      final requests = <TkwfRequest>[];
+      final transport = TkwfMockTransport((request) async {
+        requests.add(request);
+        return {
+          'data': {
+            'requestChallenge': {
+              'challengeToken': '',
+              'salt': 's',
+              'iterations': 1000,
+            }
+          }
+        };
+      });
+      final host = TkwfHost.init(
+        storageKey: 'session',
+        contracts: TkwfContracts(services: {}, queryBuilders: const {}),
+        options: TkwfOptions(
+          storage: InMemoryStorage(),
+          transport: transport,
+        ),
+      );
+      await host.bootstrap();
+      final globalErrors = <DomainClientError>[];
+      host.guest.onGlobalError(globalErrors.add);
+      await expectLater(
+        host.guest.loginSecure('user', 'pass'),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('Invalid "requestChallenge" response'))),
+      );
+      expect(requests, hasLength(1));
+      expect(globalErrors, hasLength(1));
+      expect(globalErrors.single.code, TkwfErrorCodes.invalidArgument);
+      await host.dispose();
+
+      final validRequests = <TkwfRequest>[];
+      final validTransport = TkwfMockTransport((request) async {
+        validRequests.add(request);
+        return {
+          'data': {
+            'requestChallenge': {
+              'challengeToken': 'ct',
+              'salt': 'aa',
+              'iterations': 1000,
+            }
+          }
+        };
+      });
+      final cryptoHost = TkwfHost.init(
+        storageKey: 'session',
+        contracts: TkwfContracts(services: {}, queryBuilders: const {}),
+        options: TkwfOptions(
+          storage: InMemoryStorage(),
+          transport: validTransport,
+        ),
+      );
+      await cryptoHost.bootstrap();
+      final cryptoErrors = <DomainClientError>[];
+      cryptoHost.guest.onGlobalError(cryptoErrors.add);
+      await expectLater(
+        cryptoHost.guest.loginSecure('user', 'pass', crypto: _ThrowingCrypto()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('Secure auth computation failed for "loginSecure"'))),
+      );
+      await expectLater(
+        cryptoHost.guest
+            .registerSecure('user', 'pass', crypto: _ThrowingCrypto()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having(
+                (e) => e.message,
+                'message',
+                contains(
+                    'Secure auth computation failed for "registerSecure"'))),
+      );
+      // Only the requestChallenge call went out; crypto failures never reach
+      // loginByContext / registerSecure HTTP.
+      expect(validRequests, hasLength(1));
+      expect(cryptoErrors, hasLength(2));
+      expect(
+        cryptoErrors.every((e) => e.code == TkwfErrorCodes.invalidArgument),
+        isTrue,
+      );
+      await cryptoHost.dispose();
+    });
   });
+}
+
+class _ThrowingCrypto implements TkwfCryptoApi {
+  @override
+  Future<List<int>> pbkdf2(
+    String password,
+    String saltHex,
+    int iterations,
+  ) async {
+    throw ArgumentError.value(iterations, 'iterations', 'must be >= 1');
+  }
+
+  @override
+  Future<String> hmac(List<int> keyBytes, String tokenBase64) async =>
+      throw UnimplementedError();
+
+  @override
+  String randomSalt() => 'aa';
+
+  @override
+  String randomCodeVerifier() => 'verifier';
+
+  @override
+  String bytesToHex(List<int> bytes) => '';
+
+  @override
+  List<int> hexToBytes(String hex) => const [];
+
+  @override
+  List<int> base64ToBytes(String base64) => const [];
 }
 
 class _RecordingDelegate implements TkwfContextDelegate {

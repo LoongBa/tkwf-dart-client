@@ -59,14 +59,35 @@ class TkwfChallengeResponse {
   final String salt;
   final int iterations;
 
+  /// Parses the challenge payload fail-loud: missing/empty `challengeToken`
+  /// or `salt`, or a non-positive / non-integer `iterations`, throws
+  /// [FormatException] (wrapped by the caller as `DomainClientError`).
   factory TkwfChallengeResponse.fromJson(Map<String, dynamic> json) {
+    final challengeToken = json['challengeToken'];
+    if (challengeToken is! String || challengeToken.isEmpty) {
+      throw const FormatException(
+        'ChallengeResponse.challengeToken is missing or empty.',
+      );
+    }
+    final salt = json['salt'];
+    if (salt is! String || salt.isEmpty) {
+      throw const FormatException(
+        'ChallengeResponse.salt is missing or empty.',
+      );
+    }
     final iterations = json['iterations'];
+    if (iterations is! num ||
+        !iterations.isFinite ||
+        iterations <= 0 ||
+        iterations != iterations.truncateToDouble()) {
+      throw const FormatException(
+        'ChallengeResponse.iterations must be a positive integer.',
+      );
+    }
     return TkwfChallengeResponse(
-      challengeToken: json['challengeToken'] is String
-          ? json['challengeToken'] as String
-          : '',
-      salt: json['salt'] is String ? json['salt'] as String : '',
-      iterations: iterations is num ? iterations.toInt() : 0,
+      challengeToken: challengeToken,
+      salt: salt,
+      iterations: iterations.toInt(),
     );
   }
 }

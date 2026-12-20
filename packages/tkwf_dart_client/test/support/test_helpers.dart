@@ -58,6 +58,8 @@ class RecordingStorage implements TkwfStorage {
   Duration Function()? readDelay;
   Duration Function()? deleteDelay;
   Object? readErrorOnce;
+  Object? writeErrorOnce;
+  Object? deleteErrorOnce;
 
   @override
   Future<String?> read(String key) async {
@@ -77,6 +79,11 @@ class RecordingStorage implements TkwfStorage {
   @override
   Future<void> write(String key, String value) async {
     writeCount++;
+    final error = writeErrorOnce;
+    if (error != null) {
+      writeErrorOnce = null;
+      throw error;
+    }
     values[key] = value;
   }
 
@@ -86,6 +93,11 @@ class RecordingStorage implements TkwfStorage {
     final delay = deleteDelay?.call();
     if (delay != null && delay > Duration.zero) {
       await Future<void>.delayed(delay);
+    }
+    final error = deleteErrorOnce;
+    if (error != null) {
+      deleteErrorOnce = null;
+      throw error;
     }
     values.remove(key);
   }

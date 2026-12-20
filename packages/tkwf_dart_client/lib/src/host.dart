@@ -40,6 +40,7 @@ class TkwfOptions {
     this.restExplicitBodyQueries = const {},
     this.storage,
     this.retry,
+    this.httpClient,
     this.transport,
     this.externalLoginTransport,
     this.useSecureLogin = true,
@@ -63,6 +64,10 @@ class TkwfOptions {
   final Set<String> restExplicitBodyQueries;
   final TkwfStorage? storage;
   final TkwfRetryConfig? retry;
+
+  /// Optional `package:http` `Client` override for the built-in HTTP
+  /// transports (tests inject `MockClient`). Ignored when [transport] is set.
+  final Object? httpClient;
 
   /// Injected custom transport (highest priority; ignores transportType/endpoint).
   final TkwfTransport? transport;
@@ -155,6 +160,7 @@ class TkwfHost implements TkwfContextDelegate, TkwfHostBridge {
       retry: options.retry,
       tenantId: options.tenantId,
       tenantIdProvider: options.tenantIdProvider,
+      httpClient: options.httpClient,
     );
     switch (options.transportType) {
       case TkwfTransportType.graphql:
@@ -228,6 +234,14 @@ class TkwfHost implements TkwfContextDelegate, TkwfHostBridge {
           final session = TkwfSession.fromJsonString(raw);
           if (session != null) {
             _facade.applyRestoredSession(session);
+          } else {
+            // Valid JSON that carries no usable session (e.g. `{}` or an empty
+            // accessToken): clear the stale key and report like corrupted JSON.
+            await _storage.delete(storageKey);
+            _reportDiagnostic(DomainClientError(
+              'Stored session JSON has no usable session and was cleared.',
+              TkwfErrorCodes.unknown,
+            ));
           }
         } on FormatException catch (err) {
           await _storage.delete(storageKey);

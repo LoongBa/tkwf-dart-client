@@ -212,9 +212,17 @@ void main() {
         final transport = TkwfMockTransport((request) async {
           final query = request.variables?['query'];
           if (query is String) documents.add(query);
+          // 响应按请求 selection 回填：query 未选 pageInfo 时不得凭空返回 pageInfo。
+          final response = pageResponse == null
+              ? <String, dynamic>{}
+              : Map<String, dynamic>.from(pageResponse);
+          if (pageResponse != null &&
+              (query is! String || !query.contains('pageInfo'))) {
+            response.remove('pageInfo');
+          }
           return <String, dynamic>{
             'data': <String, dynamic>{
-              'mockEntity': pageResponse ?? <String, dynamic>{},
+              'mockEntity': response,
             },
           };
         });

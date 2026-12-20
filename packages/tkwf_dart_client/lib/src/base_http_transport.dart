@@ -196,6 +196,41 @@ abstract class BaseHttpTransport extends TkwfTransport {
     );
   }
 
+  /// Parses and validates an absolute `http(s)` endpoint URL.
+  ///
+  /// Endpoint configuration errors fail loud as
+  /// `DomainClientError(INVALID_ARGUMENT)` before any network attempt; they are
+  /// never classified as `NETWORK_ERROR` and never retried.
+  static Uri parseEndpoint(String url) {
+    final Uri uri;
+    try {
+      uri = Uri.parse(url);
+    } on FormatException catch (err) {
+      throw DomainClientError(
+        'Invalid transport URL "$url": ${err.message}',
+        TkwfErrorCodes.invalidArgument,
+        cause: err,
+      );
+    }
+    final scheme = uri.scheme.toLowerCase();
+    if ((scheme != 'http' && scheme != 'https') || uri.host.isEmpty) {
+      throw DomainClientError(
+        'Invalid transport URL "$url": expected an absolute http(s) URL with a host.',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+    return uri;
+  }
+
+  /// Case-insensitive header lookup (custom clients may not lowercase names).
+  static String? headerValue(Map<String, String> headers, String name) {
+    final lower = name.toLowerCase();
+    for (final entry in headers.entries) {
+      if (entry.key.toLowerCase() == lower) return entry.value;
+    }
+    return null;
+  }
+
   Future<
       ({
         Map<String, dynamic> data,
@@ -215,8 +250,9 @@ abstract class BaseHttpTransport extends TkwfTransport {
       throw DomainClientError('Request cancelled', TkwfErrorCodes.cancelled);
     }
 
+    final uri = parseEndpoint(request.url);
     Future<http.Response> send() async {
-      final req = http.Request(request.method, Uri.parse(request.url));
+      final req = http.Request(request.method, uri);
       req.headers.addAll(request.headers);
       final body = request.body;
       if (body != null && body.isNotEmpty) {
@@ -242,8 +278,9 @@ abstract class BaseHttpTransport extends TkwfTransport {
         throw DomainClientError('Network error', TkwfErrorCodes.networkError,
             cause: err);
       }
-      throw DomainClientError('Network error', TkwfErrorCodes.networkError,
-          cause: err);
+      // Unknown/programming errors are not network failures: rethrow as-is
+      // (never classify as NETWORK_ERROR / retry).
+      rethrow;
     }
 
     final bodyText = response.body;
@@ -277,7 +314,7 @@ abstract class BaseHttpTransport extends TkwfTransport {
       }
       final retryAfterSeconds = parseRetryAfterSeconds(
         body: bodyMap,
-        retryAfterHeader: response.headers['retry-after'],
+        retryAfterHeader: headerValue(response.headers, 'retry-after'),
       );
       throw errorWithMeta(
         'Rate limited',

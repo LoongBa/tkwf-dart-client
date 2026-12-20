@@ -25,6 +25,7 @@ class TkwfMockTransport extends TkwfTransport
 
   @override
   Future<Map<String, dynamic>> execute(TkwfRequest request) async {
+    request.cancel?.throwIfCancelled();
     final result = await handler(request);
     return result;
   }

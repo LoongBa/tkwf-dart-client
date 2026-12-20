@@ -15,6 +15,7 @@ class ContractIR {
     required this.types,
     required this.enums,
     required this.queryableEntities,
+    required this.errorCodes,
   });
 
   final int irSchemaVersion;
@@ -26,6 +27,28 @@ class ContractIR {
   final List<IrType> types;
   final List<IrEnum> enums;
   final List<IrQueryableEntity> queryableEntities;
+
+  /// Error-code entries extracted into the IR (framework + consumer open
+  /// codes); absent in hand-written synthetic IR defaults to an empty list.
+  final List<IrErrorCode> errorCodes;
+}
+
+class IrErrorCode {
+  IrErrorCode({
+    required this.name,
+    required this.code,
+    required this.category,
+    required this.description,
+    required this.defaultHandling,
+    required this.clientOnly,
+  });
+
+  final String name;
+  final String code;
+  final String category;
+  final String description;
+  final String defaultHandling;
+  final bool clientOnly;
 }
 
 class IrOperation {
@@ -64,6 +87,7 @@ class IrArg {
     required this.isList,
     required this.variableType,
     required this.listElemNonNull,
+    required this.defaultValue,
   });
 
   final String name;
@@ -72,6 +96,11 @@ class IrArg {
   final bool isList;
   final String variableType;
   final bool? listElemNonNull;
+
+  /// GraphQL argument default literal from the IR, if present. When set, the
+  /// generated Dart parameter is optional/nullable and omitted from the
+  /// request when null so the server applies its default.
+  final String? defaultValue;
 }
 
 class IrType {
@@ -201,13 +230,23 @@ ContractIR parseContractIr(Object? raw) {
     _fail('不支持的 IR（irSchemaVersion 必须为 1，实际 $irSchemaVersion）。');
   }
   final schemaVersionRaw = map['schemaVersion'];
-  final schemaVersion = schemaVersionRaw is int ? schemaVersionRaw : 1;
+  final int schemaVersion;
+  if (schemaVersionRaw == null) {
+    // Missing schemaVersion defaults to 1 (documented compat for early IR).
+    schemaVersion = 1;
+  } else if (schemaVersionRaw is int) {
+    schemaVersion = schemaVersionRaw;
+  } else {
+    _fail(
+      'IR.schemaVersion: expected int, got ${schemaVersionRaw.runtimeType}',
+    );
+  }
   if (schemaVersion < 1) {
     _fail('IR.schemaVersion 非法：$schemaVersion');
   }
   final contractHash = _requireString(map['contractHash'], 'IR.contractHash');
   final schemaHash = _requireString(map['schemaHash'], 'IR.schemaHash');
-  final domain = map['domain'] is String ? map['domain'] as String : '';
+  final domain = _requireString(map['domain'], 'IR.domain');
 
   final rawOperations = _requireList(map['operations'], 'IR.operations');
   if (rawOperations.isEmpty) {
@@ -291,6 +330,16 @@ ContractIR parseContractIr(Object? raw) {
         argMap['listElemNonNull'],
         '$argCtx.listElemNonNull',
       );
+      final defaultValueRaw = argMap['defaultValue'];
+      if (defaultValueRaw != null && defaultValueRaw is! String) {
+        _fail(
+          '$argCtx.defaultValue: expected String?, '
+          'got ${defaultValueRaw.runtimeType}',
+        );
+      }
+      if (defaultValueRaw is String && defaultValueRaw.trim().isEmpty) {
+        _fail('$argCtx.defaultValue: must be a non-empty string');
+      }
       args.add(IrArg(
         name: name,
         gqlType: gqlType,
@@ -298,6 +347,7 @@ ContractIR parseContractIr(Object? raw) {
         isList: isList,
         variableType: variableType,
         listElemNonNull: listElemNonNull,
+        defaultValue: defaultValueRaw as String?,
       ));
     }
 
@@ -327,8 +377,8 @@ ContractIR parseContractIr(Object? raw) {
     final name = _requireString(typeMap['name'], '$ctx.name');
     if (!seenTypes.add(name)) _fail('IR 存在重复类型 "$name"');
     final kind = _requireString(typeMap['kind'], '$ctx.kind');
-    if (kind != 'object' && kind != 'input') {
-      _fail('IR 类型 "$name" kind 非法：$kind（仅支持 object|input）');
+    if (kind != 'object' && kind != 'interface' && kind != 'input') {
+      _fail('IR 类型 "$name" kind 非法：$kind（仅支持 object|interface|input）');
     }
     final rawFields = _requireList(typeMap['fields'], '$ctx.fields');
     final fields = <IrField>[];
@@ -455,12 +505,63 @@ ContractIR parseContractIr(Object? raw) {
         operatorFamily: family,
       ));
     }
+    final modelFieldNames = types
+        .firstWhere((t) => t.name == name)
+        .fields
+        .map((f) => f.name)
+        .toSet();
+    for (final df in defaultFields) {
+      if (!fields.any((f) => f.name == df)) {
+        _fail('IR 可查询实体 "$name" defaultFields 含未声明字段 "$df"（fail-loud）');
+      }
+      if (!modelFieldNames.contains(df)) {
+        _fail('IR 可查询实体 "$name" defaultFields 字段 "$df" 不在类型定义中（fail-loud）');
+      }
+    }
     queryables.add(IrQueryableEntity(
       name: name,
       resolverField: resolverField,
       defaultFields: List.unmodifiable(defaultFields),
       fields: List.unmodifiable(fields),
     ));
+  }
+
+  final rawErrorCodes = map['errorCodes'];
+  final errorCodes = <IrErrorCode>[];
+  if (rawErrorCodes != null) {
+    final list = _requireList(rawErrorCodes, 'IR.errorCodes');
+    final seenCodes = <String>{};
+    for (var i = 0; i < list.length; i++) {
+      final ctx = 'IR.errorCodes[$i]';
+      final ecMap = _require<Map<String, Object?>>(list[i], ctx);
+      final name = _requireString(ecMap['name'], '$ctx.name');
+      final code = _requireString(ecMap['code'], '$ctx.code');
+      if (!seenCodes.add(code)) {
+        _fail('IR 存在重复错误码 "$code"');
+      }
+      final category = ecMap['category'] == null
+          ? 'business'
+          : _requireString(ecMap['category'], '$ctx.category');
+      final description = ecMap['description'] == null
+          ? ''
+          : _requireString(
+              ecMap['description'],
+              '$ctx.description',
+              allowEmpty: true,
+            );
+      final defaultHandling = ecMap['defaultHandling'] == null
+          ? 'showMessage'
+          : _requireString(ecMap['defaultHandling'], '$ctx.defaultHandling');
+      final clientOnly = _boolOrFalse(ecMap['clientOnly'], '$ctx.clientOnly');
+      errorCodes.add(IrErrorCode(
+        name: name,
+        code: code,
+        category: category,
+        description: description,
+        defaultHandling: defaultHandling,
+        clientOnly: clientOnly,
+      ));
+    }
   }
 
   return ContractIR(
@@ -473,6 +574,7 @@ ContractIR parseContractIr(Object? raw) {
     types: List.unmodifiable(types),
     enums: List.unmodifiable(enums),
     queryableEntities: List.unmodifiable(queryables),
+    errorCodes: List.unmodifiable(errorCodes),
   );
 }
 

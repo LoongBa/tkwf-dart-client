@@ -110,7 +110,8 @@ void main() {
       final harness = _RawHarness();
       expect(
         harness.builder.gql,
-        'query { mockEntities(first: 100) { totalCount nodes { id userName } } }',
+        'query { mockEntities(first: 100) { totalCount nodes { id userName } '
+        'pageInfo { endCursor hasNextPage } } }',
       );
       expect(harness.builder.defaultFields, ['id', 'userName']);
       expect(harness.builder.pageNumber, 1);
@@ -126,7 +127,7 @@ void main() {
       expect(
         builder.gql,
         'query { mockEntities(first: 100 where: { status: { eq: "ACTIVE" } }) '
-        '{ totalCount nodes { id userName } } }',
+        '{ totalCount nodes { id userName } pageInfo { endCursor hasNextPage } } }',
       );
 
       builder.addPredicateFilter({
@@ -137,7 +138,7 @@ void main() {
         'query { mockEntities(first: 100 where: { and: ['
         '{ status: { eq: "ACTIVE" } }, '
         '{ name: { contains: "a\\"b" } }] }) '
-        '{ totalCount nodes { id userName } } }',
+        '{ totalCount nodes { id userName } pageInfo { endCursor hasNextPage } } }',
       );
       expect(
           builder.countGql,
@@ -202,11 +203,13 @@ void main() {
         expect(
           () => QueryBuilderBase.formatScalar(bad),
           throwsA(
-            isA<ArgumentError>().having(
-              (e) => e.message.toString(),
-              'message',
-              contains('NaN, Infinity, and -0'),
-            ),
+            isA<DomainClientError>()
+                .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+                .having(
+                  (e) => e.message,
+                  'message',
+                  contains('NaN, Infinity, and -0'),
+                ),
           ),
         );
       }
@@ -221,7 +224,7 @@ void main() {
       expect(
         builder.gql,
         'query { mockEntities(first: 100 order: { userName: ASC id: DESC }) '
-        '{ totalCount nodes { id userName } } }',
+        '{ totalCount nodes { id userName } pageInfo { endCursor hasNextPage } } }',
       );
       builder.setSort('id');
       expect(builder.gql, contains('order: { id: ASC }'));
@@ -289,9 +292,21 @@ void main() {
         ),
       ];
       var index = 0;
-      harness.responder = (_) => responses[index++];
+      harness.responder = (request) {
+        final response = responses[index++];
+        final query = (request.variables?['query'] as String?) ?? '';
+        // 响应按请求 selection 回填：query 未选 pageInfo 时不得凭空返回 pageInfo。
+        if (!query.contains('pageInfo')) {
+          final data = response['data'] as Map<String, dynamic>;
+          final entity = data['mockEntities'] as Map<String, dynamic>;
+          entity.remove('pageInfo');
+        }
+        return response;
+      };
 
       final page1 = await builder.executePage();
+      expect(harness.documents.last,
+          contains('pageInfo { endCursor hasNextPage }'));
       expect(page1.pageNumber, 1);
       expect(page1.pageSize, 100);
       expect(page1.totalCount, 5);
@@ -369,7 +384,7 @@ void main() {
         await prime(builder);
         mutate(builder);
         expect(builder.gql, isNot(contains('after:')));
-        expect(builder.gql, isNot(contains('pageInfo')));
+        expect(builder.gql, contains('pageInfo { endCursor hasNextPage }'));
         // cursor cache was cleared: jumping to page N+1 fails.
         expect(
           () => builder.applyPage(builder.pageNumber),
@@ -392,6 +407,22 @@ void main() {
       expect(result.items, isEmpty);
       expect(result.totalCount, 0);
       expect(result.pageInfo, isNull);
+      // ADR152 G18: 缺 pageInfo 无游标，nextPage 必须 fail-loud 且不推进页号。
+      expect(
+        () => harness.builder.advancePage(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having(
+                (e) => e.message, 'message', contains('nextPage() 缺少上一页游标'))),
+      );
+      expect(harness.builder.pageNumber, 1);
+      final fresh = _MockQb(harness.context);
+      expect(
+        () => fresh.advancePage(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)),
+      );
+      expect(fresh.pageNumber, 1);
     });
 
     test('executePage fails loud on malformed resolver payloads', () async {
@@ -401,23 +432,46 @@ void main() {
           };
       await expectLater(
         nullHarness.builder.executePage(),
-        throwsA(isA<StateError>()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('mockEntities'))),
       );
+      expect(nullHarness.delegate.dispatchedErrors, hasLength(1));
       final badHarness = _RawHarness();
       badHarness.responder = (_) => {
             'data': {'mockEntities': 'oops'}
           };
       await expectLater(
         badHarness.builder.executePage(),
-        throwsA(isA<StateError>()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('mockEntities'))),
       );
       final missingHarness = _RawHarness();
       missingHarness.responder = (_) => {'data': {}};
       await expectLater(
         missingHarness.builder.executePage(),
-        throwsA(isA<StateError>()
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
             .having((e) => e.message, 'message', contains('mockEntities'))),
       );
+      expect(missingHarness.delegate.dispatchedErrors, hasLength(1));
+    });
+
+    test('compile failures normalise to INVALID_ARGUMENT and dispatch',
+        () async {
+      final harness = _RawHarness();
+      harness.builder.addPredicateFilter({
+        'id': {'eq': double.nan}
+      });
+      await expectLater(
+        harness.builder.executeList(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('NaN'))),
+      );
+      expect(harness.delegate.dispatchedErrors, hasLength(1));
+      expect(harness.requests, isEmpty);
     });
 
     test('executeList decodes nodes and rejects missing nodes', () async {
@@ -442,13 +496,20 @@ void main() {
           };
       await expectLater(
         harness.builder.executeList(),
-        throwsA(isA<StateError>()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains("expected 'nodes'"))),
       );
 
       harness.responder = (_) => {
             'data': {'mockEntities': null}
           };
-      expect(await harness.builder.executeList(), isEmpty);
+      await expectLater(
+        harness.builder.executeList(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains('returned null'))),
+      );
 
       harness.responder = (_) => {
             'data': {
@@ -457,8 +518,11 @@ void main() {
           };
       await expectLater(
         harness.builder.executeList(),
-        throwsA(isA<StateError>()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message', contains("expected 'nodes'"))),
       );
+      expect(harness.delegate.dispatchedErrors, hasLength(3));
     });
 
     test('entity decode errors wrap FormatException as INVALID_ARGUMENT',
@@ -502,13 +566,23 @@ void main() {
       harness.responder = (_) => {
             'data': {'mockEntities': 'weird'}
           };
-      expect(await harness.builder.executeCount(), 0);
+      await expectLater(
+        harness.builder.executeCount(),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having(
+                (e) => e.message, 'message', contains('expected an object'))),
+      );
 
       harness.responder = (_) => {'data': {}};
       await expectLater(
         harness.builder.executeCount(),
-        throwsA(isA<StateError>()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('missing resolver field'))),
       );
+      expect(harness.delegate.dispatchedErrors, hasLength(2));
     });
 
     test('cloneBuilder deep-copies state independently', () async {

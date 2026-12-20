@@ -108,6 +108,7 @@
       "returnType": "AuditLogDimensionCount",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "dimension count",
       "variableTypes": {
         "fromUtc": "DateTime",
@@ -173,6 +174,7 @@
       "returnType": "AuditLogDimensionCount",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "dimension count",
       "variableTypes": {
         "fromUtc": "DateTime",
@@ -645,6 +647,7 @@
       "returnType": "FeatureValueEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "id name value providerName providerKey description isVisibleToClients createTime updateTime isFromPersistentSource",
       "variableTypes": {
         "providerName": "String",
@@ -681,6 +684,7 @@
       "returnType": "FeatureDefinition",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "name displayName description group valueType defaultValue allowedProviders",
       "variableTypes": {},
       "rest": {
@@ -709,6 +713,7 @@
       "returnType": "PermissionGrantEntityDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id permissionName providerName providerKey isGranted",
       "variableTypes": {
         "permissionName": "String!"
@@ -753,6 +758,7 @@
       "returnType": "PermissionGrantEntityDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id permissionName providerName providerKey isGranted",
       "variableTypes": {
         "providerName": "String!",
@@ -997,6 +1003,7 @@
       "returnType": "WeChatChannelConfigDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "id channelId appId displayName remark isEnabled channelType alias hasCredentials createTime updateTime channelForm verification",
       "variableTypes": {},
       "rest": {
@@ -1096,6 +1103,7 @@
       "returnType": "InteractionLogEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId openId msgTime msgType content triggerType replyContent replyMaterialId durationMs matchTraceJson createTime updateTime msgId forwardLogId forwardAction",
       "variableTypes": {
         "channelId": "String!",
@@ -1168,6 +1176,7 @@
       "returnType": "MenuPublishLogEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId operator operateAt action remark createTime updateTime",
       "variableTypes": {
         "channelId": "String!"
@@ -1205,6 +1214,7 @@
       "returnType": "MaterialEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id name content title description url picUrl kind isEnabled createTime updateTime",
       "variableTypes": {
         "kind": "Int"
@@ -1366,6 +1376,7 @@
       "returnType": "MenuVersionEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId versionNo beforeJson afterJson operator publishedAt result errorCode errorMsg createTime updateTime",
       "variableTypes": {
         "channelId": "String!"
@@ -1468,6 +1479,7 @@
       "returnType": "MessageRouteRuleEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId name msgType event matchMode triggerKey forwardMode endpointId isEnabled sortOrder createTime updateTime",
       "variableTypes": {
         "channelId": "String!",
@@ -1555,6 +1567,7 @@
       "returnType": "DownstreamEndpointDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "id channelId name baseUrl path httpMethod timeoutSeconds isEnabled authType hasCredentials retryCount remark createTime updateTime timeoutMs",
       "variableTypes": {
         "channelId": "String!"
@@ -1676,6 +1689,7 @@
       "returnType": "MessageForwardLogEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId msgId fromUserName messageType matchRuleId forwardMode downstreamEndpointId statusCode responseBody durationMs status errorMsg forwardedAt retryCount createTime updateTime",
       "variableTypes": {
         "channelId": "String!",
@@ -2028,6 +2042,7 @@
       "returnType": "ReplyRuleEntity",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id channelId sceneType triggerKey matchMode materialId replyText isEnabled sortOrder createTime updateTime",
       "variableTypes": {
         "channelId": "String!",
@@ -2129,6 +2144,7 @@
       "returnType": "SubscriptionStatPointDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "date newFollows unsubscribes netGrowth source",
       "variableTypes": {
         "channelId": "String!",
@@ -2463,6 +2479,7 @@
       "returnType": "PaymentLog",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "id uId storeUid storeName portfolioGroupId portfolioItemId projectName groupName quantity comboName orderFromChannel orderTime orderPerson recommender orderStatus orderRemark totalAmount discountAmount actualAmount discountRemark tradeType paymentMethod paymentStatus paymentTime channelTradeNo checkoutTime cashierRemark billNumber unmappedColumns billCodes batchId createTime bizDateOnCheckout paymentMethodsLog { paidByMeituan paidByDouyin paidByCash paidByPOS paidByCard paidByAlipay paidByOther paidByCoupon originalPaymentMethod priceBalanced marketingFee paidByCardName } paymentMethodsLogJson portfolioGroup { id name order backColor fontColor createTime updateTime isDeleted items { id name groupId createTime createBy updateTime updateBy order isService createdTime createdBy updatedTime updatedBy isDeleted tags nameMappings { id portfolioItemId mappingType mappingName matchPriority isDefault isInvalid invalidTime createdByUser createUserUid createTime isFromPersistentSource } tagHits { dimension tagName matchedValue startIndex length priority exclusionGroup } isFromPersistentSource } nameMappings { id portfolioItemId mappingType mappingName matchPriority isDefault isInvalid invalidTime createdByUser createUserUid createTime portfolioItem { id name groupId createTime createBy updateTime updateBy order isService createdTime createdBy updatedTime updatedBy isDeleted tags isFromPersistentSource } isFromPersistentSource } isFromPersistentSource } portfolioItem { id name groupId createTime createBy updateTime updateBy order isService createdTime createdBy updatedTime updatedBy isDeleted tags group { id name order backColor fontColor createTime updateTime isDeleted nameMappings { id portfolioItemId mappingType mappingName matchPriority isDefault isInvalid invalidTime createdByUser createUserUid createTime isFromPersistentSource } isFromPersistentSource } nameMappings { id portfolioItemId mappingType mappingName matchPriority isDefault isInvalid invalidTime createdByUser createUserUid createTime portfolioGroup { id name order backColor fontColor createTime updateTime isDeleted isFromPersistentSource } isFromPersistentSource } tagHits { dimension tagName matchedValue startIndex length priority exclusionGroup } isFromPersistentSource } importBatch { id uId storeUid storeName fileHash fileName totalCount successCount failCount errorMessageJson batchStatus operatorUid operatorName operateTime remark startDate endDate createTime updateTime isDeleted isFromPersistentSource } storeInfo { id uId name isMainStore contactName contactPhone businessTime crossNightHour address createTime updateTime isDeleted isFromPersistentSource } isFromPersistentSource",
       "variableTypes": {
         "year": "Int!",
@@ -2674,6 +2691,7 @@
       "returnType": "CouponReconLogDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id uId accountName verificationStatus billingPaymentNumber billingPaymentStatus businessType couponNumber orderTime verificationTime postingTime groupIdOrVoucherId packageName consumptionStoreId consumptionStoreName orderType totalIncome technicalServiceFeeRate technicalServiceFee merchantMarketingFee otherAdjustments packingFee deliveryFee settlementPrice remarks billingCycle billingPeriodIdentifier batchId createTime updateTime isDeleted",
       "variableTypes": {
         "first": "Int!",
@@ -3384,6 +3402,7 @@
       "returnType": "MemberPointsLogDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id uId merchantUId memberUId userName pointsType changeType points changeAmount balanceAfter source sourceType sourceId remark experienceChange consumptionPointsChange activePointsChange createTime updateTime isDeleted requestId",
       "variableTypes": {
         "memberUId": "String!",
@@ -3435,6 +3454,7 @@
       "returnType": "MemberLevelConfig",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id uId merchantUId levelNumber levelName requiredExperience isDefault createTime updateTime isDeleted",
       "variableTypes": {
         "merchantUId": "String!"
@@ -3830,6 +3850,7 @@
       "returnType": "StoreOperationRankingDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "rank storeName salesAmount orderCount avgOrderValue",
       "variableTypes": {
         "bizDate": "LocalDate!",
@@ -3874,6 +3895,7 @@
       "returnType": "ActivityOverviewItemDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "activityType title participantCount daysRemaining startTime endTime",
       "variableTypes": {
         "bizDate": "LocalDate!"
@@ -3962,6 +3984,7 @@
       "returnType": "TrendPointDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "label value",
       "variableTypes": {
         "metric": "String!",
@@ -6262,6 +6285,7 @@
       "returnType": "LotteryPrizeDto",
       "returnIsList": true,
       "returnIsNonNull": true,
+      "returnListElemNonNull": true,
       "selection": "isFromPersistentSource id lotteryActivityId prizeType prizeName prizeValue prizeIcon probability sortOrder isJackpot totalQuantity remainingQuantity isEnabled createTime updateTime isDeleted",
       "variableTypes": {
         "lotteryActivityId": "Long!",

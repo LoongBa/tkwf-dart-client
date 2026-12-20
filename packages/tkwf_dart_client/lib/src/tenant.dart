@@ -37,13 +37,25 @@ class TkwfTenantScope {
     return const TenantInherit();
   }
 
-  /// Runs [body] with the tenant override applied. A null or blank [tenantId]
-  /// suppresses `X-Tenant-Id`; a non-empty value sends that id.
+  /// Runs [body] with an explicit three-state tenant override
+  /// ([TenantInherit] / [TenantSuppress] / [TenantSpecific]).
+  ///
+  /// The override lives in the ambient [Zone] (task/async-scope, not per
+  /// [TkwfHost]): every host called inside [body] sees it. Use
+  /// `const TenantInherit()` to re-inherit `tenantId` / `tenantIdProvider`
+  /// inside an outer suppress/specific scope.
+  static R runWithTenantValue<R>(TenantScopeValue value, R Function() body) {
+    return runZoned(body, zoneValues: {_zoneKey: value});
+  }
+
+  /// Convenience overload: a null or blank [tenantId] suppresses `X-Tenant-Id`;
+  /// a non-empty value sends that id. Use [runWithTenantValue] when the
+  /// explicit three-state semantics are needed.
   static R runWithTenant<R>(String? tenantId, R Function() body) {
     final trimmed = tenantId?.trim();
     final TenantScopeValue scope = (trimmed == null || trimmed.isEmpty)
         ? const TenantSuppress()
         : TenantSpecific(trimmed);
-    return runZoned(body, zoneValues: {_zoneKey: scope});
+    return runWithTenantValue(scope, body);
   }
 }

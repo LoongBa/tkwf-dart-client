@@ -8,6 +8,7 @@ library;
 import 'dart:collection';
 import 'dart:convert';
 
+import '../src/error.dart';
 import 'emit_error_codes.dart' show codegenGenerator, codegenVersion;
 import 'ir.dart';
 import 'naming.dart';
@@ -35,6 +36,13 @@ String _wrapNullable(String type, bool nonNull) {
 void _validateGraphqlName(String name, String context) {
   if (!_identifierPattern.hasMatch(name)) {
     throw IrFormatError('$context 名称 "$name" 非法（须为 GraphQL 标识符）');
+  }
+  // Leading underscores would generate library-private Dart members
+  // (`_foo`), unreadable across generated files/consumer libraries.
+  if (name.startsWith('_')) {
+    throw IrFormatError(
+      '$context 名称 "$name" 不能以下划线开头（生成后为私有符号，跨文件不可见；fail-loud）',
+    );
   }
 }
 
@@ -524,8 +532,8 @@ class _EmitPlan {
         isList: op.returnIsList,
         isNonNull: op.returnIsNonNull,
         listElemNonNull:
-            op.returnIsList ? (op.returnListElemNonNull ?? true) : null,
-        defaultListElemNonNull: true,
+            op.returnIsList ? (op.returnListElemNonNull ?? false) : null,
+        defaultListElemNonNull: false,
         context: "操作 '${op.field}' 返回类型",
       );
 
@@ -536,8 +544,8 @@ class _EmitPlan {
         isList: op.returnIsList,
         isNonNull: op.returnIsNonNull,
         listElemNonNull:
-            op.returnIsList ? (op.returnListElemNonNull ?? true) : null,
-        defaultListElemNonNull: true,
+            op.returnIsList ? (op.returnListElemNonNull ?? false) : null,
+        defaultListElemNonNull: false,
         context: "操作 '${op.field}' 返回类型",
       );
 }
@@ -785,14 +793,15 @@ String _renderServices(_EmitPlan plan) {
         bodyLines.add('  Future<$returnType> $method({');
         for (var a = 0; a < op.args.length; a++) {
           final arg = op.args[a];
+          final hasDefault = arg.defaultValue != null;
           final argType = plan.typeExpr(
             gqlType: arg.gqlType,
             isList: arg.isList,
-            isNonNull: arg.isNonNull,
+            isNonNull: arg.isNonNull && !hasDefault,
             listElemNonNull: arg.listElemNonNull,
             context: "操作 '${op.field}' 参数 '${arg.name}'",
           );
-          final prefix = arg.isNonNull ? 'required ' : '';
+          final prefix = (arg.isNonNull && !hasDefault) ? 'required ' : '';
           bodyLines.add('    $prefix$argType ${argNames[a]},');
         }
         bodyLines.add('    TkwfCancelToken? cancelToken,');
@@ -809,7 +818,7 @@ String _renderServices(_EmitPlan plan) {
           final dartArg = argNames[a];
           final wireLiteral = dartStringLiteral(arg.name);
           final encodeContext = "操作 '${op.field}' 参数 '${arg.name}'";
-          if (arg.isNonNull) {
+          if (arg.isNonNull && arg.defaultValue == null) {
             final encoded = plan.encodeExpr(
               valueExpr: dartArg,
               gqlType: arg.gqlType,
@@ -1146,7 +1155,23 @@ String _renderRegistry(_EmitPlan plan) {
     }
     lines.add('  },');
   }
-  lines.add('  clientErrorCodes: TkwfErrorCodes.all,');
+  final extraErrorCodes = <String>[];
+  for (final code in ir.errorCodes) {
+    if (!TkwfErrorCodes.all.contains(code.code) &&
+        !extraErrorCodes.contains(code.code)) {
+      extraErrorCodes.add(code.code);
+    }
+  }
+  if (extraErrorCodes.isEmpty) {
+    lines.add('  clientErrorCodes: TkwfErrorCodes.all,');
+  } else {
+    lines.add('  clientErrorCodes: const <String>[');
+    lines.add('    ...TkwfErrorCodes.all,');
+    for (final code in extraErrorCodes) {
+      lines.add('    ${dartStringLiteral(code)},');
+    }
+    lines.add('  ],');
+  }
   lines.add(');');
   lines.add('');
   return lines.join('\n');
@@ -1199,6 +1224,8 @@ String _renderManifest(_EmitPlan plan) {
             if (op.args[i].listElemNonNull != null)
               'listElemNonNull': op.args[i].listElemNonNull,
             'variableType': op.args[i].variableType,
+            if (op.args[i].defaultValue != null)
+              'defaultValue': op.args[i].defaultValue,
           },
       ],
     };

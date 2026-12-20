@@ -114,7 +114,8 @@ int _runContract(List<String> args) {
     }
     final problems = <String>[];
     for (final entry in rendered.entries) {
-      final file = File('${outDir.path}${Platform.pathSeparator}${entry.key}');
+      final relativePath = entry.key.replaceAll('/', Platform.pathSeparator);
+      final file = File('${outDir.path}${Platform.pathSeparator}$relativePath');
       if (!file.existsSync()) {
         problems.add('缺失 ${entry.key}');
         continue;
@@ -125,13 +126,7 @@ int _runContract(List<String> args) {
         problems.add('漂移 ${entry.key}');
       }
     }
-    final actualNames = outDir
-        .listSync(followLinks: false)
-        .whereType<File>()
-        .map((f) => f.uri.pathSegments.last)
-        .where((name) =>
-            name.endsWith('.g.dart') || name == 'contract-manifest.json')
-        .toSet();
+    final actualNames = _listGeneratedFiles(outDir);
     for (final name in actualNames.difference(rendered.keys.toSet())) {
       problems.add('多余文件 $name');
     }
@@ -148,13 +143,48 @@ int _runContract(List<String> args) {
 
   outDir.createSync(recursive: true);
   for (final entry in rendered.entries) {
-    final file = File('${outDir.path}${Platform.pathSeparator}${entry.key}');
+    final relativePath = entry.key.replaceAll('/', Platform.pathSeparator);
+    final file = File('${outDir.path}${Platform.pathSeparator}$relativePath');
+    file.parent.createSync(recursive: true);
     file.writeAsStringSync(entry.value, flush: true);
+  }
+  final stale = _listGeneratedFiles(outDir).difference(rendered.keys.toSet());
+  for (final relative in stale) {
+    final path = relative.replaceAll('/', Platform.pathSeparator);
+    final file = File('${outDir.path}${Platform.pathSeparator}$path');
+    if (file.existsSync()) file.deleteSync();
+  }
+  if (stale.isNotEmpty) {
+    stdout.writeln(
+      'tkwf_dart_codegen: 已清理过期生成物 ${stale.join('、')}',
+    );
   }
   stdout.writeln(
     'tkwf_dart_codegen: 已生成 ${rendered.length} 个契约文件到 ${outDir.path}',
   );
   return 0;
+}
+
+/// Recursively lists generated artifacts (`*.g.dart` / `contract-manifest.json`)
+/// under [dir] as forward-slash relative paths.
+Set<String> _listGeneratedFiles(Directory dir) {
+  final out = <String>{};
+  void walk(Directory current, String prefix) {
+    for (final entity in current.listSync(followLinks: false)) {
+      final name = entity.path.split(Platform.pathSeparator).last;
+      final relative = prefix.isEmpty ? name : '$prefix/$name';
+      if (entity is Directory) {
+        walk(entity, relative);
+      } else if (entity is File) {
+        if (name.endsWith('.g.dart') || name == 'contract-manifest.json') {
+          out.add(relative);
+        }
+      }
+    }
+  }
+
+  walk(dir, '');
+  return out;
 }
 
 int _runErrorCodes(List<String> args) {

@@ -1,0 +1,26 @@
+name: merchant_app
+description: >-
+  Flutter example app for tkwf_dart_client / tkwf_dart_flutter against the
+  DMP-Lite merchant WebApi (D07D §10.1 minimal slice).
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  go_router: ^18.2.1
+  material_ui: ^1.14.0
+  shared_preferences: ^2.5.6
+  tkwf_dart_client:
+    path: ../../packages/tkwf_dart_client
+  tkwf_dart_flutter:
+    path: ../../packages/tkwf_dart_flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.1.1
