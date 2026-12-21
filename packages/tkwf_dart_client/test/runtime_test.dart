@@ -63,9 +63,6 @@ void main() {
           return http.Response('{}', 200);
         }),
       ));
-      expect(transport.restPathPrefix, '/api');
-      expect(transport.restUrlMap, isEmpty);
-      expect(transport.restExplicitBodyQueries, isEmpty);
       expect(
         () => transport.execute(const TkwfRequest(
           field: 'listUsers',

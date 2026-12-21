@@ -35,9 +35,6 @@ class TkwfOptions {
   const TkwfOptions({
     this.endpoint = '/graphql',
     this.transportType = TkwfTransportType.graphql,
-    this.restPathPrefix = '/api',
-    this.restUrlMap = const {},
-    this.restExplicitBodyQueries = const {},
     this.storage,
     this.retry,
     this.httpClient,
@@ -59,9 +56,6 @@ class TkwfOptions {
 
   final String endpoint;
   final TkwfTransportType transportType;
-  final String restPathPrefix;
-  final Map<String, String> restUrlMap;
-  final Set<String> restExplicitBodyQueries;
   final TkwfStorage? storage;
   final TkwfRetryConfig? retry;
 
@@ -166,12 +160,7 @@ class TkwfHost implements TkwfContextDelegate, TkwfHostBridge {
       case TkwfTransportType.graphql:
         return GraphQLTransport(transportOptions);
       case TkwfTransportType.rest:
-        return TkwfRestTransport(
-          transportOptions,
-          restPathPrefix: options.restPathPrefix,
-          restUrlMap: options.restUrlMap,
-          restExplicitBodyQueries: options.restExplicitBodyQueries,
-        );
+        return TkwfRestTransport(transportOptions);
     }
   }
 

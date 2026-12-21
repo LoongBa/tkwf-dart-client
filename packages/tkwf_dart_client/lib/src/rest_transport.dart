@@ -9,16 +9,7 @@ import 'request.dart';
 /// Until then every call fails loud instead of guessing routes or silently
 /// falling back to GraphQL (P7).
 class TkwfRestTransport extends BaseHttpTransport {
-  TkwfRestTransport(
-    super.options, {
-    this.restPathPrefix = '/api',
-    this.restUrlMap = const {},
-    this.restExplicitBodyQueries = const {},
-  });
-
-  final String restPathPrefix;
-  final Map<String, String> restUrlMap;
-  final Set<String> restExplicitBodyQueries;
+  TkwfRestTransport(super.options);
 
   @override
   Future<Map<String, dynamic>> execute(TkwfRequest request) {

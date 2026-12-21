@@ -523,6 +523,40 @@ void main() {
 
       final renames = manifest['dartRenames'] as Map<String, dynamic>;
       expect(renames['Exception'], 'ExceptionModel');
+
+      // v4.10.174 (ADR159): restOperations metadata mirrors IR rest (DMP real shapes).
+      final restOperations = manifest['restOperations'] as Map<String, dynamic>;
+      final restOps = ir.operations.where((op) => op.rest != null).toList();
+      expect(restOperations.keys.toList(),
+          restOps.map((op) => op.field).toList()..sort());
+      expect(restOperations.length, restOps.length);
+      expect(restOps.any((op) => op.rest!.moduleKey.isNotEmpty), isTrue);
+      expect(
+        restOps.any(
+            (op) => op.rest!.bindings.any((binding) => binding.isBodyWrapper)),
+        isTrue,
+      );
+      for (final op in restOps) {
+        final meta = restOperations[op.field] as Map<String, dynamic>;
+        final rest = op.rest!;
+        expect(meta['method'], rest.method);
+        expect(meta['route'], rest.route);
+        expect(meta['moduleKey'], rest.moduleKey);
+        expect(meta['moduleDefaultPrefix'], rest.moduleDefaultPrefix);
+        expect(meta['subDomain'], rest.subDomain);
+        expect(meta['subDomainRoutePrefix'], rest.subDomainRoutePrefix);
+        expect(
+          meta['bindings'],
+          rest.bindings
+              .map((binding) => <String, Object?>{
+                    'name': binding.name,
+                    'source': binding.source,
+                    'wireName': binding.wireName,
+                    'isBodyWrapper': binding.isBodyWrapper,
+                  })
+              .toList(),
+        );
+      }
       expect(rendered['enums.g.dart'], contains('enum ActivityCategoryEnum'));
       expect(
         rendered['models.g.dart'],
@@ -811,7 +845,103 @@ void main() {
       final withoutSchemaVersion = _baseIr()..remove('schemaVersion');
       final parsed = parseContractIr(withoutSchemaVersion);
       expect(parsed.schemaVersion, 1);
-      expect(renderDartContract(parsed).keys.toSet(), _contractFiles.toSet());
+      final rendered = renderDartContract(parsed);
+      expect(rendered.keys.toSet(), _contractFiles.toSet());
+      final manifest = jsonDecode(rendered['contract-manifest.json']!)
+          as Map<String, dynamic>;
+      expect(manifest['restOperations'], isEmpty);
+    });
+
+    test(
+        'v4.10.174: parses rest metadata, emits restOperations, rejects bad method/source',
+        () {
+      Map<String, Object?> withRest(Map<String, Object?> rest) {
+        final map = _baseIr();
+        final operations = map['operations'] as List<Map<String, Object?>>;
+        operations[0]['rest'] = rest;
+        return map;
+      }
+
+      final parsed = parseContractIr(withRest(<String, Object?>{
+        'method': ' post ',
+        'route': '/items/{id}',
+        'moduleKey': 'Items',
+        'moduleDefaultPrefix': 'items',
+        'subDomain': 'tenant',
+        'subDomainRoutePrefix': 't',
+        'exposed': true,
+        'bindings': <Map<String, Object?>>[
+          <String, Object?>{
+            'name': 'id',
+            'source': 'route',
+            'wireName': 'id',
+            'isBodyWrapper': false,
+          },
+          <String, Object?>{
+            'name': 'input',
+            'source': 'Body',
+            'wireName': 'request',
+            'isBodyWrapper': false,
+          },
+        ],
+      }));
+      expect(parsed.operations.single.rest!.method, 'POST');
+      expect(parsed.operations.single.rest!.bindings.first.source, 'Route');
+      final manifest =
+          jsonDecode(renderDartContract(parsed)['contract-manifest.json']!)
+              as Map<String, dynamic>;
+      expect(manifest['restOperations'], <String, Object?>{
+        'ping': <String, Object?>{
+          'method': 'POST',
+          'route': '/items/{id}',
+          'moduleKey': 'Items',
+          'moduleDefaultPrefix': 'items',
+          'subDomain': 'tenant',
+          'subDomainRoutePrefix': 't',
+          'bindings': <Map<String, Object?>>[
+            <String, Object?>{
+              'name': 'id',
+              'source': 'Route',
+              'wireName': 'id',
+              'isBodyWrapper': false,
+            },
+            <String, Object?>{
+              'name': 'input',
+              'source': 'Body',
+              'wireName': 'request',
+              'isBodyWrapper': false,
+            },
+          ],
+        },
+      });
+
+      _expectIrFailure(
+        () => parseContractIr(withRest(<String, Object?>{
+          'method': 'PROPFIND',
+          'route': '/items',
+          'moduleKey': '',
+          'moduleDefaultPrefix': '',
+          'bindings': <Map<String, Object?>>[],
+        })),
+        'REST 方法',
+      );
+      _expectIrFailure(
+        () => parseContractIr(withRest(<String, Object?>{
+          'method': 'GET',
+          'route': '/items',
+          'moduleKey': '',
+          'moduleDefaultPrefix': '',
+          'bindings': <Map<String, Object?>>[
+            <String, Object?>{
+              'name': 'q',
+              'source': 'Header',
+              'wireName': 'q',
+              'isBodyWrapper': false,
+            },
+          ],
+        })),
+        'source',
+      );
     });
 
     test('rejects unsupported irSchemaVersion and invalid schemaVersion', () {

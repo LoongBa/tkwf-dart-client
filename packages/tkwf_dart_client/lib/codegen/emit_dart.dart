@@ -1391,6 +1391,31 @@ String _renderManifest(_EmitPlan plan) {
     }
   }
 
+  // v4.10.174 (ADR159): authoritative REST metadata (sorted by operation field).
+  final restOperations = SplayTreeMap<String, Object?>();
+  for (final op in ir.operations) {
+    final rest = op.rest;
+    if (rest == null) continue;
+    restOperations[op.field] = <String, Object?>{
+      'method': rest.method,
+      'route': rest.route,
+      'moduleKey': rest.moduleKey,
+      'moduleDefaultPrefix': rest.moduleDefaultPrefix,
+      if (rest.subDomain != null) 'subDomain': rest.subDomain,
+      if (rest.subDomainRoutePrefix != null)
+        'subDomainRoutePrefix': rest.subDomainRoutePrefix,
+      'bindings': [
+        for (final b in rest.bindings)
+          <String, Object?>{
+            'name': b.name,
+            'source': b.source,
+            'wireName': b.wireName,
+            'isBodyWrapper': b.isBodyWrapper,
+          },
+      ],
+    };
+  }
+
   final manifest = <String, Object?>{
     'manifestVersion': 1,
     'generator': '$codegenGenerator v$codegenVersion',
@@ -1404,6 +1429,7 @@ String _renderManifest(_EmitPlan plan) {
     'enums': enums,
     'queryableEntities': entities,
     'dartRenames': renames,
+    'restOperations': restOperations,
   };
   return '${const JsonEncoder.withIndent('  ').convert(manifest)}\n';
 }

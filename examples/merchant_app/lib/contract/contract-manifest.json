@@ -39106,5 +39106,3591 @@
   ],
   "dartRenames": {
     "Exception": "ExceptionModel"
+  },
+  "restOperations": {
+    "activity": {
+      "method": "GET",
+      "route": "/balance-activity-manage/get-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Query",
+          "wireName": "activityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "activityDefinition": {
+      "method": "GET",
+      "route": "/activity-manage/get-activity-definition",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Query",
+          "wireName": "activityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "activityDetail": {
+      "method": "GET",
+      "route": "/activity-query/get-activity-detail",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "analysisSummary": {
+      "method": "GET",
+      "route": "/operation-overview/get-analysis-summary",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "date",
+          "source": "Body",
+          "wireName": "date",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "analysisTrend": {
+      "method": "GET",
+      "route": "/operation-overview/get-analysis-trend",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "metric",
+          "source": "Query",
+          "wireName": "metric",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "groupBy",
+          "source": "Query",
+          "wireName": "groupBy",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "bizDate",
+          "source": "Query",
+          "wireName": "bizDate",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "articleReply": {
+      "method": "GET",
+      "route": "/ops-config/article-reply",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    },
+    "audit": {
+      "method": "GET",
+      "route": "/legacy-password-migration-audit/get-audit",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "sampleLimit",
+          "source": "Query",
+          "wireName": "sampleLimit",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "balanceActivities": {
+      "method": "GET",
+      "route": "/get-balance-activities/get-balance-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "batchSaveCouponReconLogs": {
+      "method": "POST",
+      "route": "/coupon-recon/batch-save-coupon-recon-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "items",
+          "source": "Body",
+          "wireName": "items",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "storeUid",
+          "source": "Query",
+          "wireName": "storeUid",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "startDateTime",
+          "source": "Query",
+          "wireName": "startDateTime",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "endDateTime",
+          "source": "Query",
+          "wireName": "endDateTime",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "batchSavePaymentLogs": {
+      "method": "POST",
+      "route": "/cashier-recon/batch-save-payment-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "items",
+          "source": "Body",
+          "wireName": "items",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "storeUid",
+          "source": "Query",
+          "wireName": "storeUid",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "year",
+          "source": "Query",
+          "wireName": "year",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "month",
+          "source": "Query",
+          "wireName": "month",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "batchStats": {
+      "method": "GET",
+      "route": "/import-batch-manage/get-batch-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "begin": {
+      "method": "POST",
+      "route": "/mfa-login-facade/begin",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userName",
+          "source": "Query",
+          "wireName": "userName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "password",
+          "source": "Query",
+          "wireName": "password",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "merchantId",
+          "source": "Query",
+          "wireName": "merchantId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "byPermissionName": {
+      "method": "GET",
+      "route": "/permission-grant-entity/get-by-permission-name",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "permissionName",
+          "source": "Query",
+          "wireName": "permissionName",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "byProvider": {
+      "method": "GET",
+      "route": "/permission-grant-entity/get-by-provider",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "providerName",
+          "source": "Query",
+          "wireName": "providerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerKey",
+          "source": "Query",
+          "wireName": "providerKey",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "changeBatchStatus": {
+      "method": "POST",
+      "route": "/import-batch-manage/change-batch-status",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "batchId",
+          "source": "Query",
+          "wireName": "batchId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "newStatus",
+          "source": "Query",
+          "wireName": "newStatus",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "changeMyPassword": {
+      "method": "POST",
+      "route": "/user/change-my-password",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "oldPwd",
+          "source": "Query",
+          "wireName": "oldPwd",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "newPwd",
+          "source": "Query",
+          "wireName": "newPwd",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "changePasswordSecure": {
+      "method": "POST",
+      "route": "/auth/change-password-secure",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "input",
+          "source": "Body",
+          "wireName": "input",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "claimCenter": {
+      "method": "GET",
+      "route": "/get-coupon-list/get-claim-center",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "claimCoupon": {
+      "method": "POST",
+      "route": "/claim-coupon/claim-coupon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "cleanup": {
+      "method": "POST",
+      "route": "/audit-log-entity/cleanup",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "complete": {
+      "method": "POST",
+      "route": "/password-reset-facade/complete",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "identifier",
+          "source": "Query",
+          "wireName": "identifier",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "phone",
+          "source": "Query",
+          "wireName": "phone",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "code",
+          "source": "Query",
+          "wireName": "code",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "newPassword",
+          "source": "Query",
+          "wireName": "newPassword",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "countByService": {
+      "method": "POST",
+      "route": "/audit-log-entity/count-by-service",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "fromUtc",
+          "source": "Body",
+          "wireName": "FromUtc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "toUtc",
+          "source": "Body",
+          "wireName": "ToUtc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "topN",
+          "source": "Body",
+          "wireName": "TopN",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "countByUser": {
+      "method": "POST",
+      "route": "/audit-log-entity/count-by-user",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "fromUtc",
+          "source": "Body",
+          "wireName": "FromUtc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "toUtc",
+          "source": "Body",
+          "wireName": "ToUtc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "topN",
+          "source": "Body",
+          "wireName": "TopN",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "coupon": {
+      "method": "GET",
+      "route": "/coupon-manage/get-coupon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "couponId",
+          "source": "Query",
+          "wireName": "couponId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "couponDetail": {
+      "method": "GET",
+      "route": "/get-coupon-detail/get-coupon-detail",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "couponStats": {
+      "method": "GET",
+      "route": "/coupon-manage/get-coupon-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "couponId",
+          "source": "Query",
+          "wireName": "couponId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "createActivity": {
+      "method": "POST",
+      "route": "/balance-activity-manage/create-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityName",
+          "source": "Query",
+          "wireName": "activityName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "rechargeAmount",
+          "source": "Query",
+          "wireName": "rechargeAmount",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "bonusAmount",
+          "source": "Query",
+          "wireName": "bonusAmount",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "validStartTime",
+          "source": "Query",
+          "wireName": "validStartTime",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "validEndTime",
+          "source": "Query",
+          "wireName": "validEndTime",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "description",
+          "source": "Query",
+          "wireName": "description",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "totalQuantity",
+          "source": "Query",
+          "wireName": "totalQuantity",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "memberLimit",
+          "source": "Query",
+          "wireName": "memberLimit",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "sortOrder",
+          "source": "Query",
+          "wireName": "sortOrder",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "createActivityDefinition": {
+      "method": "POST",
+      "route": "/activity-manage/create-activity-definition",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "title",
+          "source": "Body",
+          "wireName": "Title",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "category",
+          "source": "Body",
+          "wireName": "Category",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "type",
+          "source": "Body",
+          "wireName": "Type",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "description",
+          "source": "Body",
+          "wireName": "Description",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startTime",
+          "source": "Body",
+          "wireName": "StartTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endTime",
+          "source": "Body",
+          "wireName": "EndTime",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "createCoupon": {
+      "method": "POST",
+      "route": "/coupon-manage/create-coupon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "couponName",
+          "source": "Body",
+          "wireName": "CouponName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "couponType",
+          "source": "Body",
+          "wireName": "CouponType",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "faceValue",
+          "source": "Body",
+          "wireName": "FaceValue",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "description",
+          "source": "Body",
+          "wireName": "Description",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "discountRate",
+          "source": "Body",
+          "wireName": "DiscountRate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "minConsumption",
+          "source": "Body",
+          "wireName": "MinConsumption",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "usageDescription",
+          "source": "Body",
+          "wireName": "UsageDescription",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validDays",
+          "source": "Body",
+          "wireName": "ValidDays",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validStartTime",
+          "source": "Body",
+          "wireName": "ValidStartTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validEndTime",
+          "source": "Body",
+          "wireName": "ValidEndTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "totalQuantity",
+          "source": "Body",
+          "wireName": "TotalQuantity",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "claimLimit",
+          "source": "Body",
+          "wireName": "ClaimLimit",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "source",
+          "source": "Body",
+          "wireName": "Source",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "isExchangeable",
+          "source": "Body",
+          "wireName": "IsExchangeable",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "isEnabled",
+          "source": "Body",
+          "wireName": "IsEnabled",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "sortOrder",
+          "source": "Body",
+          "wireName": "SortOrder",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "createMerchantUser": {
+      "method": "POST",
+      "route": "/merchant-user/create-merchant-user",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "merchantUid",
+          "source": "Query",
+          "wireName": "merchantUid",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "userName",
+          "source": "Query",
+          "wireName": "userName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "nickName",
+          "source": "Query",
+          "wireName": "nickName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "mobile",
+          "source": "Query",
+          "wireName": "mobile",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "email",
+          "source": "Query",
+          "wireName": "email",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "department",
+          "source": "Query",
+          "wireName": "department",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "roles",
+          "source": "Query",
+          "wireName": "roles",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "createStore": {
+      "method": "POST",
+      "route": "/store-info/create-store",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "name",
+          "source": "Query",
+          "wireName": "name",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "contactName",
+          "source": "Query",
+          "wireName": "contactName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "contactPhone",
+          "source": "Query",
+          "wireName": "contactPhone",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "businessTime",
+          "source": "Query",
+          "wireName": "businessTime",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "address",
+          "source": "Query",
+          "wireName": "address",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isMainStore",
+          "source": "Query",
+          "wireName": "isMainStore",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "crossNightHour",
+          "source": "Query",
+          "wireName": "crossNightHour",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "current": {
+      "method": "GET",
+      "route": "/channels/{channelId}/menu",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "currentActivities": {
+      "method": "GET",
+      "route": "/operation-overview/get-current-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "bizDate",
+          "source": "Query",
+          "wireName": "bizDate",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "currentTokenInfo": {
+      "method": "GET",
+      "route": "/verify",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": []
+    },
+    "dailySalesTrend": {
+      "method": "GET",
+      "route": "/sales-trend-analytics/get-daily-sales-trend",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "startDate",
+          "source": "Query",
+          "wireName": "startDate",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "endDate",
+          "source": "Query",
+          "wireName": "endDate",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "degrade": {
+      "method": "GET",
+      "route": "/ops-config/degrade",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    },
+    "deleteActivity": {
+      "method": "DELETE",
+      "route": "/balance-activity-manage/delete-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Query",
+          "wireName": "activityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "deleteBatchWithData": {
+      "method": "DELETE",
+      "route": "/import-batch-manage/delete-batch-with-data",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "batchId",
+          "source": "Query",
+          "wireName": "batchId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "deleteEndpoint": {
+      "method": "DELETE",
+      "route": "/gateway/endpoints/{id}",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "id",
+          "source": "Route",
+          "wireName": "id",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "deleteRouteRule": {
+      "method": "DELETE",
+      "route": "/gateway/rules/{ruleId}",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "ruleId",
+          "source": "Route",
+          "wireName": "ruleId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "detail": {
+      "method": "GET",
+      "route": "/audit-log-entity/get-detail",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "id",
+          "source": "Query",
+          "wireName": "id",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "drawLottery": {
+      "method": "POST",
+      "route": "/draw-lottery/draw-lottery",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "exchange": {
+      "method": "POST",
+      "route": "/ticket/exchange",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "exchangeCoupon": {
+      "method": "POST",
+      "route": "/exchange-coupon/exchange-coupon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "exchangePoints": {
+      "method": "POST",
+      "route": "/exchange-points/exchange-points",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "exchangeableCoupons": {
+      "method": "GET",
+      "route": "/get-coupon-list/get-exchangeable-coupons",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "featureDefinitions": {
+      "method": "GET",
+      "route": "/feature-management-api/get-feature-definitions",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "featureValues": {
+      "method": "GET",
+      "route": "/feature-management-api/get-feature-values",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "providerName",
+          "source": "Query",
+          "wireName": "providerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerKey",
+          "source": "Query",
+          "wireName": "providerKey",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "gatewayStatus": {
+      "method": "GET",
+      "route": "/gateway/status",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    },
+    "grant": {
+      "method": "GET",
+      "route": "/permission-grant-entity/get-grant",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "permissionName",
+          "source": "Query",
+          "wireName": "permissionName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerName",
+          "source": "Query",
+          "wireName": "providerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerKey",
+          "source": "Query",
+          "wireName": "providerKey",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "grants": {
+      "method": "GET",
+      "route": "/grants",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "appId",
+          "source": "Query",
+          "wireName": "appId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "initiate": {
+      "method": "POST",
+      "route": "/password-reset-facade/initiate",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "identifier",
+          "source": "Query",
+          "wireName": "identifier",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "levelConfig": {
+      "method": "GET",
+      "route": "/member/get-level-config",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "MerchantUId",
+          "source": "Query",
+          "wireName": "MerchantUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listActivities": {
+      "method": "POST",
+      "route": "/balance-activity-manage/list-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "keyword",
+          "source": "Query",
+          "wireName": "keyword",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "status",
+          "source": "Body",
+          "wireName": "status",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listActivityDefinitions": {
+      "method": "POST",
+      "route": "/activity-manage/list-activity-definitions",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "status",
+          "source": "Body",
+          "wireName": "status",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listChannels": {
+      "method": "GET",
+      "route": "/wechat-channels/channels",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "listCoupons": {
+      "method": "POST",
+      "route": "/coupon-manage/list-coupons",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "keyword",
+          "source": "Query",
+          "wireName": "keyword",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "couponType",
+          "source": "Body",
+          "wireName": "couponType",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listEndpoints": {
+      "method": "GET",
+      "route": "/gateway/endpoints",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Query",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listForwardLogs": {
+      "method": "GET",
+      "route": "/gateway/forward-logs",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Body",
+          "wireName": "ChannelId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "from",
+          "source": "Body",
+          "wireName": "From",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "to",
+          "source": "Body",
+          "wireName": "To",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "msgId",
+          "source": "Body",
+          "wireName": "MsgId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "forwardLogId",
+          "source": "Body",
+          "wireName": "ForwardLogId",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "listImportBatches": {
+      "method": "POST",
+      "route": "/import-batch-manage/list-import-batches",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "statusFilter",
+          "source": "Query",
+          "wireName": "statusFilter",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listInteractions": {
+      "method": "GET",
+      "route": "/channels/{channelId}/logs/interactions",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Body",
+          "wireName": "ChannelId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "openId",
+          "source": "Body",
+          "wireName": "OpenId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "from",
+          "source": "Body",
+          "wireName": "From",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "to",
+          "source": "Body",
+          "wireName": "To",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "triggerType",
+          "source": "Body",
+          "wireName": "TriggerType",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "msgId",
+          "source": "Body",
+          "wireName": "MsgId",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "listInviteRecords": {
+      "method": "POST",
+      "route": "/share-activity-manage/list-invite-records",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listLotteryActivities": {
+      "method": "POST",
+      "route": "/lottery-activity-manage/list-lottery-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listLotteryRecords": {
+      "method": "POST",
+      "route": "/lottery-activity-manage/list-lottery-records",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listMaterials": {
+      "method": "GET",
+      "route": "/materials",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "kind",
+          "source": "Query",
+          "wireName": "kind",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listMemberActivities": {
+      "method": "POST",
+      "route": "/activity-query/list-member-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listMembers": {
+      "method": "POST",
+      "route": "/get-members/list-members",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listMerchantInfos": {
+      "method": "POST",
+      "route": "/merchant-info-list/list-merchant-infos",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "status",
+          "source": "Query",
+          "wireName": "status",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "keyword",
+          "source": "Query",
+          "wireName": "keyword",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listMerchantUsers": {
+      "method": "POST",
+      "route": "/merchant-user/list-merchant-users",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "keyword",
+          "source": "Query",
+          "wireName": "keyword",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listPublishLogs": {
+      "method": "GET",
+      "route": "/channels/{channelId}/logs/publishes",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listReconRecords": {
+      "method": "POST",
+      "route": "/recon-record-query/list-recon-records",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "riskFilter",
+          "source": "Query",
+          "wireName": "riskFilter",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "matchFilter",
+          "source": "Query",
+          "wireName": "matchFilter",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listReplyRules": {
+      "method": "GET",
+      "route": "/channels/{channelId}/rules",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "sceneType",
+          "source": "Query",
+          "wireName": "sceneType",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listRouteRules": {
+      "method": "GET",
+      "route": "/gateway/rules",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Query",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "msgType",
+          "source": "Query",
+          "wireName": "msgType",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "eventType",
+          "source": "Query",
+          "wireName": "eventType",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listShareActivities": {
+      "method": "POST",
+      "route": "/share-activity-manage/list-share-activities",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listStores": {
+      "method": "POST",
+      "route": "/store-info/list-stores",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "name",
+          "source": "Query",
+          "wireName": "name",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isMainStore",
+          "source": "Query",
+          "wireName": "isMainStore",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "page",
+          "source": "Query",
+          "wireName": "page",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "pageSize",
+          "source": "Query",
+          "wireName": "pageSize",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "listVersions": {
+      "method": "GET",
+      "route": "/channels/{channelId}/menu/versions",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "loadCouponReconLogsFromExcel": {
+      "method": "POST",
+      "route": "/coupon-recon/load-coupon-recon-logs-from-excel",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "inputFilename",
+          "source": "Query",
+          "wireName": "inputFilename",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "ownerName",
+          "source": "Query",
+          "wireName": "ownerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "ownerUid",
+          "source": "Query",
+          "wireName": "ownerUid",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "couponPlatform",
+          "source": "Body",
+          "wireName": "couponPlatform",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "loadPayLogsFromExcelAsResultByMonth": {
+      "method": "POST",
+      "route": "/cashier-recon/load-pay-logs-from-excel-as-result-by-month",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "monthStartDate",
+          "source": "Query",
+          "wireName": "monthStartDate",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "ownerName",
+          "source": "Query",
+          "wireName": "ownerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "ownerUid",
+          "source": "Query",
+          "wireName": "ownerUid",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "cashierSystemType",
+          "source": "Body",
+          "wireName": "cashierSystemType",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "loadPaymentLogs": {
+      "method": "POST",
+      "route": "/cashier-recon/load-payment-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "year",
+          "source": "Query",
+          "wireName": "year",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "month",
+          "source": "Query",
+          "wireName": "month",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "lockMerchantUser": {
+      "method": "POST",
+      "route": "/merchant-user/lock-merchant-user",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userUId",
+          "source": "Query",
+          "wireName": "userUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "login": {
+      "method": "POST",
+      "route": "/login/password",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "loginByContext": {
+      "method": "POST",
+      "route": "/auth/login-by-context",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "input",
+          "source": "Body",
+          "wireName": "input",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "loginByPassword": {
+      "method": "POST",
+      "route": "/auth/login-by-password",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userName",
+          "source": "Query",
+          "wireName": "userName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "password",
+          "source": "Query",
+          "wireName": "password",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "logout": {
+      "method": "POST",
+      "route": "/auth/logout",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "broadcast",
+          "source": "Query",
+          "wireName": "broadcast",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "lotteryActivity": {
+      "method": "GET",
+      "route": "/lottery-activity-manage/get-lottery-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "lotteryActivityId",
+          "source": "Query",
+          "wireName": "lotteryActivityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "lotteryActivityStats": {
+      "method": "GET",
+      "route": "/lottery-activity-manage/get-lottery-activity-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "lotteryActivityId",
+          "source": "Query",
+          "wireName": "lotteryActivityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "mainCouponRecon": {
+      "method": "POST",
+      "route": "/coupon-recon/main-coupon-recon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "monthStartDate",
+          "source": "Body",
+          "wireName": "MonthStartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "ownerName",
+          "source": "Body",
+          "wireName": "OwnerName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "ownerUid",
+          "source": "Body",
+          "wireName": "OwnerUid",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "cashierSystemType",
+          "source": "Body",
+          "wireName": "CashierSystemType",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "couponPlatform",
+          "source": "Body",
+          "wireName": "CouponPlatform",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "mainCouponReconciliation": {
+      "method": "POST",
+      "route": "/coupon-recon/main-coupon-reconciliation",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "paymentLogs",
+          "source": "Body",
+          "wireName": "PaymentLogs",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "couponReconLogs",
+          "source": "Body",
+          "wireName": "CouponReconLogs",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startDate",
+          "source": "Body",
+          "wireName": "StartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endDate",
+          "source": "Body",
+          "wireName": "EndDate",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "merchantFinanceSummary": {
+      "method": "GET",
+      "route": "/merchant-profile/get-merchant-finance-summary",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "myCoupons": {
+      "method": "GET",
+      "route": "/get-coupon-list/get-my-coupons",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "myMerchantInfo": {
+      "method": "GET",
+      "route": "/merchant-profile/get-my-merchant-info",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "myPoints": {
+      "method": "GET",
+      "route": "/member/get-my-points",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "memberUId",
+          "source": "Query",
+          "wireName": "memberUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "myPointsDetail": {
+      "method": "GET",
+      "route": "/member/get-my-points-detail",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "memberUId",
+          "source": "Query",
+          "wireName": "memberUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "myProfile": {
+      "method": "GET",
+      "route": "/member/get-my-profile",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "memberUId",
+          "source": "Query",
+          "wireName": "memberUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "myUserInfo": {
+      "method": "GET",
+      "route": "/user/get-my-user-info",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    },
+    "operationOverview": {
+      "method": "GET",
+      "route": "/operation-overview/get-operation-overview",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "bizDate",
+          "source": "Query",
+          "wireName": "bizDate",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "participate": {
+      "method": "POST",
+      "route": "/participate-activity/participate",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "paymentLogStats": {
+      "method": "GET",
+      "route": "/payment-log-query/get-payment-log-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "datePreset",
+          "source": "Body",
+          "wireName": "DatePreset",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startDate",
+          "source": "Body",
+          "wireName": "StartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endDate",
+          "source": "Body",
+          "wireName": "EndDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "paymentMethod",
+          "source": "Body",
+          "wireName": "PaymentMethod",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "projectName",
+          "source": "Body",
+          "wireName": "ProjectName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "groupName",
+          "source": "Body",
+          "wireName": "GroupName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "tags",
+          "source": "Body",
+          "wireName": "Tags",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "keyword",
+          "source": "Body",
+          "wireName": "Keyword",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "memoKeyword",
+          "source": "Body",
+          "wireName": "MemoKeyword",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "minAmount",
+          "source": "Body",
+          "wireName": "MinAmount",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "maxAmount",
+          "source": "Body",
+          "wireName": "MaxAmount",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "paymentMethodDistribution": {
+      "method": "GET",
+      "route": "/payment-log-query/get-payment-method-distribution",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "datePreset",
+          "source": "Body",
+          "wireName": "DatePreset",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startDate",
+          "source": "Body",
+          "wireName": "StartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endDate",
+          "source": "Body",
+          "wireName": "EndDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "paymentMethod",
+          "source": "Body",
+          "wireName": "PaymentMethod",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "projectName",
+          "source": "Body",
+          "wireName": "ProjectName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "groupName",
+          "source": "Body",
+          "wireName": "GroupName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "tags",
+          "source": "Body",
+          "wireName": "Tags",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "keyword",
+          "source": "Body",
+          "wireName": "Keyword",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "paymentTrend": {
+      "method": "GET",
+      "route": "/payment-log-query/get-payment-trend",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "datePreset",
+          "source": "Body",
+          "wireName": "DatePreset",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startDate",
+          "source": "Body",
+          "wireName": "StartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endDate",
+          "source": "Body",
+          "wireName": "EndDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "paymentMethod",
+          "source": "Body",
+          "wireName": "PaymentMethod",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "projectName",
+          "source": "Body",
+          "wireName": "ProjectName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "groupName",
+          "source": "Body",
+          "wireName": "GroupName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "tags",
+          "source": "Body",
+          "wireName": "Tags",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "keyword",
+          "source": "Body",
+          "wireName": "Keyword",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "groupBy",
+          "source": "Body",
+          "wireName": "GroupBy",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "pointsLog": {
+      "method": "GET",
+      "route": "/member/get-points-log",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "memberUId",
+          "source": "Query",
+          "wireName": "memberUId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "first",
+          "source": "Query",
+          "wireName": "first",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "afterId",
+          "source": "Query",
+          "wireName": "afterId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "pointsLogs": {
+      "method": "GET",
+      "route": "/get-points-logs/get-points-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "processMonthlyTemplateData": {
+      "method": "POST",
+      "route": "/cashier-recon/process-monthly-template-data",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "paymentLogs",
+          "source": "Body",
+          "wireName": "paymentLogs",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "month",
+          "source": "Query",
+          "wireName": "month",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "statByBusinessDay",
+          "source": "Query",
+          "wireName": "statByBusinessDay",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "publish": {
+      "method": "POST",
+      "route": "/channels/{channelId}/menu",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "queryCouponReconLogs": {
+      "method": "GET",
+      "route": "/coupon-recon-log/query-coupon-recon-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "first",
+          "source": "Query",
+          "wireName": "first",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "after",
+          "source": "Query",
+          "wireName": "after",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "status",
+          "source": "Body",
+          "wireName": "status",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "keyword",
+          "source": "Query",
+          "wireName": "keyword",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "queryMemberBalanceLogs": {
+      "method": "GET",
+      "route": "/balance-log-query/query-member-balance-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "queryMerchantBalanceLogs": {
+      "method": "GET",
+      "route": "/balance-log-query/query-merchant-balance-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "queryPaymentLogs": {
+      "method": "GET",
+      "route": "/payment-log-query/query-payment-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "datePreset",
+          "source": "Body",
+          "wireName": "DatePreset",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startDate",
+          "source": "Body",
+          "wireName": "StartDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endDate",
+          "source": "Body",
+          "wireName": "EndDate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "paymentMethod",
+          "source": "Body",
+          "wireName": "PaymentMethod",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "projectName",
+          "source": "Body",
+          "wireName": "ProjectName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "groupName",
+          "source": "Body",
+          "wireName": "GroupName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "tags",
+          "source": "Body",
+          "wireName": "Tags",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "keyword",
+          "source": "Body",
+          "wireName": "Keyword",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "memoKeyword",
+          "source": "Body",
+          "wireName": "MemoKeyword",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "minAmount",
+          "source": "Body",
+          "wireName": "MinAmount",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "maxAmount",
+          "source": "Body",
+          "wireName": "MaxAmount",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "sortField",
+          "source": "Body",
+          "wireName": "SortField",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "sortDesc",
+          "source": "Body",
+          "wireName": "SortDesc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "page",
+          "source": "Body",
+          "wireName": "Page",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "pageSize",
+          "source": "Body",
+          "wireName": "PageSize",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "recharge": {
+      "method": "POST",
+      "route": "/recharge/recharge",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "redeem": {
+      "method": "POST",
+      "route": "/login/ticket/redeem",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "refreshToken": {
+      "method": "POST",
+      "route": "/refresh",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "registerSecure": {
+      "method": "POST",
+      "route": "/auth/register-secure",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "input",
+          "source": "Body",
+          "wireName": "input",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "replyText": {
+      "method": "GET",
+      "route": "/ops-config/reply-text",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    },
+    "requestChallenge": {
+      "method": "POST",
+      "route": "/auth/request-challenge",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userName",
+          "source": "Query",
+          "wireName": "userName",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "revokeGrant": {
+      "method": "POST",
+      "route": "/permission-grant-entity/revoke-grant",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "permissionName",
+          "source": "Query",
+          "wireName": "permissionName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerName",
+          "source": "Query",
+          "wireName": "providerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerKey",
+          "source": "Query",
+          "wireName": "providerKey",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "rollback": {
+      "method": "POST",
+      "route": "/channels/{channelId}/menu/rollback",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveArticleReply": {
+      "method": "PUT",
+      "route": "/ops-config/article-reply",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveChannel": {
+      "method": "POST",
+      "route": "/wechat-channels/channels",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveDegrade": {
+      "method": "PUT",
+      "route": "/ops-config/degrade",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveEndpoint": {
+      "method": "POST",
+      "route": "/gateway/endpoints",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveLotteryPrizes": {
+      "method": "POST",
+      "route": "/lottery-activity-manage/save-lottery-prizes",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "lotteryActivityId",
+          "source": "Query",
+          "wireName": "lotteryActivityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "prizes",
+          "source": "Body",
+          "wireName": "prizes",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveMaterial": {
+      "method": "POST",
+      "route": "/materials",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "material",
+          "source": "Body",
+          "wireName": "material",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveReplyRule": {
+      "method": "POST",
+      "route": "/rules",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "rule",
+          "source": "Body",
+          "wireName": "rule",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveReplyText": {
+      "method": "PUT",
+      "route": "/ops-config/reply-text",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveRouteRule": {
+      "method": "POST",
+      "route": "/gateway/rules",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "rule",
+          "source": "Body",
+          "wireName": "rule",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveTicket": {
+      "method": "PUT",
+      "route": "/ops-config/ticket",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "saveWeakIdentity": {
+      "method": "PUT",
+      "route": "/ops-config/weak-identity",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "searchLogs": {
+      "method": "GET",
+      "route": "/audit-log-entity/search-logs",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "query",
+          "source": "Body",
+          "wireName": "query",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "setCouponEnabled": {
+      "method": "POST",
+      "route": "/coupon-manage/set-coupon-enabled",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "couponId",
+          "source": "Query",
+          "wireName": "couponId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isEnabled",
+          "source": "Query",
+          "wireName": "isEnabled",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "setGrant": {
+      "method": "POST",
+      "route": "/permission-grant-entity/set-grant",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "permissionName",
+          "source": "Query",
+          "wireName": "permissionName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerName",
+          "source": "Query",
+          "wireName": "providerName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "providerKey",
+          "source": "Query",
+          "wireName": "providerKey",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isGranted",
+          "source": "Query",
+          "wireName": "isGranted",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "setLotteryActivityEnabled": {
+      "method": "POST",
+      "route": "/lottery-activity-manage/set-lottery-activity-enabled",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "lotteryActivityId",
+          "source": "Query",
+          "wireName": "lotteryActivityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isEnabled",
+          "source": "Query",
+          "wireName": "isEnabled",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "setShareActivityEnabled": {
+      "method": "POST",
+      "route": "/share-activity-manage/set-share-activity-enabled",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "shareActivityId",
+          "source": "Query",
+          "wireName": "shareActivityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isEnabled",
+          "source": "Query",
+          "wireName": "isEnabled",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "shareActivity": {
+      "method": "GET",
+      "route": "/share-activity-manage/get-share-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "shareActivityId",
+          "source": "Query",
+          "wireName": "shareActivityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "shareActivityStats": {
+      "method": "GET",
+      "route": "/share-activity-manage/get-share-activity-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "shareActivityId",
+          "source": "Query",
+          "wireName": "shareActivityId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "softDeleteBatch": {
+      "method": "POST",
+      "route": "/import-batch-manage/soft-delete-batch",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "batchId",
+          "source": "Query",
+          "wireName": "batchId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "stats": {
+      "method": "GET",
+      "route": "/audit-log-entity/get-stats",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "fromUtc",
+          "source": "Body",
+          "wireName": "FromUtc",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "toUtc",
+          "source": "Body",
+          "wireName": "ToUtc",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "statusSummary": {
+      "method": "GET",
+      "route": "/channels/{channelId}/status",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "store": {
+      "method": "GET",
+      "route": "/store-info/get-store",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "storeId",
+          "source": "Query",
+          "wireName": "storeId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "storeRankingByBizDate": {
+      "method": "GET",
+      "route": "/operation-overview/get-store-ranking-by-biz-date",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "bizDate",
+          "source": "Query",
+          "wireName": "bizDate",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "top",
+          "source": "Query",
+          "wireName": "top",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "submitShare": {
+      "method": "POST",
+      "route": "/submit-share/submit-share",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "summary": {
+      "method": "GET",
+      "route": "/channels/{channelId}/subscription-stats/summary",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "from",
+          "source": "Query",
+          "wireName": "from",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "to",
+          "source": "Query",
+          "wireName": "to",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "source",
+          "source": "Query",
+          "wireName": "source",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "ticket": {
+      "method": "GET",
+      "route": "/ops-config/ticket",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    },
+    "toggleActivityStatus": {
+      "method": "POST",
+      "route": "/balance-activity-manage/toggle-activity-status",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Query",
+          "wireName": "activityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isEnabled",
+          "source": "Query",
+          "wireName": "isEnabled",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "trend": {
+      "method": "GET",
+      "route": "/channels/{channelId}/subscription-stats",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": [
+        {
+          "name": "channelId",
+          "source": "Route",
+          "wireName": "channelId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "from",
+          "source": "Query",
+          "wireName": "from",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "to",
+          "source": "Query",
+          "wireName": "to",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "source",
+          "source": "Query",
+          "wireName": "source",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "unlockMerchantUser": {
+      "method": "POST",
+      "route": "/merchant-user/unlock-merchant-user",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userUId",
+          "source": "Query",
+          "wireName": "userUId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "updateActivity": {
+      "method": "PUT",
+      "route": "/balance-activity-manage/update-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Body",
+          "wireName": "ActivityId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "activityName",
+          "source": "Body",
+          "wireName": "ActivityName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "rechargeAmount",
+          "source": "Body",
+          "wireName": "RechargeAmount",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "bonusAmount",
+          "source": "Body",
+          "wireName": "BonusAmount",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validStartTime",
+          "source": "Body",
+          "wireName": "ValidStartTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validEndTime",
+          "source": "Body",
+          "wireName": "ValidEndTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "description",
+          "source": "Body",
+          "wireName": "Description",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "totalQuantity",
+          "source": "Body",
+          "wireName": "TotalQuantity",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "memberLimit",
+          "source": "Body",
+          "wireName": "MemberLimit",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "sortOrder",
+          "source": "Body",
+          "wireName": "SortOrder",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "updateActivityDefinition": {
+      "method": "PUT",
+      "route": "/activity-manage/update-activity-definition",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "activityId",
+          "source": "Body",
+          "wireName": "ActivityId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "title",
+          "source": "Body",
+          "wireName": "Title",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "description",
+          "source": "Body",
+          "wireName": "Description",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "startTime",
+          "source": "Body",
+          "wireName": "StartTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "endTime",
+          "source": "Body",
+          "wireName": "EndTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "category",
+          "source": "Body",
+          "wireName": "Category",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "type",
+          "source": "Body",
+          "wireName": "Type",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "status",
+          "source": "Body",
+          "wireName": "Status",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "isEnabled",
+          "source": "Body",
+          "wireName": "IsEnabled",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "updateCoupon": {
+      "method": "PUT",
+      "route": "/coupon-manage/update-coupon",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "couponId",
+          "source": "Body",
+          "wireName": "CouponId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "couponName",
+          "source": "Body",
+          "wireName": "CouponName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "couponType",
+          "source": "Body",
+          "wireName": "CouponType",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "faceValue",
+          "source": "Body",
+          "wireName": "FaceValue",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "description",
+          "source": "Body",
+          "wireName": "Description",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "discountRate",
+          "source": "Body",
+          "wireName": "DiscountRate",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "minConsumption",
+          "source": "Body",
+          "wireName": "MinConsumption",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "usageDescription",
+          "source": "Body",
+          "wireName": "UsageDescription",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validDays",
+          "source": "Body",
+          "wireName": "ValidDays",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validStartTime",
+          "source": "Body",
+          "wireName": "ValidStartTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "validEndTime",
+          "source": "Body",
+          "wireName": "ValidEndTime",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "totalQuantity",
+          "source": "Body",
+          "wireName": "TotalQuantity",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "claimLimit",
+          "source": "Body",
+          "wireName": "ClaimLimit",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "isExchangeable",
+          "source": "Body",
+          "wireName": "IsExchangeable",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "sortOrder",
+          "source": "Body",
+          "wireName": "SortOrder",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "updateLotteryActivity": {
+      "method": "PUT",
+      "route": "/lottery-activity-manage/update-lottery-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "lotteryActivityId",
+          "source": "Query",
+          "wireName": "lotteryActivityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "templateType",
+          "source": "Body",
+          "wireName": "templateType",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "costPoints",
+          "source": "Query",
+          "wireName": "costPoints",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "costPointsType",
+          "source": "Query",
+          "wireName": "costPointsType",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "dailyLimit",
+          "source": "Query",
+          "wireName": "dailyLimit",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "totalLimit",
+          "source": "Query",
+          "wireName": "totalLimit",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "description",
+          "source": "Query",
+          "wireName": "description",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "updateMerchantUser": {
+      "method": "PUT",
+      "route": "/merchant-user/update-merchant-user",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "userUId",
+          "source": "Query",
+          "wireName": "userUId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "nickName",
+          "source": "Query",
+          "wireName": "nickName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "mobile",
+          "source": "Query",
+          "wireName": "mobile",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "email",
+          "source": "Query",
+          "wireName": "email",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "department",
+          "source": "Query",
+          "wireName": "department",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "roles",
+          "source": "Query",
+          "wireName": "roles",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "updateMyUserInfo": {
+      "method": "PUT",
+      "route": "/user/update-my-user-info",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "nickName",
+          "source": "Query",
+          "wireName": "nickName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "mobile",
+          "source": "Query",
+          "wireName": "mobile",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "email",
+          "source": "Query",
+          "wireName": "email",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "avatar",
+          "source": "Query",
+          "wireName": "avatar",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "updateProfile": {
+      "method": "PUT",
+      "route": "/member/update-profile",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "memberUId",
+          "source": "Body",
+          "wireName": "MemberUId",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "nickName",
+          "source": "Body",
+          "wireName": "NickName",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "avatar",
+          "source": "Body",
+          "wireName": "Avatar",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "gender",
+          "source": "Body",
+          "wireName": "Gender",
+          "isBodyWrapper": true
+        },
+        {
+          "name": "birthdayDate",
+          "source": "Body",
+          "wireName": "BirthdayDate",
+          "isBodyWrapper": true
+        }
+      ]
+    },
+    "updateShareActivity": {
+      "method": "PUT",
+      "route": "/share-activity-manage/update-share-activity",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "shareActivityId",
+          "source": "Query",
+          "wireName": "shareActivityId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "shareTitle",
+          "source": "Query",
+          "wireName": "shareTitle",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "shareDescription",
+          "source": "Query",
+          "wireName": "shareDescription",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "shareIcon",
+          "source": "Query",
+          "wireName": "shareIcon",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "shareLink",
+          "source": "Query",
+          "wireName": "shareLink",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "rewardDescription",
+          "source": "Query",
+          "wireName": "rewardDescription",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "inviteRewardPoints",
+          "source": "Query",
+          "wireName": "inviteRewardPoints",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "dailyShareLimit",
+          "source": "Query",
+          "wireName": "dailyShareLimit",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "updateStore": {
+      "method": "PUT",
+      "route": "/store-info/update-store",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "storeId",
+          "source": "Query",
+          "wireName": "storeId",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "name",
+          "source": "Query",
+          "wireName": "name",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "contactName",
+          "source": "Query",
+          "wireName": "contactName",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "contactPhone",
+          "source": "Query",
+          "wireName": "contactPhone",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "businessTime",
+          "source": "Query",
+          "wireName": "businessTime",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "address",
+          "source": "Query",
+          "wireName": "address",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "isMainStore",
+          "source": "Query",
+          "wireName": "isMainStore",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "crossNightHour",
+          "source": "Query",
+          "wireName": "crossNightHour",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "verify": {
+      "method": "POST",
+      "route": "/verify-activity/verify",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "verifyCode": {
+      "method": "POST",
+      "route": "/sms/verify",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "bindings": [
+        {
+          "name": "request",
+          "source": "Body",
+          "wireName": "request",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "verifyMfaChallenge": {
+      "method": "POST",
+      "route": "/mfa-login-facade/verify-mfa-challenge",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "pendingTicket",
+          "source": "Query",
+          "wireName": "pendingTicket",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "code",
+          "source": "Query",
+          "wireName": "code",
+          "isBodyWrapper": false
+        },
+        {
+          "name": "merchantId",
+          "source": "Query",
+          "wireName": "merchantId",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "weakIdentity": {
+      "method": "GET",
+      "route": "/ops-config/weak-identity",
+      "moduleKey": "WeChatOperations",
+      "moduleDefaultPrefix": "wechat-ops",
+      "bindings": []
+    }
   }
 }

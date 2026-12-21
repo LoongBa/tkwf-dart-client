@@ -63,6 +63,7 @@ class IrOperation {
     required this.returnListElemNonNull,
     required this.selection,
     required this.variableTypes,
+    this.rest,
   });
 
   final String field;
@@ -76,8 +77,56 @@ class IrOperation {
   final String? selection;
   final Map<String, String> variableTypes;
 
+  /// v4.10.174 (ADR159): authoritative REST metadata (emitted into manifest).
+  final IrRest? rest;
+
   bool get isQuery => kind == 'query';
 }
+
+class IrRestBinding {
+  IrRestBinding({
+    required this.name,
+    required this.source,
+    required this.wireName,
+    required this.isBodyWrapper,
+  });
+
+  final String name;
+  final String source;
+  final String wireName;
+  final bool isBodyWrapper;
+}
+
+class IrRest {
+  IrRest({
+    required this.method,
+    required this.route,
+    required this.moduleKey,
+    required this.moduleDefaultPrefix,
+    required this.subDomain,
+    required this.subDomainRoutePrefix,
+    required this.exposed,
+    required this.bindings,
+  });
+
+  final String method;
+  final String route;
+  final String moduleKey;
+  final String moduleDefaultPrefix;
+  final String? subDomain;
+  final String? subDomainRoutePrefix;
+  final bool exposed;
+  final List<IrRestBinding> bindings;
+}
+
+const Map<String, String> _irRestBindingSources = {
+  'route': 'Route',
+  'query': 'Query',
+  'body': 'Body',
+  'none': 'None',
+};
+
+const Set<String> _irRestMethods = {'GET', 'POST', 'PUT', 'PATCH', 'DELETE'};
 
 class IrArg {
   IrArg({
@@ -351,6 +400,76 @@ ContractIR parseContractIr(Object? raw) {
       ));
     }
 
+    final rawRest = opMap['rest'];
+    IrRest? rest;
+    if (rawRest != null) {
+      final restCtx = '$ctx.rest';
+      final restMap = _require<Map<String, Object?>>(rawRest, restCtx);
+      final method = _requireString(restMap['method'], '$restCtx.method')
+          .trim()
+          .toUpperCase();
+      if (!_irRestMethods.contains(method)) {
+        _fail("IR 操作 '$field' REST 方法 '$method' 非法"
+            '（仅支持 GET/POST/PUT/PATCH/DELETE）');
+      }
+      final route = _requireString(restMap['route'], '$restCtx.route');
+      final moduleKey = _requireString(
+        restMap['moduleKey'] ?? '',
+        '$restCtx.moduleKey',
+        allowEmpty: true,
+      );
+      final moduleDefaultPrefix = _requireString(
+        restMap['moduleDefaultPrefix'] ?? '',
+        '$restCtx.moduleDefaultPrefix',
+        allowEmpty: true,
+      );
+      final subDomain =
+          _optionalString(restMap['subDomain'], '$restCtx.subDomain');
+      final subDomainRoutePrefix = _optionalString(
+        restMap['subDomainRoutePrefix'],
+        '$restCtx.subDomainRoutePrefix',
+      );
+      final exposed = _boolOrFalse(restMap['exposed'], '$restCtx.exposed');
+      final rawBindings = _requireList(
+        restMap['bindings'] ?? const <Object?>[],
+        '$restCtx.bindings',
+      );
+      final bindings = <IrRestBinding>[];
+      for (var k = 0; k < rawBindings.length; k++) {
+        final bCtx = '$restCtx.bindings[$k]';
+        final bMap = _require<Map<String, Object?>>(rawBindings[k], bCtx);
+        final bName = _requireString(bMap['name'], '$bCtx.name');
+        final bWireName = _requireString(
+          bMap['wireName'] ?? '',
+          '$bCtx.wireName',
+          allowEmpty: true,
+        );
+        final rawSource = _requireString(bMap['source'], '$bCtx.source').trim();
+        final source = _irRestBindingSources[rawSource.toLowerCase()];
+        if (source == null) {
+          _fail("IR 操作 '$field' 绑定 '$bName' source '$rawSource' 非法"
+              '（仅支持 Route/Query/Body/None）');
+        }
+        bindings.add(IrRestBinding(
+          name: bName,
+          source: source,
+          wireName: bWireName,
+          isBodyWrapper:
+              _boolOrFalse(bMap['isBodyWrapper'], '$bCtx.isBodyWrapper'),
+        ));
+      }
+      rest = IrRest(
+        method: method,
+        route: route,
+        moduleKey: moduleKey,
+        moduleDefaultPrefix: moduleDefaultPrefix,
+        subDomain: subDomain,
+        subDomainRoutePrefix: subDomainRoutePrefix,
+        exposed: exposed,
+        bindings: List.unmodifiable(bindings),
+      );
+    }
+
     operations.add(IrOperation(
       field: field,
       kind: kind,
@@ -362,6 +481,7 @@ ContractIR parseContractIr(Object? raw) {
       returnListElemNonNull: returnListElemNonNull,
       selection: selection,
       variableTypes: Map.unmodifiable(variableTypes),
+      rest: rest,
     ));
   }
   if (operations.isEmpty) {
