@@ -5,7 +5,7 @@ Not published to pub.dev in the internal phase; consumers use a git or path depe
 
 > **Related repositories / docs**:
 > - TS client + shared contract IR extractor/TS emitter: [`LoongBa/tkwf-tsclient`](https://github.com/LoongBa/tkwf-tsclient)
-> - ArkTS/HarmonyOS client SDK `tkwf-arkts-client` (v4.10.170, independent repo) shares the same `contract.ir.json` and `cross-sdk-vectors.json`; design/usage docs are `docs/D07E-RPC-ArkTS客户端SDK架构-设计方案.md` (v0.5) and `docs/G07G-RPC-远程过程调用-ArkTS客户端-使用指南.md` in the framework docs.
+> - ArkTS/HarmonyOS client SDK [`LoongBa/tkwf-arkts-client`](https://github.com/LoongBa/tkwf-arkts-client) (v4.10.170, independent public repo) shares the same `contract.ir.json` and `cross-sdk-vectors.json`; design/usage docs are `docs/D07E-RPC-ArkTS客户端SDK架构-设计方案.md` (v0.6) and `docs/G07G-RPC-远程过程调用-ArkTS客户端-使用指南.md` in the framework docs.
 > - v4.10.170 (ArkTS formalization) added additive optional IR fields (omitted when absent) and required **no Dart code or fixture changes**; the DMP-Lite IR snapshot and `cross-sdk-vectors.json` remain byte-identical/compatible.
 
 ## Packages
