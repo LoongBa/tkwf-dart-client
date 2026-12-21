@@ -3,6 +3,11 @@
 TKWF Dart/Flutter client SDK monorepo (v4.10.169 / D07D §10 minimal slice).
 Not published to pub.dev in the internal phase; consumers use a git or path dependency.
 
+> **Related repositories / docs**:
+> - TS client + shared contract IR extractor/TS emitter: [`LoongBa/tkwf-tsclient`](https://github.com/LoongBa/tkwf-tsclient)
+> - ArkTS/HarmonyOS client SDK `tkwf-arkts-client` (v4.10.170, independent repo) shares the same `contract.ir.json` and `cross-sdk-vectors.json`; design/usage docs are `docs/D07E-RPC-ArkTS客户端SDK架构-设计方案.md` (v0.5) and `docs/G07G-RPC-远程过程调用-ArkTS客户端-使用指南.md` in the framework docs.
+> - v4.10.170 (ArkTS formalization) added additive optional IR fields (omitted when absent) and required **no Dart code or fixture changes**; the DMP-Lite IR snapshot and `cross-sdk-vectors.json` remain byte-identical/compatible.
+
 ## Packages
 
 - `packages/tkwf_dart_client` — pure Dart runtime (`TkwfHost`, `DomainClientUser`,
@@ -28,7 +33,7 @@ packages/
     lib/src/                          TkwfScope + TkwfAuthNotifier
     test/
 fixtures/
-  cross-sdk-vectors.json              shared with tkwf-tsclient/test-fixtures/cross-sdk/
+  cross-sdk-vectors.json              shared byte-identically with tkwf-tsclient and tkwf-arkts-client
   dmp-merchant-contract.ir.json       real DMP merchant contract IR snapshot
 ```
 
