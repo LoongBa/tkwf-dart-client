@@ -11,7 +11,7 @@ class ActivityManageService extends TkwfService {
 
   Future<ActivityDefinitionDto> activityDefinition({
     required int activityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityDefinitionDto>(
       TkwfOperations.activityDefinition,
@@ -19,7 +19,7 @@ class ActivityManageService extends TkwfService {
         'activityId': activityId,
       },
       decode: (data) => ActivityDefinitionDto.fromJson(tkwfDecodeMap(data, 'activityDefinition')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -30,7 +30,7 @@ class ActivityManageService extends TkwfService {
     String? description,
     DateTime? startTime,
     DateTime? endTime,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityDefinitionDto>(
       TkwfOperations.createActivityDefinition,
@@ -43,7 +43,7 @@ class ActivityManageService extends TkwfService {
         if (endTime != null) 'endTime': tkwfEncodeDateTime(endTime),
       },
       decode: (data) => ActivityDefinitionDto.fromJson(tkwfDecodeMap(data, 'createActivityDefinition')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -51,7 +51,7 @@ class ActivityManageService extends TkwfService {
     ActivityStatusEnum? status,
     int? page,
     int? pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityListResponseDto>(
       TkwfOperations.listActivityDefinitions,
@@ -61,7 +61,7 @@ class ActivityManageService extends TkwfService {
         if (pageSize != null) 'pageSize': pageSize,
       },
       decode: (data) => ActivityListResponseDto.fromJson(tkwfDecodeMap(data, 'listActivityDefinitions')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -75,7 +75,7 @@ class ActivityManageService extends TkwfService {
     ActivityTypeEnum? type_,
     ActivityStatusEnum? status,
     bool? isEnabled,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityDefinitionDto>(
       TkwfOperations.updateActivityDefinition,
@@ -91,7 +91,7 @@ class ActivityManageService extends TkwfService {
         if (isEnabled != null) 'isEnabled': isEnabled,
       },
       decode: (data) => ActivityDefinitionDto.fromJson(tkwfDecodeMap(data, 'updateActivityDefinition')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -101,7 +101,7 @@ class ActivityParticipationCountService extends TkwfService {
 
   Future<ActivityParticipationCountAggregate?> activityParticipationCount_aggregate({
     ActivityParticipationCountFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityParticipationCountAggregate?>(
       TkwfOperations.ActivityParticipationCount_aggregate,
@@ -109,7 +109,7 @@ class ActivityParticipationCountService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : ActivityParticipationCountAggregate.fromJson(tkwfDecodeMap(data, 'ActivityParticipationCount_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -120,7 +120,7 @@ class ActivityParticipationCountService extends TkwfService {
     String? before,
     ActivityParticipationCountFilterInput? where,
     List<ActivityParticipationCountSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ActivityParticipationCountConnection?>(
       TkwfOperations.activityParticipationCount,
@@ -133,7 +133,7 @@ class ActivityParticipationCountService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : ActivityParticipationCountConnection.fromJson(tkwfDecodeMap(data, 'activityParticipationCount')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -143,7 +143,7 @@ class ActivityQueryService extends TkwfService {
 
   Future<GetActivityDetailResponseDto> activityDetail({
     required GetActivityDetailRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetActivityDetailResponseDto>(
       TkwfOperations.activityDetail,
@@ -151,13 +151,13 @@ class ActivityQueryService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetActivityDetailResponseDto.fromJson(tkwfDecodeMap(data, 'activityDetail')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<GetActivityListResponseDto> listMemberActivities({
     required GetActivityListRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetActivityListResponseDto>(
       TkwfOperations.listMemberActivities,
@@ -165,7 +165,7 @@ class ActivityQueryService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetActivityListResponseDto.fromJson(tkwfDecodeMap(data, 'listMemberActivities')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -173,11 +173,11 @@ class ActivityQueryService extends TkwfService {
 class AuditLogEntityDataService extends TkwfService {
   AuditLogEntityDataService(super.context);
 
-  Future<int> cleanup({TkwfCancelToken? cancelToken}) {
+  Future<int> cleanup({TkwfCallOptions? options}) {
     return callOperation<int>(
       TkwfOperations.cleanup,
       decode: (data) => tkwfDecodeInt(data, 'cleanup'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -185,7 +185,7 @@ class AuditLogEntityDataService extends TkwfService {
     DateTime? fromUtc,
     DateTime? toUtc,
     required int topN,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<AuditLogDimensionCount>>(
       TkwfOperations.countByService,
@@ -195,7 +195,7 @@ class AuditLogEntityDataService extends TkwfService {
         'topN': topN,
       },
       decode: (data) => tkwfDecodeListOf<AuditLogDimensionCount>(data, 'countByService', (item, itemPath) => AuditLogDimensionCount.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -203,7 +203,7 @@ class AuditLogEntityDataService extends TkwfService {
     DateTime? fromUtc,
     DateTime? toUtc,
     required int topN,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<AuditLogDimensionCount>>(
       TkwfOperations.countByUser,
@@ -213,13 +213,13 @@ class AuditLogEntityDataService extends TkwfService {
         'topN': topN,
       },
       decode: (data) => tkwfDecodeListOf<AuditLogDimensionCount>(data, 'countByUser', (item, itemPath) => AuditLogDimensionCount.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<AuditLogDetailDto?> detail({
     required int id,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<AuditLogDetailDto?>(
       TkwfOperations.detail,
@@ -227,13 +227,13 @@ class AuditLogEntityDataService extends TkwfService {
         'id': id,
       },
       decode: (data) => data == null ? null : AuditLogDetailDto.fromJson(tkwfDecodeMap(data, 'detail')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<AuditLogPagedResult> searchLogs({
     required AuditLogQueryInput query,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<AuditLogPagedResult>(
       TkwfOperations.searchLogs,
@@ -241,14 +241,14 @@ class AuditLogEntityDataService extends TkwfService {
         'query': query.toJson(),
       },
       decode: (data) => AuditLogPagedResult.fromJson(tkwfDecodeMap(data, 'searchLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<AuditLogStats> stats({
     DateTime? fromUtc,
     DateTime? toUtc,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<AuditLogStats>(
       TkwfOperations.stats,
@@ -257,7 +257,7 @@ class AuditLogEntityDataService extends TkwfService {
         if (toUtc != null) 'toUtc': tkwfEncodeDateTime(toUtc),
       },
       decode: (data) => AuditLogStats.fromJson(tkwfDecodeMap(data, 'stats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -267,7 +267,7 @@ class AuthService extends TkwfService {
 
   Future<RegisterResult> changePasswordSecure({
     required ChangePasswordSecureInput input,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<RegisterResult>(
       TkwfOperations.changePasswordSecure,
@@ -275,13 +275,13 @@ class AuthService extends TkwfService {
         'input': input.toJson(),
       },
       decode: (data) => RegisterResult.fromJson(tkwfDecodeMap(data, 'changePasswordSecure')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LoginPayload> loginByContext({
     required LoginContextInput input,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LoginPayload>(
       TkwfOperations.loginByContext,
@@ -289,14 +289,14 @@ class AuthService extends TkwfService {
         'input': input.toJson(),
       },
       decode: (data) => LoginPayload.fromJson(tkwfDecodeMap(data, 'loginByContext')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LoginPayload> loginByPassword({
     required String userName,
     required String password,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LoginPayload>(
       TkwfOperations.loginByPassword,
@@ -305,13 +305,13 @@ class AuthService extends TkwfService {
         'password': password,
       },
       decode: (data) => LoginPayload.fromJson(tkwfDecodeMap(data, 'loginByPassword')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LoginPayload> logout({
     required bool broadcast,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LoginPayload>(
       TkwfOperations.logout,
@@ -319,13 +319,13 @@ class AuthService extends TkwfService {
         'broadcast': broadcast,
       },
       decode: (data) => LoginPayload.fromJson(tkwfDecodeMap(data, 'logout')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<RegisterResult> registerSecure({
     required RegisterSecureInput input,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<RegisterResult>(
       TkwfOperations.registerSecure,
@@ -333,13 +333,13 @@ class AuthService extends TkwfService {
         'input': input.toJson(),
       },
       decode: (data) => RegisterResult.fromJson(tkwfDecodeMap(data, 'registerSecure')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<ChallengeResponse> requestChallenge({
     required String userName,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ChallengeResponse>(
       TkwfOperations.requestChallenge,
@@ -347,7 +347,7 @@ class AuthService extends TkwfService {
         'userName': userName,
       },
       decode: (data) => ChallengeResponse.fromJson(tkwfDecodeMap(data, 'requestChallenge')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -357,7 +357,7 @@ class AuthGrantQueryService extends TkwfService {
 
   Future<GrantsResponse> grants({
     String? appId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GrantsResponse>(
       TkwfOperations.grants,
@@ -365,7 +365,7 @@ class AuthGrantQueryService extends TkwfService {
         if (appId != null) 'appId': appId,
       },
       decode: (data) => GrantsResponse.fromJson(tkwfDecodeMap(data, 'grants')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -375,7 +375,7 @@ class BalanceActivityManageService extends TkwfService {
 
   Future<BalanceActivityDto> activity({
     required int activityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<BalanceActivityDto>(
       TkwfOperations.activity,
@@ -383,7 +383,7 @@ class BalanceActivityManageService extends TkwfService {
         'activityId': activityId,
       },
       decode: (data) => BalanceActivityDto.fromJson(tkwfDecodeMap(data, 'activity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -397,7 +397,7 @@ class BalanceActivityManageService extends TkwfService {
     int? totalQuantity,
     int? memberLimit,
     required int sortOrder,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<BalanceActivityDto>(
       TkwfOperations.createActivity,
@@ -413,13 +413,13 @@ class BalanceActivityManageService extends TkwfService {
         'sortOrder': sortOrder,
       },
       decode: (data) => BalanceActivityDto.fromJson(tkwfDecodeMap(data, 'createActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<bool> deleteActivity({
     required int activityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.deleteActivity,
@@ -427,7 +427,7 @@ class BalanceActivityManageService extends TkwfService {
         'activityId': activityId,
       },
       decode: (data) => tkwfDecodeBool(data, 'deleteActivity'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -436,7 +436,7 @@ class BalanceActivityManageService extends TkwfService {
     BalanceActivityStatusEnum? status,
     int? page,
     int? pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<BalanceActivityListResponseDto>(
       TkwfOperations.listActivities,
@@ -447,14 +447,14 @@ class BalanceActivityManageService extends TkwfService {
         if (pageSize != null) 'pageSize': pageSize,
       },
       decode: (data) => BalanceActivityListResponseDto.fromJson(tkwfDecodeMap(data, 'listActivities')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<BalanceActivityDto> toggleActivityStatus({
     required int activityId,
     required bool isEnabled,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<BalanceActivityDto>(
       TkwfOperations.toggleActivityStatus,
@@ -463,7 +463,7 @@ class BalanceActivityManageService extends TkwfService {
         'isEnabled': isEnabled,
       },
       decode: (data) => BalanceActivityDto.fromJson(tkwfDecodeMap(data, 'toggleActivityStatus')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -478,7 +478,7 @@ class BalanceActivityManageService extends TkwfService {
     int? totalQuantity,
     int? memberLimit,
     int? sortOrder,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<BalanceActivityDto>(
       TkwfOperations.updateActivity,
@@ -495,7 +495,7 @@ class BalanceActivityManageService extends TkwfService {
         if (sortOrder != null) 'sortOrder': sortOrder,
       },
       decode: (data) => BalanceActivityDto.fromJson(tkwfDecodeMap(data, 'updateActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -505,7 +505,7 @@ class BalanceLogQueryService extends TkwfService {
 
   Future<GetBalanceLogsResponseDto> queryMemberBalanceLogs({
     required GetBalanceLogsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetBalanceLogsResponseDto>(
       TkwfOperations.queryMemberBalanceLogs,
@@ -513,13 +513,13 @@ class BalanceLogQueryService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetBalanceLogsResponseDto.fromJson(tkwfDecodeMap(data, 'queryMemberBalanceLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<GetMerchantBalanceLogsResponseDto> queryMerchantBalanceLogs({
     required GetMerchantBalanceLogsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetMerchantBalanceLogsResponseDto>(
       TkwfOperations.queryMerchantBalanceLogs,
@@ -527,7 +527,7 @@ class BalanceLogQueryService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetMerchantBalanceLogsResponseDto.fromJson(tkwfDecodeMap(data, 'queryMerchantBalanceLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -540,7 +540,7 @@ class CashierReconService extends TkwfService {
     required String storeUid,
     required int year,
     required int month,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportBatchDto?>(
       TkwfOperations.batchSavePaymentLogs,
@@ -551,7 +551,7 @@ class CashierReconService extends TkwfService {
         'month': month,
       },
       decode: (data) => data == null ? null : ImportBatchDto.fromJson(tkwfDecodeMap(data, 'batchSavePaymentLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -560,7 +560,7 @@ class CashierReconService extends TkwfService {
     required String ownerName,
     required String ownerUid,
     required CashierSystemTypeEnum cashierSystemType,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportResultOfPaymentLog>(
       TkwfOperations.loadPayLogsFromExcelAsResultByMonth,
@@ -571,14 +571,14 @@ class CashierReconService extends TkwfService {
         'cashierSystemType': cashierSystemType.toJson(),
       },
       decode: (data) => ImportResultOfPaymentLog.fromJson(tkwfDecodeMap(data, 'loadPayLogsFromExcelAsResultByMonth')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<PaymentLog>> loadPaymentLogs({
     required int year,
     required int month,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<PaymentLog>>(
       TkwfOperations.loadPaymentLogs,
@@ -587,7 +587,7 @@ class CashierReconService extends TkwfService {
         'month': month,
       },
       decode: (data) => tkwfDecodeListOf<PaymentLog>(data, 'loadPaymentLogs', (item, itemPath) => PaymentLog.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -595,7 +595,7 @@ class CashierReconService extends TkwfService {
     required List<PaymentLogInput> paymentLogs,
     required String month,
     required bool statByBusinessDay,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogTemplateModel?>(
       TkwfOperations.processMonthlyTemplateData,
@@ -605,7 +605,7 @@ class CashierReconService extends TkwfService {
         'statByBusinessDay': statByBusinessDay,
       },
       decode: (data) => data == null ? null : PaymentLogTemplateModel.fromJson(tkwfDecodeMap(data, 'processMonthlyTemplateData')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -615,7 +615,7 @@ class CategorySalesViewService extends TkwfService {
 
   Future<CategorySalesViewAggregate?> categorySalesView_aggregate({
     CategorySalesViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CategorySalesViewAggregate?>(
       TkwfOperations.CategorySalesView_aggregate,
@@ -623,7 +623,7 @@ class CategorySalesViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : CategorySalesViewAggregate.fromJson(tkwfDecodeMap(data, 'CategorySalesView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -634,7 +634,7 @@ class CategorySalesViewService extends TkwfService {
     String? before,
     CategorySalesViewFilterInput? where,
     List<CategorySalesViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CategorySalesViewConnection?>(
       TkwfOperations.categorySalesView,
@@ -647,7 +647,7 @@ class CategorySalesViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : CategorySalesViewConnection.fromJson(tkwfDecodeMap(data, 'categorySalesView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -655,17 +655,17 @@ class CategorySalesViewService extends TkwfService {
 class ChannelConfigService extends TkwfService {
   ChannelConfigService(super.context);
 
-  Future<List<WeChatChannelConfigDto>> listChannels({TkwfCancelToken? cancelToken}) {
+  Future<List<WeChatChannelConfigDto>> listChannels({TkwfCallOptions? options}) {
     return callOperation<List<WeChatChannelConfigDto>>(
       TkwfOperations.listChannels,
       decode: (data) => tkwfDecodeListOf<WeChatChannelConfigDto>(data, 'listChannels', (item, itemPath) => WeChatChannelConfigDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveChannel({
     required SaveChannelRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveChannel,
@@ -673,7 +673,7 @@ class ChannelConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveChannel'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -683,7 +683,7 @@ class ClaimCouponService extends TkwfService {
 
   Future<ClaimCouponResponseDto> claimCoupon({
     required ClaimCouponRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ClaimCouponResponseDto>(
       TkwfOperations.claimCoupon,
@@ -691,7 +691,7 @@ class ClaimCouponService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => ClaimCouponResponseDto.fromJson(tkwfDecodeMap(data, 'claimCoupon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -701,7 +701,7 @@ class CouponManageService extends TkwfService {
 
   Future<CouponDefinitionDto> coupon({
     required int couponId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponDefinitionDto>(
       TkwfOperations.coupon,
@@ -709,13 +709,13 @@ class CouponManageService extends TkwfService {
         'couponId': couponId,
       },
       decode: (data) => CouponDefinitionDto.fromJson(tkwfDecodeMap(data, 'coupon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<CouponStatsResponseDto> couponStats({
     required int couponId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponStatsResponseDto>(
       TkwfOperations.couponStats,
@@ -723,7 +723,7 @@ class CouponManageService extends TkwfService {
         'couponId': couponId,
       },
       decode: (data) => CouponStatsResponseDto.fromJson(tkwfDecodeMap(data, 'couponStats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -744,7 +744,7 @@ class CouponManageService extends TkwfService {
     required bool isExchangeable,
     required bool isEnabled,
     required int sortOrder,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponDefinitionDto>(
       TkwfOperations.createCoupon,
@@ -767,7 +767,7 @@ class CouponManageService extends TkwfService {
         'sortOrder': sortOrder,
       },
       decode: (data) => CouponDefinitionDto.fromJson(tkwfDecodeMap(data, 'createCoupon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -776,7 +776,7 @@ class CouponManageService extends TkwfService {
     CouponTypeEnum? couponType,
     int? page,
     int? pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponDefinitionListResponseDto>(
       TkwfOperations.listCoupons,
@@ -787,14 +787,14 @@ class CouponManageService extends TkwfService {
         if (pageSize != null) 'pageSize': pageSize,
       },
       decode: (data) => CouponDefinitionListResponseDto.fromJson(tkwfDecodeMap(data, 'listCoupons')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<CouponDefinitionDto> setCouponEnabled({
     required int couponId,
     required bool isEnabled,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponDefinitionDto>(
       TkwfOperations.setCouponEnabled,
@@ -803,7 +803,7 @@ class CouponManageService extends TkwfService {
         'isEnabled': isEnabled,
       },
       decode: (data) => CouponDefinitionDto.fromJson(tkwfDecodeMap(data, 'setCouponEnabled')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -823,7 +823,7 @@ class CouponManageService extends TkwfService {
     int? claimLimit,
     bool? isExchangeable,
     int? sortOrder,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponDefinitionDto>(
       TkwfOperations.updateCoupon,
@@ -845,7 +845,7 @@ class CouponManageService extends TkwfService {
         if (sortOrder != null) 'sortOrder': sortOrder,
       },
       decode: (data) => CouponDefinitionDto.fromJson(tkwfDecodeMap(data, 'updateCoupon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -858,7 +858,7 @@ class CouponReconService extends TkwfService {
     required String storeUid,
     required DateTime startDateTime,
     required DateTime endDateTime,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportBatchDto>(
       TkwfOperations.batchSaveCouponReconLogs,
@@ -869,7 +869,7 @@ class CouponReconService extends TkwfService {
         'endDateTime': tkwfEncodeDateTime(endDateTime),
       },
       decode: (data) => ImportBatchDto.fromJson(tkwfDecodeMap(data, 'batchSaveCouponReconLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -878,7 +878,7 @@ class CouponReconService extends TkwfService {
     required String ownerName,
     required String ownerUid,
     required CouponPlatformEnum couponPlatform,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportResultOfCouponReconLog>(
       TkwfOperations.loadCouponReconLogsFromExcel,
@@ -889,7 +889,7 @@ class CouponReconService extends TkwfService {
         'couponPlatform': couponPlatform.toJson(),
       },
       decode: (data) => ImportResultOfCouponReconLog.fromJson(tkwfDecodeMap(data, 'loadCouponReconLogsFromExcel')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -899,7 +899,7 @@ class CouponReconService extends TkwfService {
     required String ownerUid,
     required CashierSystemTypeEnum cashierSystemType,
     required CouponPlatformEnum couponPlatform,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconTemplateModel>(
       TkwfOperations.mainCouponRecon,
@@ -911,7 +911,7 @@ class CouponReconService extends TkwfService {
         'couponPlatform': couponPlatform.toJson(),
       },
       decode: (data) => CouponReconTemplateModel.fromJson(tkwfDecodeMap(data, 'mainCouponRecon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -920,7 +920,7 @@ class CouponReconService extends TkwfService {
     required List<CouponReconLogInput> couponReconLogs,
     required String startDate,
     required String endDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconTemplateModel>(
       TkwfOperations.mainCouponReconciliation,
@@ -931,7 +931,7 @@ class CouponReconService extends TkwfService {
         'endDate': endDate,
       },
       decode: (data) => CouponReconTemplateModel.fromJson(tkwfDecodeMap(data, 'mainCouponReconciliation')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -941,7 +941,7 @@ class CouponReconLogService extends TkwfService {
 
   Future<CouponReconLogAggregate?> couponReconLog_aggregate({
     CouponReconLogFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconLogAggregate?>(
       TkwfOperations.CouponReconLog_aggregate,
@@ -949,7 +949,7 @@ class CouponReconLogService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : CouponReconLogAggregate.fromJson(tkwfDecodeMap(data, 'CouponReconLog_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -960,7 +960,7 @@ class CouponReconLogService extends TkwfService {
     String? before,
     CouponReconLogFilterInput? where,
     List<CouponReconLogSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconLogConnection?>(
       TkwfOperations.couponReconLog,
@@ -973,7 +973,7 @@ class CouponReconLogService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : CouponReconLogConnection.fromJson(tkwfDecodeMap(data, 'couponReconLog')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -982,7 +982,7 @@ class CouponReconLogService extends TkwfService {
     String? after,
     CouponVerificationStatusEnum? status,
     String? keyword,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<CouponReconLogDto>>(
       TkwfOperations.queryCouponReconLogs,
@@ -993,7 +993,7 @@ class CouponReconLogService extends TkwfService {
         if (keyword != null) 'keyword': keyword,
       },
       decode: (data) => tkwfDecodeListOf<CouponReconLogDto>(data, 'queryCouponReconLogs', (item, itemPath) => CouponReconLogDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1003,7 +1003,7 @@ class CouponReconRecordService extends TkwfService {
 
   Future<CouponReconRecordAggregate?> couponReconRecord_aggregate({
     CouponReconRecordFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconRecordAggregate?>(
       TkwfOperations.CouponReconRecord_aggregate,
@@ -1011,7 +1011,7 @@ class CouponReconRecordService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : CouponReconRecordAggregate.fromJson(tkwfDecodeMap(data, 'CouponReconRecord_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1022,7 +1022,7 @@ class CouponReconRecordService extends TkwfService {
     String? before,
     CouponReconRecordFilterInput? where,
     List<CouponReconRecordSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<CouponReconRecordConnection?>(
       TkwfOperations.couponReconRecord,
@@ -1035,7 +1035,7 @@ class CouponReconRecordService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : CouponReconRecordConnection.fromJson(tkwfDecodeMap(data, 'couponReconRecord')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1045,7 +1045,7 @@ class DrawLotteryService extends TkwfService {
 
   Future<DrawLotteryResponseDto> drawLottery({
     required DrawLotteryRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<DrawLotteryResponseDto>(
       TkwfOperations.drawLottery,
@@ -1053,7 +1053,7 @@ class DrawLotteryService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => DrawLotteryResponseDto.fromJson(tkwfDecodeMap(data, 'drawLottery')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1063,7 +1063,7 @@ class ExchangeCouponService extends TkwfService {
 
   Future<ExchangeCouponResponseDto> exchangeCoupon({
     required ExchangeCouponRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ExchangeCouponResponseDto>(
       TkwfOperations.exchangeCoupon,
@@ -1071,7 +1071,7 @@ class ExchangeCouponService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => ExchangeCouponResponseDto.fromJson(tkwfDecodeMap(data, 'exchangeCoupon')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1081,7 +1081,7 @@ class ExchangePointsService extends TkwfService {
 
   Future<ExchangePointsResponseDto> exchangePoints({
     required ExchangePointsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ExchangePointsResponseDto>(
       TkwfOperations.exchangePoints,
@@ -1089,7 +1089,7 @@ class ExchangePointsService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => ExchangePointsResponseDto.fromJson(tkwfDecodeMap(data, 'exchangePoints')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1099,7 +1099,7 @@ class ExternalTicketRedeemService extends TkwfService {
 
   Future<FederatedTicketPayload> redeem({
     required ExternalTicketRedeemRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<FederatedTicketPayload>(
       TkwfOperations.redeem,
@@ -1107,7 +1107,7 @@ class ExternalTicketRedeemService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => FederatedTicketPayload.fromJson(tkwfDecodeMap(data, 'redeem')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1115,18 +1115,18 @@ class ExternalTicketRedeemService extends TkwfService {
 class FeatureManagementApiService extends TkwfService {
   FeatureManagementApiService(super.context);
 
-  Future<List<FeatureDefinition>> featureDefinitions({TkwfCancelToken? cancelToken}) {
+  Future<List<FeatureDefinition>> featureDefinitions({TkwfCallOptions? options}) {
     return callOperation<List<FeatureDefinition>>(
       TkwfOperations.featureDefinitions,
       decode: (data) => tkwfDecodeListOf<FeatureDefinition>(data, 'featureDefinitions', (item, itemPath) => FeatureDefinition.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<FeatureValueEntity>> featureValues({
     String? providerName,
     String? providerKey,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<FeatureValueEntity>>(
       TkwfOperations.featureValues,
@@ -1135,7 +1135,7 @@ class FeatureManagementApiService extends TkwfService {
         if (providerKey != null) 'providerKey': providerKey,
       },
       decode: (data) => tkwfDecodeListOf<FeatureValueEntity>(data, 'featureValues', (item, itemPath) => FeatureValueEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1145,7 +1145,7 @@ class GetBalanceActivitiesService extends TkwfService {
 
   Future<GetBalanceActivitiesResponseDto> balanceActivities({
     required GetBalanceActivitiesRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetBalanceActivitiesResponseDto>(
       TkwfOperations.balanceActivities,
@@ -1153,7 +1153,7 @@ class GetBalanceActivitiesService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetBalanceActivitiesResponseDto.fromJson(tkwfDecodeMap(data, 'balanceActivities')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1163,7 +1163,7 @@ class GetCouponDetailService extends TkwfService {
 
   Future<GetCouponDetailResponseDto> couponDetail({
     required GetCouponDetailRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetCouponDetailResponseDto>(
       TkwfOperations.couponDetail,
@@ -1171,7 +1171,7 @@ class GetCouponDetailService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetCouponDetailResponseDto.fromJson(tkwfDecodeMap(data, 'couponDetail')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1181,7 +1181,7 @@ class GetCouponListService extends TkwfService {
 
   Future<GetCouponDefinitionListResponseDto> claimCenter({
     required GetClaimCenterRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetCouponDefinitionListResponseDto>(
       TkwfOperations.claimCenter,
@@ -1189,13 +1189,13 @@ class GetCouponListService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetCouponDefinitionListResponseDto.fromJson(tkwfDecodeMap(data, 'claimCenter')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<GetCouponDefinitionListResponseDto> exchangeableCoupons({
     required GetExchangeRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetCouponDefinitionListResponseDto>(
       TkwfOperations.exchangeableCoupons,
@@ -1203,13 +1203,13 @@ class GetCouponListService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetCouponDefinitionListResponseDto.fromJson(tkwfDecodeMap(data, 'exchangeableCoupons')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<GetCouponListResponseDto> myCoupons({
     required GetMyCouponsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetCouponListResponseDto>(
       TkwfOperations.myCoupons,
@@ -1217,7 +1217,7 @@ class GetCouponListService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetCouponListResponseDto.fromJson(tkwfDecodeMap(data, 'myCoupons')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1227,7 +1227,7 @@ class GetMembersService extends TkwfService {
 
   Future<GetMembersResponseDto> listMembers({
     required GetMembersRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetMembersResponseDto>(
       TkwfOperations.listMembers,
@@ -1235,7 +1235,7 @@ class GetMembersService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetMembersResponseDto.fromJson(tkwfDecodeMap(data, 'listMembers')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1245,7 +1245,7 @@ class GetPointsLogsService extends TkwfService {
 
   Future<GetPointsLogsResponseDto> pointsLogs({
     required GetPointsLogsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetPointsLogsResponseDto>(
       TkwfOperations.pointsLogs,
@@ -1253,7 +1253,7 @@ class GetPointsLogsService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetPointsLogsResponseDto.fromJson(tkwfDecodeMap(data, 'pointsLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1263,7 +1263,7 @@ class ImportBatchService extends TkwfService {
 
   Future<ImportBatchAggregate?> importBatch_aggregate({
     ImportBatchFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportBatchAggregate?>(
       TkwfOperations.ImportBatch_aggregate,
@@ -1271,7 +1271,7 @@ class ImportBatchService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : ImportBatchAggregate.fromJson(tkwfDecodeMap(data, 'ImportBatch_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1282,7 +1282,7 @@ class ImportBatchService extends TkwfService {
     String? before,
     ImportBatchFilterInput? where,
     List<ImportBatchSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportBatchConnection?>(
       TkwfOperations.importBatch,
@@ -1295,7 +1295,7 @@ class ImportBatchService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : ImportBatchConnection.fromJson(tkwfDecodeMap(data, 'importBatch')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1303,18 +1303,18 @@ class ImportBatchService extends TkwfService {
 class ImportBatchManageService extends TkwfService {
   ImportBatchManageService(super.context);
 
-  Future<ImportBatchStatsDto> batchStats({TkwfCancelToken? cancelToken}) {
+  Future<ImportBatchStatsDto> batchStats({TkwfCallOptions? options}) {
     return callOperation<ImportBatchStatsDto>(
       TkwfOperations.batchStats,
       decode: (data) => ImportBatchStatsDto.fromJson(tkwfDecodeMap(data, 'batchStats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<bool> changeBatchStatus({
     required String batchId,
     required int newStatus,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.changeBatchStatus,
@@ -1323,13 +1323,13 @@ class ImportBatchManageService extends TkwfService {
         'newStatus': newStatus,
       },
       decode: (data) => tkwfDecodeBool(data, 'changeBatchStatus'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<bool> deleteBatchWithData({
     required String batchId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.deleteBatchWithData,
@@ -1337,7 +1337,7 @@ class ImportBatchManageService extends TkwfService {
         'batchId': batchId,
       },
       decode: (data) => tkwfDecodeBool(data, 'deleteBatchWithData'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1345,7 +1345,7 @@ class ImportBatchManageService extends TkwfService {
     int? statusFilter,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ImportBatchListResponseDto>(
       TkwfOperations.listImportBatches,
@@ -1355,13 +1355,13 @@ class ImportBatchManageService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => ImportBatchListResponseDto.fromJson(tkwfDecodeMap(data, 'listImportBatches')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<bool> softDeleteBatch({
     required String batchId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.softDeleteBatch,
@@ -1369,7 +1369,7 @@ class ImportBatchManageService extends TkwfService {
         'batchId': batchId,
       },
       decode: (data) => tkwfDecodeBool(data, 'softDeleteBatch'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1379,7 +1379,7 @@ class LegacyPasswordMigrationAuditService extends TkwfService {
 
   Future<LegacyPasswordMigrationAuditResult> audit({
     int? sampleLimit,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LegacyPasswordMigrationAuditResult>(
       TkwfOperations.audit,
@@ -1387,7 +1387,7 @@ class LegacyPasswordMigrationAuditService extends TkwfService {
         if (sampleLimit != null) 'sampleLimit': sampleLimit,
       },
       decode: (data) => LegacyPasswordMigrationAuditResult.fromJson(tkwfDecodeMap(data, 'audit')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1402,7 +1402,7 @@ class LogQueryService extends TkwfService {
     DateTime? to,
     int? triggerType,
     String? msgId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<InteractionLogEntity>>(
       TkwfOperations.listInteractions,
@@ -1415,13 +1415,13 @@ class LogQueryService extends TkwfService {
         if (msgId != null) 'msgId': msgId,
       },
       decode: (data) => tkwfDecodeListOf<InteractionLogEntity>(data, 'listInteractions', (item, itemPath) => InteractionLogEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<MenuPublishLogEntity>> listPublishLogs({
     required String channelId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MenuPublishLogEntity>>(
       TkwfOperations.listPublishLogs,
@@ -1429,7 +1429,7 @@ class LogQueryService extends TkwfService {
         'channelId': channelId,
       },
       decode: (data) => tkwfDecodeListOf<MenuPublishLogEntity>(data, 'listPublishLogs', (item, itemPath) => MenuPublishLogEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1440,7 +1440,7 @@ class LotteryActivityManageService extends TkwfService {
   Future<LotteryActivityListResponseDto> listLotteryActivities({
     int? page,
     int? pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LotteryActivityListResponseDto>(
       TkwfOperations.listLotteryActivities,
@@ -1449,13 +1449,13 @@ class LotteryActivityManageService extends TkwfService {
         if (pageSize != null) 'pageSize': pageSize,
       },
       decode: (data) => LotteryActivityListResponseDto.fromJson(tkwfDecodeMap(data, 'listLotteryActivities')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<GetLotteryRecordsResponseDto> listLotteryRecords({
     required GetLotteryRecordsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetLotteryRecordsResponseDto>(
       TkwfOperations.listLotteryRecords,
@@ -1463,13 +1463,13 @@ class LotteryActivityManageService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetLotteryRecordsResponseDto.fromJson(tkwfDecodeMap(data, 'listLotteryRecords')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LotteryActivityDetailResponseDto> lotteryActivity({
     required int lotteryActivityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LotteryActivityDetailResponseDto>(
       TkwfOperations.lotteryActivity,
@@ -1477,13 +1477,13 @@ class LotteryActivityManageService extends TkwfService {
         'lotteryActivityId': lotteryActivityId,
       },
       decode: (data) => LotteryActivityDetailResponseDto.fromJson(tkwfDecodeMap(data, 'lotteryActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LotteryActivityStatsResponseDto> lotteryActivityStats({
     required int lotteryActivityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LotteryActivityStatsResponseDto>(
       TkwfOperations.lotteryActivityStats,
@@ -1491,14 +1491,14 @@ class LotteryActivityManageService extends TkwfService {
         'lotteryActivityId': lotteryActivityId,
       },
       decode: (data) => LotteryActivityStatsResponseDto.fromJson(tkwfDecodeMap(data, 'lotteryActivityStats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<LotteryPrizeDto>> saveLotteryPrizes({
     required int lotteryActivityId,
     required List<SaveLotteryPrizeRequestDtoInput> prizes,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<LotteryPrizeDto>>(
       TkwfOperations.saveLotteryPrizes,
@@ -1507,14 +1507,14 @@ class LotteryActivityManageService extends TkwfService {
         'prizes': prizes.map((e) => e.toJson()).toList(),
       },
       decode: (data) => tkwfDecodeListOf<LotteryPrizeDto>(data, 'saveLotteryPrizes', (item, itemPath) => LotteryPrizeDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<LotteryActivityDto> setLotteryActivityEnabled({
     required int lotteryActivityId,
     required bool isEnabled,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LotteryActivityDto>(
       TkwfOperations.setLotteryActivityEnabled,
@@ -1523,7 +1523,7 @@ class LotteryActivityManageService extends TkwfService {
         'isEnabled': isEnabled,
       },
       decode: (data) => LotteryActivityDto.fromJson(tkwfDecodeMap(data, 'setLotteryActivityEnabled')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1535,7 +1535,7 @@ class LotteryActivityManageService extends TkwfService {
     int? dailyLimit,
     int? totalLimit,
     String? description,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<LotteryActivityDto>(
       TkwfOperations.updateLotteryActivity,
@@ -1549,7 +1549,7 @@ class LotteryActivityManageService extends TkwfService {
         if (description != null) 'description': description,
       },
       decode: (data) => LotteryActivityDto.fromJson(tkwfDecodeMap(data, 'updateLotteryActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1559,7 +1559,7 @@ class MaterialService extends TkwfService {
 
   Future<List<MaterialEntity>> listMaterials({
     int? kind,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MaterialEntity>>(
       TkwfOperations.listMaterials,
@@ -1567,13 +1567,13 @@ class MaterialService extends TkwfService {
         if (kind != null) 'kind': kind,
       },
       decode: (data) => tkwfDecodeListOf<MaterialEntity>(data, 'listMaterials', (item, itemPath) => MaterialEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveMaterial({
     required MaterialEntityInput material,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveMaterial,
@@ -1581,7 +1581,7 @@ class MaterialService extends TkwfService {
         'material': material.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveMaterial'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1591,7 +1591,7 @@ class MemberService extends TkwfService {
 
   Future<List<MemberLevelConfig>> levelConfig({
     required String merchantUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MemberLevelConfig>>(
       TkwfOperations.levelConfig,
@@ -1599,13 +1599,13 @@ class MemberService extends TkwfService {
         'merchantUId': merchantUId,
       },
       decode: (data) => tkwfDecodeListOf<MemberLevelConfig>(data, 'levelConfig', (item, itemPath) => MemberLevelConfig.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> myPoints({
     required String memberUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.myPoints,
@@ -1613,13 +1613,13 @@ class MemberService extends TkwfService {
         'memberUId': memberUId,
       },
       decode: (data) => tkwfDecodeInt(data, 'myPoints'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<MemberInfoDto> myPointsDetail({
     required String memberUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberInfoDto>(
       TkwfOperations.myPointsDetail,
@@ -1627,13 +1627,13 @@ class MemberService extends TkwfService {
         'memberUId': memberUId,
       },
       decode: (data) => MemberInfoDto.fromJson(tkwfDecodeMap(data, 'myPointsDetail')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<MemberInfoDto> myProfile({
     required String memberUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberInfoDto>(
       TkwfOperations.myProfile,
@@ -1641,7 +1641,7 @@ class MemberService extends TkwfService {
         'memberUId': memberUId,
       },
       decode: (data) => MemberInfoDto.fromJson(tkwfDecodeMap(data, 'myProfile')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1649,7 +1649,7 @@ class MemberService extends TkwfService {
     required String memberUId,
     required int first,
     int? afterId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MemberPointsLogDto>>(
       TkwfOperations.pointsLog,
@@ -1659,7 +1659,7 @@ class MemberService extends TkwfService {
         if (afterId != null) 'afterId': afterId,
       },
       decode: (data) => tkwfDecodeListOf<MemberPointsLogDto>(data, 'pointsLog', (item, itemPath) => MemberPointsLogDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1669,7 +1669,7 @@ class MemberService extends TkwfService {
     String? avatar,
     GenderEnum? gender,
     DateTime? birthdayDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberInfoDto>(
       TkwfOperations.updateProfile,
@@ -1681,7 +1681,7 @@ class MemberService extends TkwfService {
         if (birthdayDate != null) 'birthdayDate': tkwfEncodeDateTime(birthdayDate),
       },
       decode: (data) => MemberInfoDto.fromJson(tkwfDecodeMap(data, 'updateProfile')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1691,7 +1691,7 @@ class MemberCountService extends TkwfService {
 
   Future<MemberCountAggregate?> memberCount_aggregate({
     MemberCountFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberCountAggregate?>(
       TkwfOperations.MemberCount_aggregate,
@@ -1699,7 +1699,7 @@ class MemberCountService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : MemberCountAggregate.fromJson(tkwfDecodeMap(data, 'MemberCount_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1710,7 +1710,7 @@ class MemberCountService extends TkwfService {
     String? before,
     MemberCountFilterInput? where,
     List<MemberCountSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberCountConnection?>(
       TkwfOperations.memberCount,
@@ -1723,7 +1723,7 @@ class MemberCountService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : MemberCountConnection.fromJson(tkwfDecodeMap(data, 'memberCount')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1733,7 +1733,7 @@ class MemberNewByDateViewService extends TkwfService {
 
   Future<MemberNewByDateViewAggregate?> memberNewByDateView_aggregate({
     MemberNewByDateViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberNewByDateViewAggregate?>(
       TkwfOperations.MemberNewByDateView_aggregate,
@@ -1741,7 +1741,7 @@ class MemberNewByDateViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : MemberNewByDateViewAggregate.fromJson(tkwfDecodeMap(data, 'MemberNewByDateView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1752,7 +1752,7 @@ class MemberNewByDateViewService extends TkwfService {
     String? before,
     MemberNewByDateViewFilterInput? where,
     List<MemberNewByDateViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberNewByDateViewConnection?>(
       TkwfOperations.memberNewByDateView,
@@ -1765,7 +1765,7 @@ class MemberNewByDateViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : MemberNewByDateViewConnection.fromJson(tkwfDecodeMap(data, 'memberNewByDateView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1775,7 +1775,7 @@ class MemberSourceDistViewService extends TkwfService {
 
   Future<MemberSourceDistViewAggregate?> memberSourceDistView_aggregate({
     MemberSourceDistViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberSourceDistViewAggregate?>(
       TkwfOperations.MemberSourceDistView_aggregate,
@@ -1783,7 +1783,7 @@ class MemberSourceDistViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : MemberSourceDistViewAggregate.fromJson(tkwfDecodeMap(data, 'MemberSourceDistView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1794,7 +1794,7 @@ class MemberSourceDistViewService extends TkwfService {
     String? before,
     MemberSourceDistViewFilterInput? where,
     List<MemberSourceDistViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MemberSourceDistViewConnection?>(
       TkwfOperations.memberSourceDistView,
@@ -1807,7 +1807,7 @@ class MemberSourceDistViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : MemberSourceDistViewConnection.fromJson(tkwfDecodeMap(data, 'memberSourceDistView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1817,7 +1817,7 @@ class MenuService extends TkwfService {
 
   Future<WeChatSelfMenuInfoResult?> current({
     required String channelId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<WeChatSelfMenuInfoResult?>(
       TkwfOperations.current,
@@ -1825,13 +1825,13 @@ class MenuService extends TkwfService {
         'channelId': channelId,
       },
       decode: (data) => data == null ? null : WeChatSelfMenuInfoResult.fromJson(tkwfDecodeMap(data, 'current')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<MenuVersionEntity>> listVersions({
     required String channelId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MenuVersionEntity>>(
       TkwfOperations.listVersions,
@@ -1839,14 +1839,14 @@ class MenuService extends TkwfService {
         'channelId': channelId,
       },
       decode: (data) => tkwfDecodeListOf<MenuVersionEntity>(data, 'listVersions', (item, itemPath) => MenuVersionEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<WeChatSelfMenuInfoResult?> publish({
     required String channelId,
     required PublishMenuRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<WeChatSelfMenuInfoResult?>(
       TkwfOperations.publish,
@@ -1855,14 +1855,14 @@ class MenuService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => data == null ? null : WeChatSelfMenuInfoResult.fromJson(tkwfDecodeMap(data, 'publish')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<WeChatSelfMenuInfoResult?> rollback({
     required String channelId,
     required RollbackMenuRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<WeChatSelfMenuInfoResult?>(
       TkwfOperations.rollback,
@@ -1871,7 +1871,7 @@ class MenuService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => data == null ? null : WeChatSelfMenuInfoResult.fromJson(tkwfDecodeMap(data, 'rollback')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1881,7 +1881,7 @@ class MerchantInfoService extends TkwfService {
 
   Future<MerchantInfoAggregate?> merchantInfo_aggregate({
     MerchantInfoFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantInfoAggregate?>(
       TkwfOperations.MerchantInfo_aggregate,
@@ -1889,7 +1889,7 @@ class MerchantInfoService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : MerchantInfoAggregate.fromJson(tkwfDecodeMap(data, 'MerchantInfo_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1900,7 +1900,7 @@ class MerchantInfoService extends TkwfService {
     String? before,
     MerchantInfoFilterInput? where,
     List<MerchantInfoSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantInfoConnection?>(
       TkwfOperations.merchantInfo,
@@ -1913,7 +1913,7 @@ class MerchantInfoService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : MerchantInfoConnection.fromJson(tkwfDecodeMap(data, 'merchantInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1926,7 +1926,7 @@ class MerchantInfoListService extends TkwfService {
     String? keyword,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantListResponseDto>(
       TkwfOperations.listMerchantInfos,
@@ -1937,7 +1937,7 @@ class MerchantInfoListService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => MerchantListResponseDto.fromJson(tkwfDecodeMap(data, 'listMerchantInfos')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1945,19 +1945,19 @@ class MerchantInfoListService extends TkwfService {
 class MerchantProfileService extends TkwfService {
   MerchantProfileService(super.context);
 
-  Future<MerchantFinanceSummaryDto> merchantFinanceSummary({TkwfCancelToken? cancelToken}) {
+  Future<MerchantFinanceSummaryDto> merchantFinanceSummary({TkwfCallOptions? options}) {
     return callOperation<MerchantFinanceSummaryDto>(
       TkwfOperations.merchantFinanceSummary,
       decode: (data) => MerchantFinanceSummaryDto.fromJson(tkwfDecodeMap(data, 'merchantFinanceSummary')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<MerchantProfileDto> myMerchantInfo({TkwfCancelToken? cancelToken}) {
+  Future<MerchantProfileDto> myMerchantInfo({TkwfCallOptions? options}) {
     return callOperation<MerchantProfileDto>(
       TkwfOperations.myMerchantInfo,
       decode: (data) => MerchantProfileDto.fromJson(tkwfDecodeMap(data, 'myMerchantInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -1973,7 +1973,7 @@ class MerchantUserService extends TkwfService {
     String? email,
     String? department,
     String? roles,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoDto>(
       TkwfOperations.createMerchantUser,
@@ -1987,7 +1987,7 @@ class MerchantUserService extends TkwfService {
         if (roles != null) 'roles': roles,
       },
       decode: (data) => MerchantUserInfoDto.fromJson(tkwfDecodeMap(data, 'createMerchantUser')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -1995,7 +1995,7 @@ class MerchantUserService extends TkwfService {
     String? keyword,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserListResponseDto>(
       TkwfOperations.listMerchantUsers,
@@ -2005,13 +2005,13 @@ class MerchantUserService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => MerchantUserListResponseDto.fromJson(tkwfDecodeMap(data, 'listMerchantUsers')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<MerchantUserInfoDto> lockMerchantUser({
     required String userUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoDto>(
       TkwfOperations.lockMerchantUser,
@@ -2019,13 +2019,13 @@ class MerchantUserService extends TkwfService {
         'userUId': userUId,
       },
       decode: (data) => MerchantUserInfoDto.fromJson(tkwfDecodeMap(data, 'lockMerchantUser')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<MerchantUserInfoDto> unlockMerchantUser({
     required String userUId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoDto>(
       TkwfOperations.unlockMerchantUser,
@@ -2033,7 +2033,7 @@ class MerchantUserService extends TkwfService {
         'userUId': userUId,
       },
       decode: (data) => MerchantUserInfoDto.fromJson(tkwfDecodeMap(data, 'unlockMerchantUser')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2044,7 +2044,7 @@ class MerchantUserService extends TkwfService {
     String? email,
     String? department,
     String? roles,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoDto>(
       TkwfOperations.updateMerchantUser,
@@ -2057,7 +2057,7 @@ class MerchantUserService extends TkwfService {
         if (roles != null) 'roles': roles,
       },
       decode: (data) => MerchantUserInfoDto.fromJson(tkwfDecodeMap(data, 'updateMerchantUser')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2067,7 +2067,7 @@ class MerchantUserInfoService extends TkwfService {
 
   Future<MerchantUserInfoAggregate?> merchantUserInfo_aggregate({
     MerchantUserInfoFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoAggregate?>(
       TkwfOperations.MerchantUserInfo_aggregate,
@@ -2075,7 +2075,7 @@ class MerchantUserInfoService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : MerchantUserInfoAggregate.fromJson(tkwfDecodeMap(data, 'MerchantUserInfo_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2086,7 +2086,7 @@ class MerchantUserInfoService extends TkwfService {
     String? before,
     MerchantUserInfoFilterInput? where,
     List<MerchantUserInfoSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MerchantUserInfoConnection?>(
       TkwfOperations.merchantUserInfo,
@@ -2099,7 +2099,7 @@ class MerchantUserInfoService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : MerchantUserInfoConnection.fromJson(tkwfDecodeMap(data, 'merchantUserInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2109,7 +2109,7 @@ class MessageGatewayService extends TkwfService {
 
   Future<bool> deleteEndpoint({
     required int id,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.deleteEndpoint,
@@ -2117,13 +2117,13 @@ class MessageGatewayService extends TkwfService {
         'id': id,
       },
       decode: (data) => tkwfDecodeBool(data, 'deleteEndpoint'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<bool> deleteRouteRule({
     required int ruleId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.deleteRouteRule,
@@ -2131,21 +2131,21 @@ class MessageGatewayService extends TkwfService {
         'ruleId': ruleId,
       },
       decode: (data) => tkwfDecodeBool(data, 'deleteRouteRule'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<WeChatGatewayStatusDto> gatewayStatus({TkwfCancelToken? cancelToken}) {
+  Future<WeChatGatewayStatusDto> gatewayStatus({TkwfCallOptions? options}) {
     return callOperation<WeChatGatewayStatusDto>(
       TkwfOperations.gatewayStatus,
       decode: (data) => WeChatGatewayStatusDto.fromJson(tkwfDecodeMap(data, 'gatewayStatus')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<DownstreamEndpointDto>> listEndpoints({
     required String channelId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<DownstreamEndpointDto>>(
       TkwfOperations.listEndpoints,
@@ -2153,7 +2153,7 @@ class MessageGatewayService extends TkwfService {
         'channelId': channelId,
       },
       decode: (data) => tkwfDecodeListOf<DownstreamEndpointDto>(data, 'listEndpoints', (item, itemPath) => DownstreamEndpointDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2163,7 +2163,7 @@ class MessageGatewayService extends TkwfService {
     DateTime? to,
     String? msgId,
     int? forwardLogId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MessageForwardLogEntity>>(
       TkwfOperations.listForwardLogs,
@@ -2175,7 +2175,7 @@ class MessageGatewayService extends TkwfService {
         if (forwardLogId != null) 'forwardLogId': forwardLogId,
       },
       decode: (data) => tkwfDecodeListOf<MessageForwardLogEntity>(data, 'listForwardLogs', (item, itemPath) => MessageForwardLogEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2183,7 +2183,7 @@ class MessageGatewayService extends TkwfService {
     required String channelId,
     String? msgType,
     String? eventType,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<MessageRouteRuleEntity>>(
       TkwfOperations.listRouteRules,
@@ -2193,13 +2193,13 @@ class MessageGatewayService extends TkwfService {
         if (eventType != null) 'eventType': eventType,
       },
       decode: (data) => tkwfDecodeListOf<MessageRouteRuleEntity>(data, 'listRouteRules', (item, itemPath) => MessageRouteRuleEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveEndpoint({
     required SaveEndpointRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveEndpoint,
@@ -2207,13 +2207,13 @@ class MessageGatewayService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveEndpoint'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveRouteRule({
     required MessageRouteRuleEntityInput rule,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveRouteRule,
@@ -2221,7 +2221,7 @@ class MessageGatewayService extends TkwfService {
         'rule': rule.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveRouteRule'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2233,7 +2233,7 @@ class MfaLoginFacadeService extends TkwfService {
     required String userName,
     required String password,
     String? merchantId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MfaLoginResult>(
       TkwfOperations.begin,
@@ -2243,7 +2243,7 @@ class MfaLoginFacadeService extends TkwfService {
         if (merchantId != null) 'merchantId': merchantId,
       },
       decode: (data) => MfaLoginResult.fromJson(tkwfDecodeMap(data, 'begin')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2251,7 +2251,7 @@ class MfaLoginFacadeService extends TkwfService {
     required String pendingTicket,
     required String code,
     String? merchantId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<MfaLoginResult>(
       TkwfOperations.verifyMfaChallenge,
@@ -2261,7 +2261,7 @@ class MfaLoginFacadeService extends TkwfService {
         if (merchantId != null) 'merchantId': merchantId,
       },
       decode: (data) => MfaLoginResult.fromJson(tkwfDecodeMap(data, 'verifyMfaChallenge')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2271,7 +2271,7 @@ class OAuthTicketService extends TkwfService {
 
   Future<TokenResponse> exchange({
     required TicketExchangeRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<TokenResponse>(
       TkwfOperations.exchange,
@@ -2279,13 +2279,13 @@ class OAuthTicketService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => TokenResponse.fromJson(tkwfDecodeMap(data, 'exchange')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<String> issue({
     required OAuthTicketIssueRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<String>(
       TkwfOperations.issue,
@@ -2293,7 +2293,7 @@ class OAuthTicketService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeString(data, 'issue'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2303,7 +2303,7 @@ class OperationOverviewService extends TkwfService {
 
   Future<AnalysisSummaryDto> analysisSummary({
     String? date,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<AnalysisSummaryDto>(
       TkwfOperations.analysisSummary,
@@ -2311,7 +2311,7 @@ class OperationOverviewService extends TkwfService {
         if (date != null) 'date': date,
       },
       decode: (data) => AnalysisSummaryDto.fromJson(tkwfDecodeMap(data, 'analysisSummary')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2319,7 +2319,7 @@ class OperationOverviewService extends TkwfService {
     required String metric,
     required String groupBy,
     required String bizDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<TrendPointDto>>(
       TkwfOperations.analysisTrend,
@@ -2329,13 +2329,13 @@ class OperationOverviewService extends TkwfService {
         'bizDate': bizDate,
       },
       decode: (data) => tkwfDecodeListOf<TrendPointDto>(data, 'analysisTrend', (item, itemPath) => TrendPointDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<ActivityOverviewItemDto>> currentActivities({
     required String bizDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<ActivityOverviewItemDto>>(
       TkwfOperations.currentActivities,
@@ -2343,13 +2343,13 @@ class OperationOverviewService extends TkwfService {
         'bizDate': bizDate,
       },
       decode: (data) => tkwfDecodeListOf<ActivityOverviewItemDto>(data, 'currentActivities', (item, itemPath) => ActivityOverviewItemDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<OperationOverviewDto> operationOverview({
     required String bizDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<OperationOverviewDto>(
       TkwfOperations.operationOverview,
@@ -2357,14 +2357,14 @@ class OperationOverviewService extends TkwfService {
         'bizDate': bizDate,
       },
       decode: (data) => OperationOverviewDto.fromJson(tkwfDecodeMap(data, 'operationOverview')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<StoreOperationRankingDto>> storeRankingByBizDate({
     required String bizDate,
     required int top,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<StoreOperationRankingDto>>(
       TkwfOperations.storeRankingByBizDate,
@@ -2373,7 +2373,7 @@ class OperationOverviewService extends TkwfService {
         'top': top,
       },
       decode: (data) => tkwfDecodeListOf<StoreOperationRankingDto>(data, 'storeRankingByBizDate', (item, itemPath) => StoreOperationRankingDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2381,33 +2381,33 @@ class OperationOverviewService extends TkwfService {
 class OperationsConfigService extends TkwfService {
   OperationsConfigService(super.context);
 
-  Future<ArticleReplyOpsConfigEntityDto?> articleReply({TkwfCancelToken? cancelToken}) {
+  Future<ArticleReplyOpsConfigEntityDto?> articleReply({TkwfCallOptions? options}) {
     return callOperation<ArticleReplyOpsConfigEntityDto?>(
       TkwfOperations.articleReply,
       decode: (data) => data == null ? null : ArticleReplyOpsConfigEntityDto.fromJson(tkwfDecodeMap(data, 'articleReply')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<DegradeOpsConfigEntityDto?> degrade({TkwfCancelToken? cancelToken}) {
+  Future<DegradeOpsConfigEntityDto?> degrade({TkwfCallOptions? options}) {
     return callOperation<DegradeOpsConfigEntityDto?>(
       TkwfOperations.degrade,
       decode: (data) => data == null ? null : DegradeOpsConfigEntityDto.fromJson(tkwfDecodeMap(data, 'degrade')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<ReplyTextOpsConfigEntityDto?> replyText({TkwfCancelToken? cancelToken}) {
+  Future<ReplyTextOpsConfigEntityDto?> replyText({TkwfCallOptions? options}) {
     return callOperation<ReplyTextOpsConfigEntityDto?>(
       TkwfOperations.replyText,
       decode: (data) => data == null ? null : ReplyTextOpsConfigEntityDto.fromJson(tkwfDecodeMap(data, 'replyText')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveArticleReply({
     required SaveOpsConfigArticleReplyRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveArticleReply,
@@ -2415,13 +2415,13 @@ class OperationsConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveArticleReply'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveDegrade({
     required SaveOpsConfigDegradeRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveDegrade,
@@ -2429,13 +2429,13 @@ class OperationsConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveDegrade'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveReplyText({
     required SaveOpsConfigReplyTextRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveReplyText,
@@ -2443,13 +2443,13 @@ class OperationsConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveReplyText'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveTicket({
     required SaveOpsConfigTicketRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveTicket,
@@ -2457,13 +2457,13 @@ class OperationsConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveTicket'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveWeakIdentity({
     required SaveOpsConfigWeakIdentityRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveWeakIdentity,
@@ -2471,23 +2471,23 @@ class OperationsConfigService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveWeakIdentity'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<TicketOpsConfigEntityDto?> ticket({TkwfCancelToken? cancelToken}) {
+  Future<TicketOpsConfigEntityDto?> ticket({TkwfCallOptions? options}) {
     return callOperation<TicketOpsConfigEntityDto?>(
       TkwfOperations.ticket,
       decode: (data) => data == null ? null : TicketOpsConfigEntityDto.fromJson(tkwfDecodeMap(data, 'ticket')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<WeakIdentityOpsConfigEntityDto?> weakIdentity({TkwfCancelToken? cancelToken}) {
+  Future<WeakIdentityOpsConfigEntityDto?> weakIdentity({TkwfCallOptions? options}) {
     return callOperation<WeakIdentityOpsConfigEntityDto?>(
       TkwfOperations.weakIdentity,
       decode: (data) => data == null ? null : WeakIdentityOpsConfigEntityDto.fromJson(tkwfDecodeMap(data, 'weakIdentity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2497,7 +2497,7 @@ class ParticipateActivityService extends TkwfService {
 
   Future<ParticipateActivityResponseDto> participate({
     required ParticipateActivityRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ParticipateActivityResponseDto>(
       TkwfOperations.participate,
@@ -2505,7 +2505,7 @@ class ParticipateActivityService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => ParticipateActivityResponseDto.fromJson(tkwfDecodeMap(data, 'participate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2515,7 +2515,7 @@ class PasswordLoginService extends TkwfService {
 
   Future<TokenResponse> login({
     required PasswordLoginRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<TokenResponse>(
       TkwfOperations.login,
@@ -2523,7 +2523,7 @@ class PasswordLoginService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => TokenResponse.fromJson(tkwfDecodeMap(data, 'login')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2536,7 +2536,7 @@ class PasswordResetFacadeService extends TkwfService {
     required String phone,
     required String code,
     required String newPassword,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.complete,
@@ -2547,13 +2547,13 @@ class PasswordResetFacadeService extends TkwfService {
         'newPassword': newPassword,
       },
       decode: (data) => tkwfDecodeBool(data, 'complete'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<String> initiate({
     required String identifier,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<String>(
       TkwfOperations.initiate,
@@ -2561,7 +2561,7 @@ class PasswordResetFacadeService extends TkwfService {
         'identifier': identifier,
       },
       decode: (data) => tkwfDecodeString(data, 'initiate'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2571,7 +2571,7 @@ class PaymentLogService extends TkwfService {
 
   Future<PaymentLogAggregate?> paymentLog_aggregate({
     PaymentLogFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogAggregate?>(
       TkwfOperations.PaymentLog_aggregate,
@@ -2579,7 +2579,7 @@ class PaymentLogService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : PaymentLogAggregate.fromJson(tkwfDecodeMap(data, 'PaymentLog_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2590,7 +2590,7 @@ class PaymentLogService extends TkwfService {
     String? before,
     PaymentLogFilterInput? where,
     List<PaymentLogSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogConnection?>(
       TkwfOperations.paymentLog,
@@ -2603,7 +2603,7 @@ class PaymentLogService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : PaymentLogConnection.fromJson(tkwfDecodeMap(data, 'paymentLog')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2613,7 +2613,7 @@ class PaymentLogDailyStatViewService extends TkwfService {
 
   Future<PaymentLogDailyStatViewAggregate?> paymentLogDailyStatView_aggregate({
     PaymentLogDailyStatViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogDailyStatViewAggregate?>(
       TkwfOperations.PaymentLogDailyStatView_aggregate,
@@ -2621,7 +2621,7 @@ class PaymentLogDailyStatViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : PaymentLogDailyStatViewAggregate.fromJson(tkwfDecodeMap(data, 'PaymentLogDailyStatView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2632,7 +2632,7 @@ class PaymentLogDailyStatViewService extends TkwfService {
     String? before,
     PaymentLogDailyStatViewFilterInput? where,
     List<PaymentLogDailyStatViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogDailyStatViewConnection?>(
       TkwfOperations.paymentLogDailyStatView,
@@ -2645,7 +2645,7 @@ class PaymentLogDailyStatViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : PaymentLogDailyStatViewConnection.fromJson(tkwfDecodeMap(data, 'paymentLogDailyStatView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2655,7 +2655,7 @@ class PaymentLogFinanceService extends TkwfService {
 
   Future<PaymentLogFinanceAggregate?> paymentLogFinance_aggregate({
     PaymentLogFinanceFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogFinanceAggregate?>(
       TkwfOperations.PaymentLogFinance_aggregate,
@@ -2663,7 +2663,7 @@ class PaymentLogFinanceService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : PaymentLogFinanceAggregate.fromJson(tkwfDecodeMap(data, 'PaymentLogFinance_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2674,7 +2674,7 @@ class PaymentLogFinanceService extends TkwfService {
     String? before,
     PaymentLogFinanceFilterInput? where,
     List<PaymentLogFinanceSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogFinanceConnection?>(
       TkwfOperations.paymentLogFinance,
@@ -2687,7 +2687,7 @@ class PaymentLogFinanceService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : PaymentLogFinanceConnection.fromJson(tkwfDecodeMap(data, 'paymentLogFinance')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2707,7 +2707,7 @@ class PaymentLogQueryService extends TkwfService {
     String? memoKeyword,
     double? minAmount,
     double? maxAmount,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogStatsDto>(
       TkwfOperations.paymentLogStats,
@@ -2725,7 +2725,7 @@ class PaymentLogQueryService extends TkwfService {
         if (maxAmount != null) 'maxAmount': maxAmount,
       },
       decode: (data) => PaymentLogStatsDto.fromJson(tkwfDecodeMap(data, 'paymentLogStats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2738,7 +2738,7 @@ class PaymentLogQueryService extends TkwfService {
     String? groupName,
     String? tags,
     String? keyword,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentMethodDistResponseDto>(
       TkwfOperations.paymentMethodDistribution,
@@ -2753,7 +2753,7 @@ class PaymentLogQueryService extends TkwfService {
         if (keyword != null) 'keyword': keyword,
       },
       decode: (data) => PaymentMethodDistResponseDto.fromJson(tkwfDecodeMap(data, 'paymentMethodDistribution')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2767,7 +2767,7 @@ class PaymentLogQueryService extends TkwfService {
     String? tags,
     String? keyword,
     required String groupBy,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentTrendResponseDto>(
       TkwfOperations.paymentTrend,
@@ -2783,7 +2783,7 @@ class PaymentLogQueryService extends TkwfService {
         'groupBy': groupBy,
       },
       decode: (data) => PaymentTrendResponseDto.fromJson(tkwfDecodeMap(data, 'paymentTrend')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2803,7 +2803,7 @@ class PaymentLogQueryService extends TkwfService {
     bool? sortDesc,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PagedResultOfPaymentLogViewDto>(
       TkwfOperations.queryPaymentLogs,
@@ -2825,7 +2825,7 @@ class PaymentLogQueryService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => PagedResultOfPaymentLogViewDto.fromJson(tkwfDecodeMap(data, 'queryPaymentLogs')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2835,7 +2835,7 @@ class PaymentLogStatViewService extends TkwfService {
 
   Future<PaymentLogStatViewAggregate?> paymentLogStatView_aggregate({
     PaymentLogStatViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogStatViewAggregate?>(
       TkwfOperations.PaymentLogStatView_aggregate,
@@ -2843,7 +2843,7 @@ class PaymentLogStatViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : PaymentLogStatViewAggregate.fromJson(tkwfDecodeMap(data, 'PaymentLogStatView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2854,7 +2854,7 @@ class PaymentLogStatViewService extends TkwfService {
     String? before,
     PaymentLogStatViewFilterInput? where,
     List<PaymentLogStatViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogStatViewConnection?>(
       TkwfOperations.paymentLogStatView,
@@ -2867,7 +2867,7 @@ class PaymentLogStatViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : PaymentLogStatViewConnection.fromJson(tkwfDecodeMap(data, 'paymentLogStatView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2877,7 +2877,7 @@ class PaymentLogViewService extends TkwfService {
 
   Future<PaymentLogViewAggregate?> paymentLogView_aggregate({
     PaymentLogViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogViewAggregate?>(
       TkwfOperations.PaymentLogView_aggregate,
@@ -2885,7 +2885,7 @@ class PaymentLogViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : PaymentLogViewAggregate.fromJson(tkwfDecodeMap(data, 'PaymentLogView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2896,7 +2896,7 @@ class PaymentLogViewService extends TkwfService {
     String? before,
     PaymentLogViewFilterInput? where,
     List<PaymentLogViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PaymentLogViewConnection?>(
       TkwfOperations.paymentLogView,
@@ -2909,7 +2909,7 @@ class PaymentLogViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : PaymentLogViewConnection.fromJson(tkwfDecodeMap(data, 'paymentLogView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -2919,7 +2919,7 @@ class PermissionGrantEntityDataService extends TkwfService {
 
   Future<List<PermissionGrantEntityDto>> byPermissionName({
     required String permissionName,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<PermissionGrantEntityDto>>(
       TkwfOperations.byPermissionName,
@@ -2927,14 +2927,14 @@ class PermissionGrantEntityDataService extends TkwfService {
         'permissionName': permissionName,
       },
       decode: (data) => tkwfDecodeListOf<PermissionGrantEntityDto>(data, 'byPermissionName', (item, itemPath) => PermissionGrantEntityDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<List<PermissionGrantEntityDto>> byProvider({
     required String providerName,
     required String providerKey,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<PermissionGrantEntityDto>>(
       TkwfOperations.byProvider,
@@ -2943,7 +2943,7 @@ class PermissionGrantEntityDataService extends TkwfService {
         'providerKey': providerKey,
       },
       decode: (data) => tkwfDecodeListOf<PermissionGrantEntityDto>(data, 'byProvider', (item, itemPath) => PermissionGrantEntityDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2951,7 +2951,7 @@ class PermissionGrantEntityDataService extends TkwfService {
     required String permissionName,
     required String providerName,
     required String providerKey,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PermissionGrantEntityDto?>(
       TkwfOperations.grant,
@@ -2961,7 +2961,7 @@ class PermissionGrantEntityDataService extends TkwfService {
         'providerKey': providerKey,
       },
       decode: (data) => data == null ? null : PermissionGrantEntityDto.fromJson(tkwfDecodeMap(data, 'grant')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2969,7 +2969,7 @@ class PermissionGrantEntityDataService extends TkwfService {
     required String permissionName,
     required String providerName,
     required String providerKey,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.revokeGrant,
@@ -2979,7 +2979,7 @@ class PermissionGrantEntityDataService extends TkwfService {
         'providerKey': providerKey,
       },
       decode: (data) => tkwfDecodeBool(data, 'revokeGrant'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -2988,7 +2988,7 @@ class PermissionGrantEntityDataService extends TkwfService {
     required String providerName,
     required String providerKey,
     required bool isGranted,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<PermissionGrantEntityDto>(
       TkwfOperations.setGrant,
@@ -2999,7 +2999,7 @@ class PermissionGrantEntityDataService extends TkwfService {
         'isGranted': isGranted,
       },
       decode: (data) => PermissionGrantEntityDto.fromJson(tkwfDecodeMap(data, 'setGrant')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3009,7 +3009,7 @@ class RechargeService extends TkwfService {
 
   Future<RechargeResponseDto> recharge({
     required RechargeRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<RechargeResponseDto>(
       TkwfOperations.recharge,
@@ -3017,7 +3017,7 @@ class RechargeService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => RechargeResponseDto.fromJson(tkwfDecodeMap(data, 'recharge')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3030,7 +3030,7 @@ class ReconRecordQueryService extends TkwfService {
     int? matchFilter,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ReconRecordListResponseDto>(
       TkwfOperations.listReconRecords,
@@ -3041,7 +3041,7 @@ class ReconRecordQueryService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => ReconRecordListResponseDto.fromJson(tkwfDecodeMap(data, 'listReconRecords')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3052,7 +3052,7 @@ class ReplyRuleService extends TkwfService {
   Future<List<ReplyRuleEntity>> listReplyRules({
     required String channelId,
     int? sceneType,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<ReplyRuleEntity>>(
       TkwfOperations.listReplyRules,
@@ -3061,13 +3061,13 @@ class ReplyRuleService extends TkwfService {
         if (sceneType != null) 'sceneType': sceneType,
       },
       decode: (data) => tkwfDecodeListOf<ReplyRuleEntity>(data, 'listReplyRules', (item, itemPath) => ReplyRuleEntity.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<int> saveReplyRule({
     required ReplyRuleEntityInput rule,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<int>(
       TkwfOperations.saveReplyRule,
@@ -3075,7 +3075,7 @@ class ReplyRuleService extends TkwfService {
         'rule': rule.toJson(),
       },
       decode: (data) => tkwfDecodeInt(data, 'saveReplyRule'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3086,7 +3086,7 @@ class SalesTrendAnalyticsService extends TkwfService {
   Future<DailySalesTrendPayloadDto> dailySalesTrend({
     required String startDate,
     required String endDate,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<DailySalesTrendPayloadDto>(
       TkwfOperations.dailySalesTrend,
@@ -3095,7 +3095,7 @@ class SalesTrendAnalyticsService extends TkwfService {
         'endDate': endDate,
       },
       decode: (data) => DailySalesTrendPayloadDto.fromJson(tkwfDecodeMap(data, 'dailySalesTrend')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3105,7 +3105,7 @@ class ShareActivityManageService extends TkwfService {
 
   Future<GetInviteRecordsResponseDto> listInviteRecords({
     required GetInviteRecordsRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<GetInviteRecordsResponseDto>(
       TkwfOperations.listInviteRecords,
@@ -3113,14 +3113,14 @@ class ShareActivityManageService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => GetInviteRecordsResponseDto.fromJson(tkwfDecodeMap(data, 'listInviteRecords')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<ShareActivityListResponseDto> listShareActivities({
     int? page,
     int? pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareActivityListResponseDto>(
       TkwfOperations.listShareActivities,
@@ -3129,14 +3129,14 @@ class ShareActivityManageService extends TkwfService {
         if (pageSize != null) 'pageSize': pageSize,
       },
       decode: (data) => ShareActivityListResponseDto.fromJson(tkwfDecodeMap(data, 'listShareActivities')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<ShareActivityDto> setShareActivityEnabled({
     required int shareActivityId,
     required bool isEnabled,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareActivityDto>(
       TkwfOperations.setShareActivityEnabled,
@@ -3145,13 +3145,13 @@ class ShareActivityManageService extends TkwfService {
         'isEnabled': isEnabled,
       },
       decode: (data) => ShareActivityDto.fromJson(tkwfDecodeMap(data, 'setShareActivityEnabled')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<ShareActivityDto> shareActivity({
     required int shareActivityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareActivityDto>(
       TkwfOperations.shareActivity,
@@ -3159,13 +3159,13 @@ class ShareActivityManageService extends TkwfService {
         'shareActivityId': shareActivityId,
       },
       decode: (data) => ShareActivityDto.fromJson(tkwfDecodeMap(data, 'shareActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<ShareActivityStatsResponseDto> shareActivityStats({
     required int shareActivityId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareActivityStatsResponseDto>(
       TkwfOperations.shareActivityStats,
@@ -3173,7 +3173,7 @@ class ShareActivityManageService extends TkwfService {
         'shareActivityId': shareActivityId,
       },
       decode: (data) => ShareActivityStatsResponseDto.fromJson(tkwfDecodeMap(data, 'shareActivityStats')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3186,7 +3186,7 @@ class ShareActivityManageService extends TkwfService {
     String? rewardDescription,
     double? inviteRewardPoints,
     int? dailyShareLimit,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareActivityDto>(
       TkwfOperations.updateShareActivity,
@@ -3201,7 +3201,7 @@ class ShareActivityManageService extends TkwfService {
         if (dailyShareLimit != null) 'dailyShareLimit': dailyShareLimit,
       },
       decode: (data) => ShareActivityDto.fromJson(tkwfDecodeMap(data, 'updateShareActivity')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3211,7 +3211,7 @@ class ShareInviteRankingService extends TkwfService {
 
   Future<ShareInviteRankingAggregate?> shareInviteRanking_aggregate({
     ShareInviteRankingFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareInviteRankingAggregate?>(
       TkwfOperations.ShareInviteRanking_aggregate,
@@ -3219,7 +3219,7 @@ class ShareInviteRankingService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : ShareInviteRankingAggregate.fromJson(tkwfDecodeMap(data, 'ShareInviteRanking_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3230,7 +3230,7 @@ class ShareInviteRankingService extends TkwfService {
     String? before,
     ShareInviteRankingFilterInput? where,
     List<ShareInviteRankingSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<ShareInviteRankingConnection?>(
       TkwfOperations.shareInviteRanking,
@@ -3243,7 +3243,7 @@ class ShareInviteRankingService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : ShareInviteRankingConnection.fromJson(tkwfDecodeMap(data, 'shareInviteRanking')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3253,7 +3253,7 @@ class SmsVerificationService extends TkwfService {
 
   Future<SmsVerifyResponse> verifyCode({
     required SmsVerifyRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<SmsVerifyResponse>(
       TkwfOperations.verifyCode,
@@ -3261,7 +3261,7 @@ class SmsVerificationService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => SmsVerifyResponse.fromJson(tkwfDecodeMap(data, 'verifyCode')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3271,7 +3271,7 @@ class StoreCountService extends TkwfService {
 
   Future<StoreCountAggregate?> storeCount_aggregate({
     StoreCountFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreCountAggregate?>(
       TkwfOperations.StoreCount_aggregate,
@@ -3279,7 +3279,7 @@ class StoreCountService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : StoreCountAggregate.fromJson(tkwfDecodeMap(data, 'StoreCount_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3290,7 +3290,7 @@ class StoreCountService extends TkwfService {
     String? before,
     StoreCountFilterInput? where,
     List<StoreCountSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreCountConnection?>(
       TkwfOperations.storeCount,
@@ -3303,7 +3303,7 @@ class StoreCountService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : StoreCountConnection.fromJson(tkwfDecodeMap(data, 'storeCount')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3319,7 +3319,7 @@ class StoreInfoService extends TkwfService {
     required String address,
     bool? isMainStore,
     int? crossNightHour,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreInfoDto>(
       TkwfOperations.createStore,
@@ -3333,7 +3333,7 @@ class StoreInfoService extends TkwfService {
         if (crossNightHour != null) 'crossNightHour': crossNightHour,
       },
       decode: (data) => StoreInfoDto.fromJson(tkwfDecodeMap(data, 'createStore')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3342,7 +3342,7 @@ class StoreInfoService extends TkwfService {
     bool? isMainStore,
     required int page,
     required int pageSize,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreListResponseDto>(
       TkwfOperations.listStores,
@@ -3353,13 +3353,13 @@ class StoreInfoService extends TkwfService {
         'pageSize': pageSize,
       },
       decode: (data) => StoreListResponseDto.fromJson(tkwfDecodeMap(data, 'listStores')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<StoreInfoDto> store({
     required int storeId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreInfoDto>(
       TkwfOperations.store,
@@ -3367,7 +3367,7 @@ class StoreInfoService extends TkwfService {
         'storeId': storeId,
       },
       decode: (data) => StoreInfoDto.fromJson(tkwfDecodeMap(data, 'store')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3380,7 +3380,7 @@ class StoreInfoService extends TkwfService {
     String? address,
     bool? isMainStore,
     int? crossNightHour,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreInfoDto>(
       TkwfOperations.updateStore,
@@ -3395,7 +3395,7 @@ class StoreInfoService extends TkwfService {
         if (crossNightHour != null) 'crossNightHour': crossNightHour,
       },
       decode: (data) => StoreInfoDto.fromJson(tkwfDecodeMap(data, 'updateStore')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3405,7 +3405,7 @@ class StoreRankingViewService extends TkwfService {
 
   Future<StoreRankingViewAggregate?> storeRankingView_aggregate({
     StoreRankingViewFilterInput? where,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreRankingViewAggregate?>(
       TkwfOperations.StoreRankingView_aggregate,
@@ -3413,7 +3413,7 @@ class StoreRankingViewService extends TkwfService {
         if (where != null) 'where': where.toJson(),
       },
       decode: (data) => data == null ? null : StoreRankingViewAggregate.fromJson(tkwfDecodeMap(data, 'StoreRankingView_aggregate')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3424,7 +3424,7 @@ class StoreRankingViewService extends TkwfService {
     String? before,
     StoreRankingViewFilterInput? where,
     List<StoreRankingViewSortInput>? order,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<StoreRankingViewConnection?>(
       TkwfOperations.storeRankingView,
@@ -3437,7 +3437,7 @@ class StoreRankingViewService extends TkwfService {
         if (order != null) 'order': order.map((e) => e.toJson()).toList(),
       },
       decode: (data) => data == null ? null : StoreRankingViewConnection.fromJson(tkwfDecodeMap(data, 'storeRankingView')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3447,7 +3447,7 @@ class SubmitShareService extends TkwfService {
 
   Future<SubmitShareResponseDto> submitShare({
     required SubmitShareRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<SubmitShareResponseDto>(
       TkwfOperations.submitShare,
@@ -3455,7 +3455,7 @@ class SubmitShareService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => SubmitShareResponseDto.fromJson(tkwfDecodeMap(data, 'submitShare')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3468,7 +3468,7 @@ class SubscriptionStatService extends TkwfService {
     required DateTime from,
     required DateTime to,
     String? source,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<SubscriptionStatSummaryDto>(
       TkwfOperations.summary,
@@ -3479,7 +3479,7 @@ class SubscriptionStatService extends TkwfService {
         if (source != null) 'source': source,
       },
       decode: (data) => SubscriptionStatSummaryDto.fromJson(tkwfDecodeMap(data, 'summary')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3488,7 +3488,7 @@ class SubscriptionStatService extends TkwfService {
     required DateTime from,
     required DateTime to,
     String? source,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<List<SubscriptionStatPointDto>>(
       TkwfOperations.trend,
@@ -3499,7 +3499,7 @@ class SubscriptionStatService extends TkwfService {
         if (source != null) 'source': source,
       },
       decode: (data) => tkwfDecodeListOf<SubscriptionStatPointDto>(data, 'trend', (item, itemPath) => SubscriptionStatPointDto.fromJson(tkwfDecodeMap(item, itemPath))),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3507,17 +3507,17 @@ class SubscriptionStatService extends TkwfService {
 class TokenService extends TkwfService {
   TokenService(super.context);
 
-  Future<VerifyResponse> currentTokenInfo({TkwfCancelToken? cancelToken}) {
+  Future<VerifyResponse> currentTokenInfo({TkwfCallOptions? options}) {
     return callOperation<VerifyResponse>(
       TkwfOperations.currentTokenInfo,
       decode: (data) => VerifyResponse.fromJson(tkwfDecodeMap(data, 'currentTokenInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<TokenIssueResult> issueToken({
     required TokenIssueRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<TokenIssueResult>(
       TkwfOperations.issueToken,
@@ -3525,13 +3525,13 @@ class TokenService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => TokenIssueResult.fromJson(tkwfDecodeMap(data, 'issueToken')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<TokenResponse> refreshToken({
     required RefreshRequestInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<TokenResponse>(
       TkwfOperations.refreshToken,
@@ -3539,13 +3539,13 @@ class TokenService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => TokenResponse.fromJson(tkwfDecodeMap(data, 'refreshToken')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
   Future<TokenValidationResult> validateToken({
     required String accessToken,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<TokenValidationResult>(
       TkwfOperations.validateToken,
@@ -3553,7 +3553,7 @@ class TokenService extends TkwfService {
         'accessToken': accessToken,
       },
       decode: (data) => TokenValidationResult.fromJson(tkwfDecodeMap(data, 'validateToken')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3564,7 +3564,7 @@ class UserService extends TkwfService {
   Future<bool> changeMyPassword({
     required String oldPwd,
     required String newPwd,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<bool>(
       TkwfOperations.changeMyPassword,
@@ -3573,15 +3573,15 @@ class UserService extends TkwfService {
         'newPwd': newPwd,
       },
       decode: (data) => tkwfDecodeBool(data, 'changeMyPassword'),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
-  Future<UserInfoDto> myUserInfo({TkwfCancelToken? cancelToken}) {
+  Future<UserInfoDto> myUserInfo({TkwfCallOptions? options}) {
     return callOperation<UserInfoDto>(
       TkwfOperations.myUserInfo,
       decode: (data) => UserInfoDto.fromJson(tkwfDecodeMap(data, 'myUserInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 
@@ -3590,7 +3590,7 @@ class UserService extends TkwfService {
     String? mobile,
     String? email,
     String? avatar,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<UserInfoDto>(
       TkwfOperations.updateMyUserInfo,
@@ -3601,7 +3601,7 @@ class UserService extends TkwfService {
         if (avatar != null) 'avatar': avatar,
       },
       decode: (data) => UserInfoDto.fromJson(tkwfDecodeMap(data, 'updateMyUserInfo')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3611,7 +3611,7 @@ class VerifyActivityService extends TkwfService {
 
   Future<VerifyActivityResponseDto> verify({
     required VerifyActivityRequestDtoInput request,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<VerifyActivityResponseDto>(
       TkwfOperations.verify,
@@ -3619,7 +3619,7 @@ class VerifyActivityService extends TkwfService {
         'request': request.toJson(),
       },
       decode: (data) => VerifyActivityResponseDto.fromJson(tkwfDecodeMap(data, 'verify')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }
@@ -3629,7 +3629,7 @@ class WeChatOperationsStatusService extends TkwfService {
 
   Future<WeChatOperationsStatusDto> statusSummary({
     required String channelId,
-    TkwfCancelToken? cancelToken,
+    TkwfCallOptions? options,
   }) {
     return callOperation<WeChatOperationsStatusDto>(
       TkwfOperations.statusSummary,
@@ -3637,7 +3637,7 @@ class WeChatOperationsStatusService extends TkwfService {
         'channelId': channelId,
       },
       decode: (data) => WeChatOperationsStatusDto.fromJson(tkwfDecodeMap(data, 'statusSummary')),
-      cancel: cancelToken,
+      options: options,
     );
   }
 }

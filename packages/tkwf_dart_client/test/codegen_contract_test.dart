@@ -755,7 +755,7 @@ void main() {
       expect(services, contains('required String class_,'));
       expect(services, contains('required String context,'));
       expect(services, contains('int? new_,'));
-      expect(services, contains('String? cancelToken_,'));
+      expect(services, contains('String? cancelToken,'));
       expect(services, contains('int? cancel_,'));
       expect(services, contains('List<newModel?>? children,'));
       expect(services, contains('FunctionModel? input,'));
@@ -1397,7 +1397,7 @@ void main() {
           '    int? limit,\n'
           '    String? label,\n'
           '    required String name,\n'
-          '    TkwfCancelToken? cancelToken,\n'
+          '    TkwfCallOptions? options,\n'
           '  }) {',
         ),
       );

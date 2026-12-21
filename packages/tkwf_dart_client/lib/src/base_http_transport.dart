@@ -76,72 +76,120 @@ abstract class BaseHttpTransport extends TkwfTransport {
   ) async {
     final startTime = DateTime.now();
 
-    // ① onRequest interceptor (may return a modified context to merge).
-    final onRequest = options.onRequest;
-    if (onRequest != null) {
-      final modified = await onRequest(ctx);
-      if (modified != null && !identical(modified, ctx)) {
-        ctx.field = modified.field;
-        ctx.type = modified.type;
-        if (modified.variables != null) ctx.variables = modified.variables;
-        if (modified.variableTypes != null) {
-          ctx.variableTypes = modified.variableTypes;
+    // ⓪ v4.10.173: validate timeoutMs BEFORE pre-cancellation and any I/O/hooks.
+    final callOptions = ctx.callOptions;
+    final timeoutMs = callOptions?.timeoutMs;
+    if (timeoutMs != null && timeoutMs <= 0) {
+      throw DomainClientError(
+        'timeoutMs must be a positive integer.',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+
+    // ⓪b First-wins cancel/timeout composition (only when timeoutMs is present).
+    final callerCancel = callOptions?.cancelToken;
+    TkwfCancelToken? effectiveCancel;
+    Timer? timeoutTimer;
+    TkwfCancelLink? cancelLink;
+    if (timeoutMs != null) {
+      final timeoutToken = TkwfCancelToken();
+      final combined = TkwfCancelToken();
+      cancelLink = TkwfCancelLink(combined);
+      cancelLink.link(callerCancel);
+      cancelLink.link(timeoutToken);
+      timeoutTimer = Timer(Duration(milliseconds: timeoutMs), () {
+        if (!combined.isCancelled) {
+          timeoutToken.cancel(tkwfTimeoutCancelReason);
         }
-        if (modified.cancel != null) ctx.cancel = modified.cancel;
+      });
+      effectiveCancel = combined;
+    } else {
+      effectiveCancel = callerCancel;
+    }
+
+    try {
+      // ① onRequest interceptor (may return a modified context to merge).
+      final onRequest = options.onRequest;
+      if (onRequest != null) {
+        final modified = await onRequest(ctx);
+        if (modified != null && !identical(modified, ctx)) {
+          ctx.field = modified.field;
+          ctx.type = modified.type;
+          if (modified.variables != null) ctx.variables = modified.variables;
+          if (modified.variableTypes != null) {
+            ctx.variableTypes = modified.variableTypes;
+          }
+          if (modified.callOptions != null) {
+            ctx.callOptions = modified.callOptions;
+          }
+        }
       }
-    }
 
-    // ①b Tenant propagation: X-Tenant-Id (three-state; explicit header wins).
-    final tenantId = resolveTenantId();
-    final hasTenantHeader =
-        request.headers.keys.any((k) => k.toLowerCase() == 'x-tenant-id');
-    if (tenantId != null && !hasTenantHeader) {
-      request.headers['X-Tenant-Id'] = tenantId;
-    }
+      // ①b Tenant propagation: X-Tenant-Id (call > Zone > provider > static; explicit header wins).
+      final tenantId = resolveTenantId(ctx.callOptions?.tenantId);
+      final hasTenantHeader =
+          request.headers.keys.any((k) => k.toLowerCase() == 'x-tenant-id');
+      if (tenantId != null && !hasTenantHeader) {
+        request.headers['X-Tenant-Id'] = tenantId;
+      }
 
-    // ② signHandler — merges extra headers.
-    final signHandler = options.signHandler;
-    if (signHandler != null) {
-      final extra = await signHandler(TkwfSignContext(
-        url: request.url,
-        method: request.method,
-        headers: request.headers,
-        body: request.body,
-        timestamp: ctx.timestamp,
-      ));
-      request.headers.addAll(extra);
-    }
+      // ② signHandler — merges extra headers.
+      final signHandler = options.signHandler;
+      if (signHandler != null) {
+        final extra = await signHandler(TkwfSignContext(
+          url: request.url,
+          method: request.method,
+          headers: request.headers,
+          body: request.body,
+          timestamp: ctx.timestamp,
+        ));
+        request.headers.addAll(extra);
+      }
 
-    // ③ HTTP send + retry.
-    final result = await _executeWithRetry(
-      () => _sendOnce(request, ctx),
-      ctx,
-    );
+      // ③ HTTP send + retry.
+      final result = await _executeWithRetry(
+        () => _sendOnce(request, ctx, effectiveCancel),
+        ctx,
+        effectiveCancel,
+      );
 
-    // ④ onResponse callback.
-    final elapsed = DateTime.now().difference(startTime);
-    final durationMs = elapsed.inMicroseconds / 1000;
-    final events = extractEvents(result.json, result.headers);
-    final onResponse = options.onResponse;
-    if (onResponse != null) {
-      onResponse(ResponseContext(
-        data: result.data,
-        durationMs: durationMs,
-        request: ctx,
-        events: (events == null || events.isEmpty) ? null : events,
-      ));
+      // ④ onResponse callback.
+      final elapsed = DateTime.now().difference(startTime);
+      final durationMs = elapsed.inMicroseconds / 1000;
+      final events = extractEvents(result.json, result.headers);
+      final onResponse = options.onResponse;
+      if (onResponse != null) {
+        onResponse(ResponseContext(
+          data: result.data,
+          durationMs: durationMs,
+          request: ctx,
+          events: (events == null || events.isEmpty) ? null : events,
+        ));
+      }
+      return result.data;
+    } finally {
+      timeoutTimer?.cancel();
+      cancelLink?.dispose();
     }
-    return result.data;
   }
 
-  /// Resolves `X-Tenant-Id`: Zone override > `tenantIdProvider` > `tenantId`.
-  String? resolveTenantId() {
-    final scope = TkwfTenantScope.current();
+  /// Resolves `X-Tenant-Id`: call-level override > Zone override > `tenantIdProvider` > `tenantId`.
+  /// Call-level `TenantSpecific` trims (blank suppresses); `TenantSuppress` suppresses;
+  /// null/`TenantInherit` falls back to ambient Zone then provider/static.
+  String? resolveTenantId([TenantScopeValue? callOverride]) {
+    // v4.10.173: null and explicit TenantInherit are equivalent (inherit =
+    // ambient Zone override first, then provider/static); TenantSuppress and
+    // TenantSpecific override the Zone.
+    final TenantScopeValue scope =
+        (callOverride == null || callOverride is TenantInherit)
+            ? TkwfTenantScope.current()
+            : callOverride;
     switch (scope) {
       case TenantSuppress():
         return null;
       case TenantSpecific(:final id):
-        return id;
+        final trimmed = id.trim();
+        return trimmed.isEmpty ? null : trimmed;
       case TenantInherit():
         final provider = options.tenantIdProvider;
         final raw = provider != null ? provider() : options.tenantId;
@@ -244,10 +292,10 @@ abstract class BaseHttpTransport extends TkwfTransport {
       String? body
     }) request,
     RequestContext ctx,
+    TkwfCancelToken? cancel,
   ) async {
-    final cancel = ctx.cancel;
     if (cancel != null && cancel.isCancelled) {
-      throw DomainClientError('Request cancelled', TkwfErrorCodes.cancelled);
+      throw cancellationError(cancel);
     }
 
     final uri = parseEndpoint(request.url);
@@ -267,8 +315,8 @@ abstract class BaseHttpTransport extends TkwfTransport {
       response = cancel != null ? await cancel.guard(send()) : await send();
     } catch (err) {
       if (cancel != null && cancel.isCancelled) {
-        throw DomainClientError('Request cancelled', TkwfErrorCodes.cancelled,
-            cause: err);
+        final ce = cancellationError(cancel);
+        throw DomainClientError(ce.message, ce.code, cause: err);
       }
       if (err is DomainClientError) rethrow;
       if (err is SocketException ||
@@ -369,7 +417,8 @@ abstract class BaseHttpTransport extends TkwfTransport {
                 })>
             Function()
         fn,
-    RequestContext ctx, [
+    RequestContext ctx,
+    TkwfCancelToken? cancel, [
     int attempt = 0,
   ]) async {
     try {
@@ -388,8 +437,8 @@ abstract class BaseHttpTransport extends TkwfTransport {
               retry.jitter,
             ) *
             1000;
-        await delay(Duration(milliseconds: delayMs.round()), ctx.cancel);
-        return _executeWithRetry(fn, ctx, attempt + 1);
+        await delay(Duration(milliseconds: delayMs.round()), cancel);
+        return _executeWithRetry(fn, ctx, cancel, attempt + 1);
       }
       rethrow;
     }
@@ -412,6 +461,9 @@ abstract class BaseHttpTransport extends TkwfTransport {
     }
     if (ctx.type == TkwfOperationKind.query) return true;
     if (!retryMutations) return false;
+    // v4.10.173: direct per-call idempotencyKey (retry eligibility only; never injected into wire vars).
+    final direct = ctx.callOptions?.idempotencyKey;
+    if (direct != null && direct.trim().isNotEmpty) return true;
     final vars = ctx.variables ?? const <String, dynamic>{};
     for (final key in const ['idempotencyKey', 'idempotency_key']) {
       final v = vars[key];
@@ -434,9 +486,7 @@ abstract class BaseHttpTransport extends TkwfTransport {
     cancel.whenCancelled.then((_) {
       if (!completer.isCompleted) {
         timer.cancel();
-        completer.completeError(
-          DomainClientError('Request cancelled', TkwfErrorCodes.cancelled),
-        );
+        completer.completeError(cancellationError(cancel));
       }
     });
     return completer.future;

@@ -190,9 +190,9 @@ class _EmitPlan {
       }
     }
 
-    // Argument Dart names (escaped + unique per operation, reserved cancelToken).
+    // Argument Dart names (escaped + unique per operation, reserved options).
     for (final op in sortedOps) {
-      final usedArgs = <String>{'cancelToken'};
+      final usedArgs = <String>{'options'};
       final names = <String>[];
       for (final arg in op.args) {
         var name = escapeArgument(arg.name);
@@ -788,7 +788,7 @@ String _renderServices(_EmitPlan plan) {
       final argNames = plan._argNames[op.field]!;
       if (op.args.isEmpty) {
         bodyLines.add(
-          '  Future<$returnType> $method({TkwfCancelToken? cancelToken}) {',
+          '  Future<$returnType> $method({TkwfCallOptions? options}) {',
         );
       } else {
         bodyLines.add('  Future<$returnType> $method({');
@@ -805,7 +805,7 @@ String _renderServices(_EmitPlan plan) {
           final prefix = (arg.isNonNull && !hasDefault) ? 'required ' : '';
           bodyLines.add('    $prefix$argType ${argNames[a]},');
         }
-        bodyLines.add('    TkwfCancelToken? cancelToken,');
+        bodyLines.add('    TkwfCallOptions? options,');
         bodyLines.add('  }) {');
       }
       bodyLines.add(
@@ -845,7 +845,7 @@ String _renderServices(_EmitPlan plan) {
         bodyLines.add('      },');
       }
       bodyLines.add('      decode: (data) => ${plan.opDecodeExpr(op)},');
-      bodyLines.add('      cancel: cancelToken,');
+      bodyLines.add('      options: options,');
       bodyLines.add('    );');
       bodyLines.add('  }');
     }
@@ -1083,17 +1083,17 @@ String _renderQueryBuilders(_EmitPlan plan) {
     bodyLines.add('');
     bodyLines.add(
       '  Future<TkwfPagedResponse<$entityDart>> toPage('
-      '[TkwfCancelToken? cancelToken]) => executePage(cancelToken);',
+      '[TkwfCallOptions? options]) => executePage(options);',
     );
     bodyLines.add('');
     bodyLines.add(
-      '  Future<List<$entityDart>> toList([TkwfCancelToken? cancelToken]) => '
-      'executeList(cancelToken);',
+      '  Future<List<$entityDart>> toList([TkwfCallOptions? options]) => '
+      'executeList(options);',
     );
     bodyLines.add('');
     bodyLines.add(
-      '  Future<int> count([TkwfCancelToken? cancelToken]) => '
-      'executeCount(cancelToken);',
+      '  Future<int> count([TkwfCallOptions? options]) => '
+      'executeCount(options);',
     );
     bodyLines.add('}');
   }

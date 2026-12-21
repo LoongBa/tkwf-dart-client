@@ -34,7 +34,7 @@ class RequestContext {
     required this.type,
     this.variables,
     this.variableTypes,
-    this.cancel,
+    this.callOptions,
     required this.timestamp,
   });
 
@@ -42,7 +42,7 @@ class RequestContext {
   TkwfOperationKind type;
   Map<String, dynamic>? variables;
   Map<String, String>? variableTypes;
-  TkwfCancelToken? cancel;
+  TkwfCallOptions? callOptions;
   String timestamp;
 }
 
@@ -131,7 +131,7 @@ abstract class TkwfRawGraphQLTransport extends TkwfTransport {
     String query, {
     String? sessionKey,
     String? bearerToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   });
 }
 

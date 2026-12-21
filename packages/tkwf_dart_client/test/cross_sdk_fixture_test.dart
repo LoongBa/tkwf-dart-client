@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
@@ -115,12 +117,240 @@ Map<String, dynamic> _filterForStep(Map<String, dynamic> step) {
   };
 }
 
+// ── v4.10.173 CallOptions vectors ──────────────────────────────────────────
+
+String? _tenantHeaderValue(http.BaseRequest request) {
+  for (final entry in request.headers.entries) {
+    if (entry.key.toLowerCase() == 'x-tenant-id') return entry.value;
+  }
+  return null;
+}
+
+void _runCallOptionsFixtureTests() {
+  final vectors = _loadVectors();
+  final callOptions = vectors['callOptions'] as Map<String, dynamic>;
+
+  group('cross-sdk fixture: callOptions.timeoutValidation', () {
+    for (final raw in callOptions['timeoutValidation'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () async {
+        var calls = 0;
+        final client = MockClient((_) async {
+          calls++;
+          return http.Response('{"data":{"ping":true}}', 200);
+        });
+        final transport = GraphQLTransport(TransportOptions(
+          url: 'http://localhost/graphql',
+          httpClient: client,
+          retry: const TkwfRetryConfig(
+            maxAttempts: 1,
+            baseDelaySeconds: 0,
+            maxDelaySeconds: 0,
+            jitter: false,
+            retryOn: <String>[],
+          ),
+        ));
+        final preCancelled = vector['preCancelled'] == true;
+        final cancelToken = TkwfCancelToken();
+        if (preCancelled) cancelToken.cancel();
+        final call = transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: TkwfCallOptions(
+            timeoutMs: vector['timeoutMs'] as int,
+            cancelToken: preCancelled ? cancelToken : null,
+          ),
+        ));
+        final expectedCode = vector['expectedCode'] as String?;
+        if (expectedCode == null) {
+          expect(await call, <String, dynamic>{
+            'data': <String, dynamic>{'ping': true},
+          });
+          expect(calls, 1);
+        } else {
+          await expectLater(
+            call,
+            throwsA(isA<DomainClientError>()
+                .having((e) => e.code, 'code', expectedCode)),
+          );
+          expect(calls, 0);
+        }
+      });
+    }
+  });
+
+  group('cross-sdk fixture: callOptions.tenantResolution', () {
+    for (final raw in callOptions['tenantResolution'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () async {
+        String? seenTenant;
+        final client = MockClient((request) async {
+          seenTenant = _tenantHeaderValue(request);
+          return http.Response('{"data":{"ping":true}}', 200);
+        });
+        final transport = GraphQLTransport(TransportOptions(
+          url: 'http://localhost/graphql',
+          httpClient: client,
+          tenantId: vector['hostTenantId'],
+          tenantIdProvider: vector['providerConfigured'] == true
+              ? () => vector['providerResult']
+              : null,
+        ));
+        final call = vector['call'] as Map<String, dynamic>;
+        final mode = call['mode'] as String;
+        final TenantScopeValue? tenantId = switch (mode) {
+          'suppress' => const TenantSuppress(),
+          'specific' => TenantSpecific(call['value'] as String),
+          _ => null,
+        };
+        await transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: TkwfCallOptions(tenantId: tenantId),
+        ));
+        expect(seenTenant, vector['expected']);
+      });
+    }
+
+    test(
+        'call tenant override beats Zone override; null/TenantInherit inherit Zone',
+        () async {
+      final seen = <String?>[];
+      final client = MockClient((request) async {
+        seen.add(_tenantHeaderValue(request));
+        return http.Response('{"data":{"ping":true}}', 200);
+      });
+      final transport = GraphQLTransport(TransportOptions(
+        url: 'http://localhost/graphql',
+        httpClient: client,
+        tenantId: 'host-tenant',
+      ));
+      await TkwfTenantScope.runWithTenant('zone-tenant', () async {
+        await transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: TkwfCallOptions(
+            tenantId: const TenantSpecific('call-tenant'),
+          ),
+        ));
+        await transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: TkwfCallOptions(tenantId: const TenantSuppress()),
+        ));
+        await transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: const TkwfCallOptions(),
+        ));
+        await transport.execute(TkwfRequest(
+          field: 'ping',
+          kind: TkwfOperationKind.query,
+          callOptions: TkwfCallOptions(tenantId: const TenantInherit()),
+        ));
+        await TkwfTenantScope.runWithTenantValue(
+          const TenantSuppress(),
+          () async {
+            await transport.execute(TkwfRequest(
+              field: 'ping',
+              kind: TkwfOperationKind.query,
+              callOptions: TkwfCallOptions(tenantId: const TenantInherit()),
+            ));
+          },
+        );
+      });
+      // explicit TenantInherit outside Zone -> host static
+      await transport.execute(TkwfRequest(
+        field: 'ping',
+        kind: TkwfOperationKind.query,
+        callOptions: TkwfCallOptions(tenantId: const TenantInherit()),
+      ));
+      expect(
+        seen,
+        <String?>[
+          'call-tenant',
+          null,
+          'zone-tenant',
+          'zone-tenant',
+          null,
+          'host-tenant',
+        ],
+      );
+    });
+  });
+
+  group('cross-sdk fixture: callOptions.timeoutAndCancel', () {
+    for (final raw in callOptions['timeoutAndCancel'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () {
+        fakeAsync((async) {
+          final mode = vector['mode'] as String;
+          final backoff = mode.endsWith('-backoff');
+          var calls = 0;
+          final client = MockClient((request) {
+            calls++;
+            if (backoff) {
+              return Future<http.Response>.value(
+                http.Response('{}', 503),
+              );
+            }
+            return Completer<http.Response>().future;
+          });
+          final transport = GraphQLTransport(TransportOptions(
+            url: 'http://localhost/graphql',
+            httpClient: client,
+            retry: const TkwfRetryConfig(
+              maxAttempts: 3,
+              baseDelaySeconds: 1,
+              maxDelaySeconds: 10,
+              jitter: false,
+              retryOn: <String>['NETWORK_ERROR', 'SERVER_ERROR'],
+            ),
+          ));
+          final token = TkwfCancelToken();
+          final cancels = mode.startsWith('cancel');
+          if (cancels) {
+            Timer(
+              Duration(milliseconds: vector['cancelAfterMs'] as int),
+              () => token
+                  .cancel((vector['cancelReason'] as String?) ?? 'cancelled'),
+            );
+          }
+          Object? caught;
+          transport
+              .execute(TkwfRequest(
+            field: 'ping',
+            kind: TkwfOperationKind.query,
+            callOptions: TkwfCallOptions(
+              cancelToken: cancels ? token : null,
+              timeoutMs: vector['timeoutMs'] as int,
+            ),
+          ))
+              .then((_) {}, onError: (Object e) {
+            caught = e;
+          });
+          final waitMs = cancels
+              ? vector['cancelAfterMs'] as int
+              : vector['timeoutMs'] as int;
+          async.elapse(Duration(milliseconds: waitMs + 1));
+          async.flushMicrotasks();
+          expect(caught, isA<DomainClientError>());
+          expect((caught as DomainClientError).code, vector['expectedCode']);
+          expect(calls, vector['expectedCalls']);
+          expect(async.pendingTimers, isEmpty);
+        });
+      });
+    }
+  });
+}
+
 void main() {
   final vectors = _loadVectors();
+  _runCallOptionsFixtureTests();
 
   group('cross-sdk fixture: version', () {
-    test('fixtureVersion is 2', () {
-      expect(vectors['fixtureVersion'], 2);
+    test('fixtureVersion is 3', () {
+      expect(vectors['fixtureVersion'], 3);
     });
   });
 
@@ -208,10 +438,14 @@ void main() {
             ? TkwfOperationKind.mutation
             : TkwfOperationKind.query;
         final variables = vector['variables'] as Map<String, dynamic>?;
+        final directKey = vector['idempotencyKey'] as String?;
         final ctx = RequestContext(
           field: 'fixture',
           type: kind,
           variables: variables,
+          callOptions: directKey == null
+              ? null
+              : TkwfCallOptions(idempotencyKey: directKey),
           timestamp: '',
         );
         expect(

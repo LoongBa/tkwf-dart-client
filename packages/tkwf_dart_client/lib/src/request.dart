@@ -1,7 +1,32 @@
 import 'cancel.dart';
+import 'tenant.dart';
 
 /// GraphQL operation kind.
 enum TkwfOperationKind { query, mutation }
+
+/// v4.10.173: unified per-call options (ADR158).
+///
+/// Logical cross-SDK options: `cancelToken` / `timeoutMs` / `tenantId` /
+/// `idempotencyKey`. Dart models the three-state tenant override with the existing
+/// sealed [TenantScopeValue]: `null`/`TenantInherit` = inherit (call > Zone >
+/// provider > static), `TenantSuppress` or blank `TenantSpecific` = suppress,
+/// `TenantSpecific(id)` = send trimmed id.
+class TkwfCallOptions {
+  const TkwfCallOptions({
+    this.cancelToken,
+    this.timeoutMs,
+    this.tenantId,
+    this.idempotencyKey,
+  });
+
+  final TkwfCancelToken? cancelToken;
+  final int? timeoutMs;
+  final TenantScopeValue? tenantId;
+
+  /// Retry eligibility only (mutations with retryMutations=true); does NOT add
+  /// a wire variable. Server-side dedup still requires variables + [IdempotentFilter].
+  final String? idempotencyKey;
+}
 
 /// A single RPC request handed to a [TkwfTransport].
 class TkwfRequest {
@@ -13,7 +38,7 @@ class TkwfRequest {
     this.selection,
     this.sessionKey,
     this.bearerToken,
-    this.cancel,
+    this.callOptions,
   });
 
   final String field;
@@ -23,7 +48,9 @@ class TkwfRequest {
   final String? selection;
   final String? sessionKey;
   final String? bearerToken;
-  final TkwfCancelToken? cancel;
+
+  /// v4.10.173: single source of per-call options (no separate `cancel` field).
+  final TkwfCallOptions? callOptions;
 
   TkwfRequest withAuth({String? sessionKey, String? bearerToken}) {
     return TkwfRequest(
@@ -34,7 +61,7 @@ class TkwfRequest {
       selection: selection,
       sessionKey: sessionKey ?? this.sessionKey,
       bearerToken: bearerToken ?? this.bearerToken,
-      cancel: cancel,
+      callOptions: callOptions,
     );
   }
 }

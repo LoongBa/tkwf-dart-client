@@ -691,7 +691,7 @@ void main() {
         transport.execute(TkwfRequest(
           field: 'me',
           kind: TkwfOperationKind.query,
-          cancel: token,
+          callOptions: TkwfCallOptions(cancelToken: token),
         )),
         throwsA(isA<DomainClientError>()
             .having((e) => e.code, 'code', TkwfErrorCodes.cancelled)),
@@ -710,7 +710,7 @@ void main() {
         transport.execute(TkwfRequest(
           field: 'me',
           kind: TkwfOperationKind.query,
-          cancel: preCancelled,
+          callOptions: TkwfCallOptions(cancelToken: preCancelled),
         )),
         throwsA(isA<DomainClientError>()
             .having((e) => e.code, 'code', TkwfErrorCodes.cancelled)
@@ -724,7 +724,7 @@ void main() {
       final future = hanging.execute(TkwfRequest(
         field: 'me',
         kind: TkwfOperationKind.query,
-        cancel: token,
+        callOptions: TkwfCallOptions(cancelToken: token),
       ));
       token.cancel();
       await expectLater(
@@ -892,7 +892,7 @@ void main() {
       final future = transport.execute(TkwfRequest(
         field: 'me',
         kind: TkwfOperationKind.query,
-        cancel: token,
+        callOptions: TkwfCallOptions(cancelToken: token),
       ));
       await Future<void>.delayed(const Duration(milliseconds: 20));
       token.cancel();

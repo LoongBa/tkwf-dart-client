@@ -22,7 +22,7 @@ class _PlainTransport extends TkwfTransport {
 class _EchoService extends TkwfService {
   _EchoService(super.context);
 
-  Future<String> echo({TkwfCancelToken? cancel}) {
+  Future<String> echo({TkwfCallOptions? options}) {
     return callOperation<String>(
       const TkwfOperation(
         field: 'echo',
@@ -35,7 +35,7 @@ class _EchoService extends TkwfService {
         final map = tkwfDecodeMap(data, 'echo');
         return tkwfDecodeString(map['value'], 'echo.value');
       },
-      cancel: cancel,
+      options: options,
     );
   }
 }
@@ -161,7 +161,10 @@ void main() {
       });
       final token = TkwfCancelToken()..cancel();
       await expectLater(
-        transport.executeRawGraphQL('query { x }', cancel: token),
+        transport.executeRawGraphQL(
+          'query { x }',
+          options: TkwfCallOptions(cancelToken: token),
+        ),
         throwsA(isA<DomainClientError>()
             .having((e) => e.code, 'code', TkwfErrorCodes.cancelled)),
       );
@@ -302,7 +305,7 @@ void main() {
         token.throwIfCancelled,
         throwsA(isA<DomainClientError>()
             .having((e) => e.code, 'code', TkwfErrorCodes.cancelled)
-            .having((e) => e.message, 'message', 'Request cancelled.')),
+            .having((e) => e.message, 'message', 'Request cancelled')),
       );
       await expectLater(
         token.guard(Future<String>.value('late')),
@@ -588,14 +591,20 @@ void main() {
         ..bearerToken = 'jwt_1';
       final service = _EchoService(TkwfContext(delegate));
       final cancel = TkwfCancelToken();
-      expect(await service.echo(cancel: cancel), 'echo:hi');
+      final options = TkwfCallOptions(
+        cancelToken: cancel,
+        timeoutMs: 1500,
+        idempotencyKey: 'echo-key',
+      );
+      expect(await service.echo(options: options), 'echo:hi');
       final req = transport.requests.single;
       expect(req.field, 'echo');
       expect(req.kind, TkwfOperationKind.query);
       expect(req.variables, {'text': 'hi'});
       expect(req.variableTypes, {'text': 'String!'});
       expect(req.selection, 'value');
-      expect(req.cancel, same(cancel));
+      expect(req.callOptions, same(options));
+      expect(req.callOptions?.cancelToken, same(cancel));
       expect(req.sessionKey, 'sk_1');
       expect(req.bearerToken, 'jwt_1');
     });

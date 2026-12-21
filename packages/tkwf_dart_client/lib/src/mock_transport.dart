@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'cancel.dart';
 import 'error.dart';
 import 'request.dart';
 import 'transport.dart';
@@ -25,7 +24,7 @@ class TkwfMockTransport extends TkwfTransport
 
   @override
   Future<Map<String, dynamic>> execute(TkwfRequest request) async {
-    request.cancel?.throwIfCancelled();
+    request.callOptions?.cancelToken?.throwIfCancelled();
     final result = await handler(request);
     return result;
   }
@@ -35,16 +34,16 @@ class TkwfMockTransport extends TkwfTransport
     String query, {
     String? sessionKey,
     String? bearerToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
-    cancel?.throwIfCancelled();
+    options?.cancelToken?.throwIfCancelled();
     final request = TkwfRequest(
       field: 'raw',
       kind: TkwfOperationKind.query,
       variables: {'query': query},
       sessionKey: sessionKey,
       bearerToken: bearerToken,
-      cancel: cancel,
+      callOptions: options,
     );
     final result = await handler(request);
     return result;

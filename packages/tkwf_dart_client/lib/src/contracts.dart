@@ -1,4 +1,3 @@
-import 'cancel.dart';
 import 'error.dart';
 import 'query_builder_base.dart' show QueryBuilderBase;
 import 'request.dart';
@@ -45,7 +44,7 @@ class TkwfContext {
   /// transport to expose the [TkwfRawGraphQLTransport] capability.
   Future<Map<String, dynamic>> executeRawGraphQL(
     String query, {
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     final tx = _delegate.transport;
     if (tx is! TkwfRawGraphQLTransport) {
@@ -60,7 +59,7 @@ class TkwfContext {
         query,
         sessionKey: auth.sessionKey,
         bearerToken: auth.bearerToken,
-        cancel: cancel,
+        options: options,
       );
     } catch (err) {
       await _delegate.dispatchError(err);
@@ -84,7 +83,7 @@ abstract class TkwfService {
     TkwfOperation operation, {
     Map<String, dynamic>? variables,
     required T Function(Object? data) decode,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     final body = await context.executeRequest(TkwfRequest(
       field: operation.field,
@@ -92,7 +91,7 @@ abstract class TkwfService {
       variables: variables,
       variableTypes: operation.variableTypes,
       selection: operation.selection,
-      cancel: cancel,
+      callOptions: options,
     ));
     try {
       return decodeOperationField<T>(body, operation.field, decode);

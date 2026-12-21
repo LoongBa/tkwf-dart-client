@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'base_http_transport.dart';
-import 'cancel.dart';
 import 'error.dart';
 import 'event.dart';
 import 'request.dart';
@@ -42,7 +41,7 @@ class GraphQLTransport extends BaseHttpTransport
       type: request.kind,
       variables: variables,
       variableTypes: variableTypes,
-      cancel: request.cancel,
+      callOptions: request.callOptions,
       timestamp: timestamp,
     );
 
@@ -122,19 +121,19 @@ class GraphQLTransport extends BaseHttpTransport
     String query, {
     String? sessionKey,
     String? bearerToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) {
     final headers = _authHeaders(sessionKey, bearerToken);
     final timestamp = DateTime.now().toUtc().toIso8601String();
     final ctx = RequestContext(
       field: 'raw',
       type: TkwfOperationKind.query,
-      cancel: cancel,
+      callOptions: options,
       timestamp: timestamp,
     );
     return executeHttp(
       (
-        url: options.url,
+        url: this.options.url,
         method: 'POST',
         headers: headers,
         body: jsonEncode({'query': query}),

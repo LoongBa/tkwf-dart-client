@@ -111,11 +111,11 @@ extension ActivityParticipationCountQueryBuilderApi on QueryBuilderBase<Activity
 
   QueryBuilderBase<ActivityParticipationCount> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<ActivityParticipationCount>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<ActivityParticipationCount>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<ActivityParticipationCount>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<ActivityParticipationCount>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class CategorySalesViewFields {
@@ -226,11 +226,11 @@ extension CategorySalesViewQueryBuilderApi on QueryBuilderBase<CategorySalesView
 
   QueryBuilderBase<CategorySalesView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<CategorySalesView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<CategorySalesView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<CategorySalesView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<CategorySalesView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class CouponReconLogFields {
@@ -392,11 +392,11 @@ extension CouponReconLogQueryBuilderApi on QueryBuilderBase<CouponReconLog> {
 
   QueryBuilderBase<CouponReconLog> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<CouponReconLog>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<CouponReconLog>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<CouponReconLog>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<CouponReconLog>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class CouponReconRecordFields {
@@ -539,11 +539,11 @@ extension CouponReconRecordQueryBuilderApi on QueryBuilderBase<CouponReconRecord
 
   QueryBuilderBase<CouponReconRecord> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<CouponReconRecord>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<CouponReconRecord>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<CouponReconRecord>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<CouponReconRecord>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class ImportBatchFields {
@@ -683,11 +683,11 @@ extension ImportBatchQueryBuilderApi on QueryBuilderBase<ImportBatch> {
 
   QueryBuilderBase<ImportBatch> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<ImportBatch>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<ImportBatch>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<ImportBatch>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<ImportBatch>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class MemberCountFields {
@@ -790,11 +790,11 @@ extension MemberCountQueryBuilderApi on QueryBuilderBase<MemberCount> {
 
   QueryBuilderBase<MemberCount> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<MemberCount>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<MemberCount>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<MemberCount>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<MemberCount>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class MemberNewByDateViewFields {
@@ -901,11 +901,11 @@ extension MemberNewByDateViewQueryBuilderApi on QueryBuilderBase<MemberNewByDate
 
   QueryBuilderBase<MemberNewByDateView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<MemberNewByDateView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<MemberNewByDateView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<MemberNewByDateView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<MemberNewByDateView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class MemberSourceDistViewFields {
@@ -1010,11 +1010,11 @@ extension MemberSourceDistViewQueryBuilderApi on QueryBuilderBase<MemberSourceDi
 
   QueryBuilderBase<MemberSourceDistView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<MemberSourceDistView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<MemberSourceDistView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<MemberSourceDistView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<MemberSourceDistView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class MerchantInfoFields {
@@ -1154,11 +1154,11 @@ extension MerchantInfoQueryBuilderApi on QueryBuilderBase<MerchantInfo> {
 
   QueryBuilderBase<MerchantInfo> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<MerchantInfo>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<MerchantInfo>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<MerchantInfo>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<MerchantInfo>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class MerchantUserInfoFields {
@@ -1313,11 +1313,11 @@ extension MerchantUserInfoQueryBuilderApi on QueryBuilderBase<MerchantUserInfo> 
 
   QueryBuilderBase<MerchantUserInfo> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<MerchantUserInfo>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<MerchantUserInfo>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<MerchantUserInfo>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<MerchantUserInfo>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class PaymentLogFields {
@@ -1488,11 +1488,11 @@ extension PaymentLogQueryBuilderApi on QueryBuilderBase<PaymentLog> {
 
   QueryBuilderBase<PaymentLog> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<PaymentLog>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<PaymentLog>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<PaymentLog>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<PaymentLog>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class PaymentLogDailyStatViewFields {
@@ -1611,11 +1611,11 @@ extension PaymentLogDailyStatViewQueryBuilderApi on QueryBuilderBase<PaymentLogD
 
   QueryBuilderBase<PaymentLogDailyStatView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<PaymentLogDailyStatView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<PaymentLogDailyStatView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<PaymentLogDailyStatView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<PaymentLogDailyStatView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class PaymentLogFinanceFields {
@@ -1720,11 +1720,11 @@ extension PaymentLogFinanceQueryBuilderApi on QueryBuilderBase<PaymentLogFinance
 
   QueryBuilderBase<PaymentLogFinance> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<PaymentLogFinance>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<PaymentLogFinance>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<PaymentLogFinance>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<PaymentLogFinance>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class PaymentLogStatViewFields {
@@ -1857,11 +1857,11 @@ extension PaymentLogStatViewQueryBuilderApi on QueryBuilderBase<PaymentLogStatVi
 
   QueryBuilderBase<PaymentLogStatView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<PaymentLogStatView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<PaymentLogStatView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<PaymentLogStatView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<PaymentLogStatView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class PaymentLogViewFields {
@@ -2007,11 +2007,11 @@ extension PaymentLogViewQueryBuilderApi on QueryBuilderBase<PaymentLogView> {
 
   QueryBuilderBase<PaymentLogView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<PaymentLogView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<PaymentLogView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<PaymentLogView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<PaymentLogView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class ShareInviteRankingFields {
@@ -2120,11 +2120,11 @@ extension ShareInviteRankingQueryBuilderApi on QueryBuilderBase<ShareInviteRanki
 
   QueryBuilderBase<ShareInviteRanking> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<ShareInviteRanking>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<ShareInviteRanking>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<ShareInviteRanking>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<ShareInviteRanking>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class StoreCountFields {
@@ -2227,11 +2227,11 @@ extension StoreCountQueryBuilderApi on QueryBuilderBase<StoreCount> {
 
   QueryBuilderBase<StoreCount> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<StoreCount>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<StoreCount>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<StoreCount>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<StoreCount>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }
 
 class StoreRankingViewFields {
@@ -2342,9 +2342,9 @@ extension StoreRankingViewQueryBuilderApi on QueryBuilderBase<StoreRankingView> 
 
   QueryBuilderBase<StoreRankingView> clone() => cloneBuilder();
 
-  Future<TkwfPagedResponse<StoreRankingView>> toPage([TkwfCancelToken? cancelToken]) => executePage(cancelToken);
+  Future<TkwfPagedResponse<StoreRankingView>> toPage([TkwfCallOptions? options]) => executePage(options);
 
-  Future<List<StoreRankingView>> toList([TkwfCancelToken? cancelToken]) => executeList(cancelToken);
+  Future<List<StoreRankingView>> toList([TkwfCallOptions? options]) => executeList(options);
 
-  Future<int> count([TkwfCancelToken? cancelToken]) => executeCount(cancelToken);
+  Future<int> count([TkwfCallOptions? options]) => executeCount(options);
 }

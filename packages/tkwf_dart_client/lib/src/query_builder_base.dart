@@ -1,9 +1,9 @@
 import 'dart:convert';
 
-import 'cancel.dart';
 import 'contracts.dart';
 import 'error.dart';
 import 'query_builder_types.dart';
+import 'request.dart';
 
 class _SortEntry {
   _SortEntry(this.field, this.desc);
@@ -145,8 +145,8 @@ abstract class QueryBuilderBase<TEntity> {
 
   // ── Execution ──
 
-  Future<List<TEntity>> executeList([TkwfCancelToken? cancel]) async {
-    final result = await _executeAsync(cancel);
+  Future<List<TEntity>> executeList([TkwfCallOptions? options]) async {
+    final result = await _executeAsync(options);
     if (result == null) {
       await _failInvalid(
         "QueryBuilder: GraphQL response returned null for resolver field "
@@ -173,8 +173,8 @@ abstract class QueryBuilderBase<TEntity> {
   }
 
   Future<TkwfPagedResponse<TEntity>> executePage(
-      [TkwfCancelToken? cancel]) async {
-    final raw = await _executeAsync(cancel);
+      [TkwfCallOptions? options]) async {
+    final raw = await _executeAsync(options);
     if (raw == null || raw is! Map) {
       await _failInvalid(
         "QueryBuilder: GraphQL response missing resolver field "
@@ -229,9 +229,9 @@ abstract class QueryBuilderBase<TEntity> {
     return result;
   }
 
-  Future<int> executeCount([TkwfCancelToken? cancel]) async {
+  Future<int> executeCount([TkwfCallOptions? options]) async {
     final query = await _compileWithDispatch(compileGraphQLCountMode);
-    final body = await context.executeRawGraphQL(query, cancel: cancel);
+    final body = await context.executeRawGraphQL(query, options: options);
     final data = body['data'];
     if (data is! Map || !data.containsKey(resolverField)) {
       final available = data is Map ? data.keys.join(', ') : 'none';
@@ -338,9 +338,9 @@ abstract class QueryBuilderBase<TEntity> {
     }
   }
 
-  Future<Object?> _executeAsync(TkwfCancelToken? cancel) async {
+  Future<Object?> _executeAsync([TkwfCallOptions? options]) async {
     final query = await _compileWithDispatch(compileGraphQL);
-    final body = await context.executeRawGraphQL(query, cancel: cancel);
+    final body = await context.executeRawGraphQL(query, options: options);
     final data = body['data'];
     if (data is! Map || !data.containsKey(resolverField)) {
       final available = data is Map ? data.keys.join(', ') : 'none';

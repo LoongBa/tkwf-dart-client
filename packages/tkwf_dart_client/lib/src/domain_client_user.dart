@@ -174,7 +174,7 @@ class DomainClientUser {
       sessionKey: request.sessionKey ??
           ((sessionKey != null && sessionKey.isNotEmpty) ? sessionKey : null),
       bearerToken: request.bearerToken ?? bearer,
-      cancel: request.cancel,
+      callOptions: request.callOptions,
     );
     return _context.transport.execute(effective);
   }
@@ -309,7 +309,7 @@ class DomainClientUser {
         'password': 'String!',
       },
       selection: _loginSelection,
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     final payload = await _runDecode(
       'loginByPassword',
@@ -350,7 +350,7 @@ class DomainClientUser {
       variables: {'input': input},
       variableTypes: const {'input': 'LoginContextInput!'},
       selection: _loginSelection,
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     final payload = await _runDecode(
       'loginByContext',
@@ -387,7 +387,7 @@ class DomainClientUser {
       variables: {'userName': userName},
       variableTypes: const {'userName': 'String!'},
       selection: 'challengeToken salt iterations',
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     final challenge = await _runDecode(
       'requestChallenge',
@@ -445,7 +445,7 @@ class DomainClientUser {
       },
       variableTypes: const {'input': 'RegisterSecureInput!'},
       selection: 'success message',
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     return _runDecode(
       'registerSecure',
@@ -614,7 +614,8 @@ class DomainClientUser {
           variables: {'broadcast': broadcast},
           variableTypes: const {'broadcast': 'Boolean!'},
           selection: 'success',
-          cancel: cancel,
+          callOptions:
+              cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
         ));
       } catch (_) {
         // Best-effort: local state is cleared regardless.
@@ -631,7 +632,8 @@ class DomainClientUser {
         field: 'ping',
         kind: TkwfOperationKind.mutation,
         selection: 'success isAuthenticated userName sessionKey',
-        cancel: cancel,
+        callOptions:
+            cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
       ));
       return decodeOperationField<TkwfPingResult>(
         body,
@@ -697,7 +699,7 @@ class DomainClientUser {
       variables: variables,
       variableTypes: variableTypes,
       selection: selection,
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     return _runDecode(
       'queryRaw("$field")',
@@ -725,7 +727,7 @@ class DomainClientUser {
       variables: variables,
       variableTypes: variableTypes,
       selection: selection,
-      cancel: cancel,
+      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
     ));
     return _runDecode(
       'mutate("$field")',

@@ -267,7 +267,7 @@ const Set<String> _serviceMemberReserved = {
 const Set<String> _argumentReserved = {
   ...dartReservedWords,
   'cancel',
-  'cancelToken',
+  'options',
   'hashCode',
   'runtimeType',
   'toString',
