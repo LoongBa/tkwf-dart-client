@@ -37,6 +37,20 @@ Map<String, dynamic> _errorSnapshot(DomainClientError error) {
   return snapshot;
 }
 
+Map<String, dynamic> _eventSnapshot(RpcEventData event) {
+  final snapshot = <String, dynamic>{
+    'name': event.name,
+    'type': event.type,
+    'data': event.data,
+    'timestamp': event.timestamp,
+  };
+  if (event.triggeredBy != null) snapshot['triggeredBy'] = event.triggeredBy;
+  if (event.correlationId != null) {
+    snapshot['correlationId'] = event.correlationId;
+  }
+  return snapshot;
+}
+
 class _FixtureEntity {
   _FixtureEntity(this.id, this.userName);
   final int id;
@@ -104,6 +118,12 @@ Map<String, dynamic> _filterForStep(Map<String, dynamic> step) {
 void main() {
   final vectors = _loadVectors();
 
+  group('cross-sdk fixture: version', () {
+    test('fixtureVersion is 2', () {
+      expect(vectors['fixtureVersion'], 2);
+    });
+  });
+
   group('cross-sdk fixture: errorMappings', () {
     for (final raw in vectors['errorMappings'] as List<dynamic>) {
       final vector = raw as Map<String, dynamic>;
@@ -114,6 +134,93 @@ void main() {
         expect(
           toErrorCode(status, graphqlErrors: errors, responseBody: body),
           vector['expected'] as String,
+        );
+      });
+    }
+  });
+
+  group('cross-sdk fixture: events', () {
+    final events = vectors['events'] as Map<String, dynamic>;
+    for (final raw in events['parseCases'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () {
+        final parsed = parseRpcEventEnvelope(vector['raw']);
+        expect(parsed.map(_eventSnapshot).toList(), vector['expected']);
+      });
+    }
+    for (final raw in events['busCases'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () {
+        final parsed = parseRpcEventEnvelope(<String, dynamic>{
+          'events': vector['events'],
+        });
+        final bus = TkwfEventBus();
+        var throwingCalls = 0;
+        var recordingCalls = 0;
+        final unsubscribeThrowing = bus.on(vector['eventName'] as String, (_) {
+          throwingCalls++;
+          throw StateError('expected handler failure');
+        });
+        final unsubscribeRecording = bus.on(vector['eventName'] as String, (_) {
+          recordingCalls++;
+        });
+        for (final event in parsed) {
+          bus.emit(event);
+        }
+        expect(
+          <String, int>{
+            'throwingCalls': throwingCalls,
+            'recordingCalls': recordingCalls,
+          },
+          <String, int>{
+            'throwingCalls': vector['expectedThrowingCalls'] as int,
+            'recordingCalls': vector['expectedRecordingCalls'] as int,
+          },
+        );
+        unsubscribeThrowing();
+        unsubscribeRecording();
+        for (final event in parsed) {
+          bus.emit(event);
+        }
+        expect(
+          <String, int>{
+            'throwingCalls': throwingCalls,
+            'recordingCalls': recordingCalls,
+          },
+          <String, int>{
+            'throwingCalls': vector['expectedThrowingCalls'] as int,
+            'recordingCalls': vector['expectedRecordingCalls'] as int,
+          },
+        );
+      });
+    }
+  });
+
+  group('cross-sdk fixture: retry', () {
+    for (final raw in vectors['retry'] as List<dynamic>) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () {
+        final error = DomainClientError(
+          'fixture',
+          vector['code'] as String,
+        );
+        final kind = vector['kind'] == 'mutation'
+            ? TkwfOperationKind.mutation
+            : TkwfOperationKind.query;
+        final variables = vector['variables'] as Map<String, dynamic>?;
+        final ctx = RequestContext(
+          field: 'fixture',
+          type: kind,
+          variables: variables,
+          timestamp: '',
+        );
+        expect(
+          BaseHttpTransport.isOperationRetryable(
+            error,
+            ctx,
+            vector['retryMutations'] as bool,
+          ),
+          vector['expected'] as bool,
         );
       });
     }

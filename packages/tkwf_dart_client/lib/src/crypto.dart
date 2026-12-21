@@ -131,13 +131,24 @@ String _randomSaltImpl() {
 }
 
 /// 43-char PKCE `code_verifier` (unreserved charset `A-Za-z0-9-._~`).
-String _randomCodeVerifierImpl() {
+///
+/// Rejection sampling: discard bytes >= 198 (256 - 256 % 66) so each
+/// unreserved character is equally likely (no modulo bias).
+String _randomCodeVerifierImpl() => codeVerifierFromRandom(Random.secure());
+
+/// Internal deterministic helper (not exported by the public barrel) used by
+/// the rejection-sampling test with an injected [Random].
+String codeVerifierFromRandom(Random rng) {
   const unreserved =
       'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~';
-  final rng = Random.secure();
+  const alphabetSize = unreserved.length;
+  const unbiasedLimit = 256 - (256 % alphabetSize); // 198
   final out = StringBuffer();
-  for (var i = 0; i < 43; i++) {
-    out.write(unreserved[rng.nextInt(256) % unreserved.length]);
+  while (out.length < 43) {
+    final b = rng.nextInt(256);
+    if (b < unbiasedLimit) {
+      out.write(unreserved[b % alphabetSize]);
+    }
   }
   return out.toString();
 }

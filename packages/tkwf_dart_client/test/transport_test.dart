@@ -954,11 +954,18 @@ void main() {
       );
       final serverError = DomainClientError('x', TkwfErrorCodes.serverError);
       final rateLimited = DomainClientError('x', TkwfErrorCodes.rateLimited);
+      final timedOut = DomainClientError('x', TkwfErrorCodes.timeout);
       expect(
           BaseHttpTransport.isOperationRetryable(serverError, queryCtx, false),
           isTrue);
       expect(
           BaseHttpTransport.isOperationRetryable(rateLimited, queryCtx, false),
+          isFalse);
+      // v4.10.172: unified exclusion set (including TIMEOUT).
+      expect(BaseHttpTransport.isOperationRetryable(timedOut, queryCtx, false),
+          isFalse);
+      expect(
+          BaseHttpTransport.isOperationRetryable(timedOut, mutationCtx, true),
           isFalse);
       // N-2: non-transient client errors never retry even when retryOn lists them.
       final invalidArgument =

@@ -395,8 +395,10 @@ abstract class BaseHttpTransport extends TkwfTransport {
     }
   }
 
-  /// 429 never retries; queries retry per `retryOn`; mutations only when
-  /// enabled and the request carries an idempotency key.
+  /// Unified exclusion set (v4.10.172) takes precedence over explicit `retryOn`:
+  /// RATE_LIMITED / INVALID_ARGUMENT / CANCELLED / TIMEOUT never auto-retry;
+  /// queries retry per `retryOn`; mutations only when enabled and the request
+  /// carries a non-empty idempotency key.
   static bool isOperationRetryable(
     DomainClientError err,
     RequestContext ctx,
@@ -404,7 +406,8 @@ abstract class BaseHttpTransport extends TkwfTransport {
   ) {
     if (err.code == TkwfErrorCodes.rateLimited ||
         err.code == TkwfErrorCodes.invalidArgument ||
-        err.code == TkwfErrorCodes.cancelled) {
+        err.code == TkwfErrorCodes.cancelled ||
+        err.code == TkwfErrorCodes.timeout) {
       return false;
     }
     if (ctx.type == TkwfOperationKind.query) return true;

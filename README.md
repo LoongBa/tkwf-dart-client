@@ -5,7 +5,8 @@ Not published to pub.dev in the internal phase; consumers use a git or path depe
 
 > **Related repositories / docs**:
 > - TS client + shared contract IR extractor/TS emitter: [`LoongBa/tkwf-tsclient`](https://github.com/LoongBa/tkwf-tsclient)
-> - ArkTS/HarmonyOS client SDK [`LoongBa/tkwf-arkts-client`](https://github.com/LoongBa/tkwf-arkts-client) (v4.10.170, independent public repo) shares the same `contract.ir.json` and `cross-sdk-vectors.json`; design/usage docs are `docs/D07E-RPC-ArkTS客户端SDK架构-设计方案.md` (v0.6) and `docs/G07G-RPC-远程过程调用-ArkTS客户端-使用指南.md` in the framework docs.
+> - ArkTS/HarmonyOS client SDK [`LoongBa/tkwf-arkts-client`](https://github.com/LoongBa/tkwf-arkts-client) (v4.10.170, independent public repo) shares the same `contract.ir.json` and `cross-sdk-vectors.json`; design/usage docs are `docs/D07E-RPC-ArkTS客户端SDK架构-设计方案.md` (v0.7) and `docs/G07G-RPC-远程过程调用-ArkTS客户端-使用指南.md` in the framework docs.
+> - v4.10.172: Dart package `tkwf_dart_client` 0.2.0 — `cross-sdk-vectors.json` `fixtureVersion: 2` (events/retry vectors), unified retry exclusions `RATE_LIMITED/INVALID_ARGUMENT/CANCELLED/TIMEOUT` (take precedence over explicit `retryOn`), PKCE rejection sampling, `TkwfContractErrorCodes` generated in `registry.g.dart` for consumer `tkwf-codegen.json.errorCodes` (absent when empty); `TkwfContracts.clientErrorCodes` semantics unchanged.
 > - v4.10.170 (ArkTS formalization) added additive optional IR fields (omitted when absent) and required **no Dart code or fixture changes**; the DMP-Lite IR snapshot and `cross-sdk-vectors.json` remain byte-identical/compatible.
 
 ## Packages
@@ -64,6 +65,16 @@ package (the codegen contract tests include a path-dependency consumer package).
 
 `--check` compares the rendered output byte-for-byte (including CRLF drift) and fails
 on missing, drifted, or unexpected `.g.dart` / `contract-manifest.json` files.
+
+Consumer open business error codes (`tkwf-codegen.json.errorCodes`, SCREAMING_SNAKE,
+max 128, unique, not colliding with framework/client canonical codes) are validated by
+`tkwf-contract extract` and rendered (only when non-empty) into `registry.g.dart` as
+`TkwfContractErrorCodes` (`static const` lowerCamel fields + `all`, sorted by code ASCII;
+collision/reserved/`all`/`serverCodeMap`/Dart `Object` members (`hashCode`, `runtimeType`,
+`toString`, `noSuchMethod`)/top-level conflicts fail-loud). Without declarations the 8-file
+output is byte-identical to before. Retry exclusions are unified to
+`RATE_LIMITED/INVALID_ARGUMENT/CANCELLED/TIMEOUT` (checked before `retryOn`), and
+`randomCodeVerifier()` uses rejection sampling (`unbiasedLimit = 198`).
 
 ## Local verification
 

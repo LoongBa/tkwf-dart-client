@@ -1,7 +1,30 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:test/test.dart';
 import 'package:tkwf_dart_client/tkwf_dart_client.dart';
+import 'package:tkwf_dart_client/src/crypto.dart' as crypto_internal;
+
+class _SequenceRandom implements Random {
+  _SequenceRandom(this.values);
+  final List<int> values;
+  var index = 0;
+
+  @override
+  int nextInt(int max) {
+    final value = values[index++];
+    if (value < 0 || value >= max) {
+      throw StateError('sequence value $value out of range for nextInt($max)');
+    }
+    return value;
+  }
+
+  @override
+  double nextDouble() => throw UnimplementedError();
+
+  @override
+  bool nextBool() => throw UnimplementedError();
+}
 
 void main() {
   group('AuthCrypto PBKDF2-HMAC-SHA256 vectors', () {
@@ -104,6 +127,26 @@ void main() {
       expect(second, matches(pattern));
       expect(first, isNot(second));
       expect(randomCodeVerifier(), hasLength(43));
+    });
+
+    test('randomCodeVerifier uses rejection sampling (discards bytes >= 198)',
+        () {
+      // 198/199/255 are rejected (>= 198); 0 -> 'A', 1 -> 'B', 2 -> 'C'.
+      final supplied = <int>[
+        198,
+        199,
+        255,
+        0,
+        1,
+        2,
+        ...List<int>.filled(40, 2)
+      ];
+      final rng = _SequenceRandom(supplied);
+      final verifier = crypto_internal.codeVerifierFromRandom(rng);
+      expect(verifier, hasLength(43));
+      expect(verifier.startsWith('ABC'), isTrue);
+      expect(verifier.substring(3), 'C' * 40);
+      expect(rng.index, supplied.length);
     });
   });
 }

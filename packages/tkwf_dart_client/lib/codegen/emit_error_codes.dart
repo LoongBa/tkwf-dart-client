@@ -37,7 +37,11 @@ String _requireString(Object? value, String context) {
   return value;
 }
 
-const Set<String> _classMemberReserved = {
+/// Members that cannot be emitted as static constants of error-code classes
+/// (`TkwfServerErrorCodes` / `TkwfContractErrorCodes`): fixed generated members
+/// plus Dart `Object` instance members (`hashCode`/`runtimeType`/`toString`/
+/// `noSuchMethod`), which would make generated classes fail `dart analyze`.
+const Set<String> errorCodeClassMemberReserved = {
   'all',
   'serverCodeMap',
   'hashCode',
@@ -104,7 +108,11 @@ String renderServerErrorCodes(String sourceText) {
     final clientOnly = clientOnlyRaw == true;
     final constantName = escapeIdentifier(
       lowerFirst(name),
-      {...dartReservedWords, ...dartCoreTypeNames, ..._classMemberReserved},
+      {
+        ...dartReservedWords,
+        ...dartCoreTypeNames,
+        ...errorCodeClassMemberReserved
+      },
     );
     final camelBase = lowerFirst(name);
     // Renaming caused by a reserved word is a hard contract error: error-code

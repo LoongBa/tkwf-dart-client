@@ -1454,6 +1454,115 @@ void main() {
         '重复错误码',
       );
     });
+
+    test(
+        'TkwfContractErrorCodes rendered only for category consumer codes, ASCII sorted, fail-loud on collisions',
+        () async {
+      Map<String, Object?> withConsumerCodes(List<String> codes) {
+        final data = raw();
+        data['errorCodes'] = <Map<String, Object?>>[
+          for (final code in codes)
+            <String, Object?>{
+              'name': code,
+              'code': code,
+              'category': 'consumer',
+              'description': 'open business code',
+              'defaultHandling': 'showMessage',
+              'clientOnly': false,
+            },
+        ];
+        return data;
+      }
+
+      final rendered =
+          renderDartContract(parseContractIr(withConsumerCodes(<String>[
+        'ROLE_DENIED',
+        'ACCOUNT_FROZEN',
+      ])));
+      final registry = rendered['registry.g.dart']!;
+      expect(
+        registry,
+        contains(
+          'class TkwfContractErrorCodes {\n'
+          '  TkwfContractErrorCodes._();\n'
+          "  static const String accountFrozen = 'ACCOUNT_FROZEN';\n"
+          "  static const String roleDenied = 'ROLE_DENIED';\n"
+          '  static const List<String> all = <String>[\n'
+          '    accountFrozen,\n'
+          '    roleDenied,\n'
+          '  ];\n'
+          '}',
+        ),
+      );
+
+      final reversed =
+          renderDartContract(parseContractIr(withConsumerCodes(<String>[
+        'ACCOUNT_FROZEN',
+        'ROLE_DENIED',
+      ])));
+      expect(reversed['registry.g.dart'], registry);
+
+      final withoutCodes =
+          renderDartContract(parseContractIr(raw()..remove('errorCodes')));
+      expect(
+        withoutCodes['registry.g.dart'],
+        isNot(contains('TkwfContractErrorCodes')),
+      );
+
+      final bads = <List<String>, String>{
+        <String>['ROLE-DENIED']: 'SCREAMING_SNAKE_CASE',
+        <String>['ROLE_DENIED', 'ROLE_DENIED']: '重复',
+        <String>['A1', 'A_1']: '派生成员名冲突',
+        <String>['CLASS']: '保留字或固定成员',
+        <String>['ALL']: '保留字或固定成员',
+        <String>['TO_STRING']: '保留字或固定成员',
+        <String>['HASH_CODE']: '保留字或固定成员',
+        <String>['RUNTIME_TYPE']: '保留字或固定成员',
+        <String>['NO_SUCH_METHOD']: '保留字或固定成员',
+        <String>['SERVER_CODE_MAP']: '保留字或固定成员',
+      };
+      for (final entry in bads.entries) {
+        _expectIrFailure(
+          () =>
+              renderDartContract(parseContractIr(withConsumerCodes(entry.key))),
+          entry.value,
+        );
+      }
+
+      final topCollision = withConsumerCodes(<String>['ROLE_DENIED']);
+      (topCollision['types'] as List<Object?>).add(<String, Object?>{
+        'name': 'TkwfContractErrorCodes',
+        'kind': 'object',
+        'fields': <Map<String, Object?>>[
+          <String, Object?>{
+            'name': 'id',
+            'gqlType': 'String',
+            'isNonNull': true,
+            'isList': false,
+            'isScalar': false,
+          },
+        ],
+      });
+      _expectIrFailure(
+        () => renderDartContract(parseContractIr(topCollision)),
+        'TkwfContractErrorCodes',
+      );
+
+      // Real Dart analysis of the rendered consumer-codes contract.
+      final packageRoot = findPackageRoot();
+      final dir = Directory(
+        '${packageRoot.path}${Platform.pathSeparator}lib'
+        '${Platform.pathSeparator}__tmp_codegen_consumer_codes_'
+        '${pid}_${DateTime.now().microsecondsSinceEpoch}',
+      );
+      try {
+        _writeRendered(dir, rendered);
+        final result = await _analyze(dir);
+        expect(result.exitCode, 0, reason: _cliOutput(result));
+      } finally {
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      }
+    }, timeout: const Timeout(Duration(minutes: 2)));
   });
 
   group('codegen CLI contract', () {

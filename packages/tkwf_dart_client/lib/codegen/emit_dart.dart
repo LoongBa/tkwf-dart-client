@@ -9,7 +9,8 @@ import 'dart:collection';
 import 'dart:convert';
 
 import '../src/error.dart';
-import 'emit_error_codes.dart' show codegenGenerator, codegenVersion;
+import 'emit_error_codes.dart'
+    show codegenGenerator, codegenVersion, errorCodeClassMemberReserved;
 import 'ir.dart';
 import 'naming.dart';
 
@@ -1155,26 +1156,117 @@ String _renderRegistry(_EmitPlan plan) {
     }
     lines.add('  },');
   }
-  final extraErrorCodes = <String>[];
-  for (final code in ir.errorCodes) {
-    if (!TkwfErrorCodes.all.contains(code.code) &&
-        !extraErrorCodes.contains(code.code)) {
-      extraErrorCodes.add(code.code);
-    }
-  }
-  if (extraErrorCodes.isEmpty) {
+  final sortedExtraErrorCodes = ir.errorCodes
+      .map((code) => code.code)
+      .where((code) => !TkwfErrorCodes.all.contains(code))
+      .toSet()
+      .toList()
+    ..sort(_compareText);
+  if (sortedExtraErrorCodes.isEmpty) {
     lines.add('  clientErrorCodes: TkwfErrorCodes.all,');
   } else {
     lines.add('  clientErrorCodes: const <String>[');
     lines.add('    ...TkwfErrorCodes.all,');
-    for (final code in extraErrorCodes) {
+    for (final code in sortedExtraErrorCodes) {
       lines.add('    ${dartStringLiteral(code)},');
     }
     lines.add('  ],');
   }
   lines.add(');');
+  final consumerErrorCodes = _collectConsumerErrorCodes(plan);
+  if (consumerErrorCodes.isNotEmpty) {
+    lines.add('');
+    lines.add(
+      '/// Consumer-declared open business error codes (from config.errorCodes).',
+    );
+    lines.add('class TkwfContractErrorCodes {');
+    lines.add('  TkwfContractErrorCodes._();');
+    for (final entry in consumerErrorCodes) {
+      lines.add(
+        '  static const String ${entry.name} = ${dartStringLiteral(entry.code)};',
+      );
+    }
+    lines.add('  static const List<String> all = <String>[');
+    for (final entry in consumerErrorCodes) {
+      lines.add('    ${entry.name},');
+    }
+    lines.add('  ];');
+    lines.add('}');
+  }
   lines.add('');
   return lines.join('\n');
+}
+
+final RegExp _consumerErrorCodePattern =
+    RegExp(r'^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$');
+
+class _ConsumerErrorCodeEntry {
+  const _ConsumerErrorCodeEntry(this.name, this.code);
+  final String name;
+  final String code;
+}
+
+String _consumerLowerCamelName(String code) {
+  final parts = code.split('_').map((part) => part.toLowerCase()).toList();
+  if (parts.isEmpty) return '';
+  final buffer = StringBuffer(parts.first);
+  for (final part in parts.skip(1)) {
+    buffer.write(part[0].toUpperCase() + part.substring(1));
+  }
+  return buffer.toString();
+}
+
+List<_ConsumerErrorCodeEntry> _collectConsumerErrorCodes(_EmitPlan plan) {
+  final raw = plan.ir.errorCodes
+      .where((entry) => entry.category == 'consumer')
+      .toList();
+  if (raw.isEmpty) return const [];
+  final topLevel = <String>{
+    ...plan._claimedNames,
+    'TkwfContracts',
+    'tkwfContracts',
+    'TkwfOperations',
+    'TkwfServerErrorCodes',
+  };
+  if (topLevel.contains('TkwfContractErrorCodes')) {
+    throw IrFormatError(
+      '生成顶层符号与开放错误码常量类名 TkwfContractErrorCodes 冲突（config.errorCodes）',
+    );
+  }
+  raw.sort((a, b) => _compareText(a.code, b.code));
+  final reserved = <String>{
+    ...dartReservedWords,
+    ...errorCodeClassMemberReserved,
+  };
+  final seenCodes = <String>{};
+  final seenNames = <String, String>{};
+  final out = <_ConsumerErrorCodeEntry>[];
+  for (final entry in raw) {
+    final code = entry.code;
+    if (code.length > 128 || !_consumerErrorCodePattern.hasMatch(code)) {
+      throw IrFormatError(
+        'IR 开放错误码 "$code" 非法（须 SCREAMING_SNAKE_CASE 且长度 ≤128）',
+      );
+    }
+    if (!seenCodes.add(code)) {
+      throw IrFormatError('IR 开放错误码重复 "$code"');
+    }
+    final name = _consumerLowerCamelName(code);
+    if (reserved.contains(name)) {
+      throw IrFormatError(
+        '开放错误码 "$code" 派生成员名 "$name" 命中保留字或固定成员（all/serverCodeMap/Object 内置成员）',
+      );
+    }
+    final previous = seenNames[name];
+    if (previous != null) {
+      throw IrFormatError(
+        '开放错误码 "$previous" 与 "$code" 派生成员名冲突（$name）',
+      );
+    }
+    seenNames[name] = code;
+    out.add(_ConsumerErrorCodeEntry(name, code));
+  }
+  return out;
 }
 
 String _renderBarrel(_EmitPlan plan) {
