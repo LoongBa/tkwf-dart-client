@@ -50,8 +50,13 @@ void main() {
     await tester.tap(find.byKey(const Key('nav-errors')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('error-429')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('error-countdown')), findsOneWidget);
+    // Do NOT pumpAndSettle here: the periodic countdown timer would be
+    // fast-forwarded to completion before we can assert its ticks.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 10));
+    expect(find.text('retry in 2 s'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('retry in 1 s'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('page-home')));
     await tester.pumpAndSettle();
