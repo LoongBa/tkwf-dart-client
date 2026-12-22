@@ -1,0 +1,27 @@
+name: sdk_lab
+description: >-
+  Offline scenario lab for tkwf_dart_client / tkwf_dart_flutter: mock and wire
+  transports, generated contract types, error presentation and lifecycle tests.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  crypto: ^3.0.6
+  flutter:
+    sdk: flutter
+  go_router: ^18.2.1
+  http: ^1.2.2
+  material_ui: ^1.14.0
+  tkwf_dart_client:
+    path: ../../packages/tkwf_dart_client
+  tkwf_dart_flutter:
+    path: ../../packages/tkwf_dart_flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.1.1

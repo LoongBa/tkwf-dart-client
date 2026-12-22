@@ -1,0 +1,152 @@
+type Query {
+  ping: Boolean!
+  paymentLog(
+    first: Int
+    after: String
+    where: PaymentLogFilterInput
+    order: [PaymentLogSortInput!]
+  ): PaymentLogConnection
+  paymentLogDetail(id: Long!): PaymentLog
+  channelConfig(
+    first: Int
+    after: String
+    where: ChannelConfigFilterInput
+  ): ChannelConfigConnection
+}
+
+type Mutation {
+  loginByPassword(userName: String!, password: String!): LoginPayload!
+  updatePaymentRemark(id: Long!, remark: String!): PaymentLog!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type LoginPayload {
+  success: Boolean!
+  userName: String
+  displayName: String
+  sessionKey: String
+}
+
+type PaymentLog {
+  id: Long!
+  amount: Decimal!
+  paymentTime: DateTime!
+  status: PaymentLogStatus!
+  remark: String
+  tags: [String!]
+}
+
+enum PaymentLogStatus {
+  PENDING
+  PAID
+}
+
+enum SortEnumType {
+  ASC
+  DESC
+}
+
+type PaymentLogConnection {
+  totalCount: Int!
+  nodes: [PaymentLog!]!
+  pageInfo: PageInfo!
+}
+
+type ChannelConfig {
+  id: Long!
+  labels: [String]
+  tags: [String!]!
+  notes: [String!]
+  regions: [String]!
+  enabled: Boolean!
+}
+
+type ChannelConfigConnection {
+  totalCount: Int!
+  nodes: [ChannelConfig!]!
+  pageInfo: PageInfo!
+}
+
+input PaymentLogFilterInput {
+  and: [PaymentLogFilterInput!]
+  or: [PaymentLogFilterInput!]
+  id: LongOperationFilterInput
+  amount: DecimalOperationFilterInput
+  paymentTime: DateTimeOperationFilterInput
+  status: PaymentLogStatusOperationFilterInput
+  remark: StringOperationFilterInput
+}
+
+input PaymentLogSortInput {
+  id: SortEnumType
+  amount: SortEnumType
+  paymentTime: SortEnumType
+}
+
+input ChannelConfigFilterInput {
+  and: [ChannelConfigFilterInput!]
+  or: [ChannelConfigFilterInput!]
+  id: LongOperationFilterInput
+  enabled: BooleanOperationFilterInput
+}
+
+input LongOperationFilterInput {
+  eq: Long
+  neq: Long
+  gt: Long
+  gte: Long
+  lt: Long
+  lte: Long
+  in: [Long!]
+  nin: [Long!]
+}
+
+input DecimalOperationFilterInput {
+  eq: Decimal
+  neq: Decimal
+  gt: Decimal
+  gte: Decimal
+  lt: Decimal
+  lte: Decimal
+  in: [Decimal!]
+  nin: [Decimal!]
+}
+
+input DateTimeOperationFilterInput {
+  eq: DateTime
+  neq: DateTime
+  gt: DateTime
+  gte: DateTime
+  lt: DateTime
+  lte: DateTime
+}
+
+input PaymentLogStatusOperationFilterInput {
+  eq: PaymentLogStatus
+  neq: PaymentLogStatus
+  in: [PaymentLogStatus!]
+  nin: [PaymentLogStatus!]
+}
+
+input StringOperationFilterInput {
+  eq: String
+  neq: String
+  contains: String
+  startsWith: String
+  endsWith: String
+  in: [String!]
+  nin: [String!]
+}
+
+input BooleanOperationFilterInput {
+  eq: Boolean
+  neq: Boolean
+}
+
+scalar Long
+scalar Decimal
+scalar DateTime

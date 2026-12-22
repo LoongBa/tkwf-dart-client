@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "sourceHash": "sha256:sdk-lab",
+  "domain": "merchant",
+  "controllers": [
+    {
+      "name": "SystemController",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "methods": [
+        {
+          "name": "Ping",
+          "graphqlField": "ping",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Query",
+          "restMethod": "GET",
+          "restRoute": "/ping",
+          "parameterBindings": []
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogQueryController",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "methods": [
+        {
+          "name": "PaymentLog",
+          "graphqlField": "paymentLog",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Query",
+          "restMethod": "",
+          "restRoute": "",
+          "parameterBindings": []
+        },
+        {
+          "name": "PaymentLogDetail",
+          "graphqlField": "paymentLogDetail",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Query",
+          "restMethod": "GET",
+          "restRoute": "/payment-logs/{id}",
+          "parameterBindings": [
+            {
+              "name": "id",
+              "source": "Route",
+              "wireName": "id",
+              "isBodyWrapper": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ChannelConfigController",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "methods": [
+        {
+          "name": "ChannelConfig",
+          "graphqlField": "channelConfig",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Query",
+          "restMethod": "",
+          "restRoute": "",
+          "parameterBindings": []
+        }
+      ]
+    },
+    {
+      "name": "AuthController",
+      "moduleKey": "AuthCenter",
+      "moduleDefaultPrefix": "auth",
+      "methods": [
+        {
+          "name": "LoginByPassword",
+          "graphqlField": "loginByPassword",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Mutation",
+          "restMethod": "",
+          "restRoute": "",
+          "parameterBindings": []
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogManageController",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "methods": [
+        {
+          "name": "UpdatePaymentRemark",
+          "graphqlField": "updatePaymentRemark",
+          "isExposed": true,
+          "exposeGraphQL": true,
+          "apiType": "Mutation",
+          "restMethod": "",
+          "restRoute": "",
+          "parameterBindings": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1016 @@
+{
+  "irSchemaVersion": 1,
+  "schemaVersion": 1,
+  "contractHash": "sha256:d6ac02997acfeac5fb7934426579ade9845f1581abc2511f1b5547e1e24a6ec7",
+  "schemaHash": "sha256:3df9b30303c3990a7be296295d553430fee96880abd2a1e3c2be976745436827",
+  "domain": "merchant",
+  "scalarWires": {
+    "String": "string",
+    "ID": "string",
+    "UUID": "string",
+    "Url": "string",
+    "URL": "string",
+    "Int": "number",
+    "Float": "number",
+    "Byte": "number",
+    "Short": "number",
+    "Long": "bigint",
+    "Decimal": "decimal",
+    "DateTime": "date-time",
+    "LocalDate": "date",
+    "Boolean": "boolean",
+    "Any": "any",
+    "JSON": "any"
+  },
+  "doc": {
+    "domainName": "SDK Lab Merchant",
+    "ignoredFields": [
+      "isFromPersistentSource"
+    ],
+    "pageMapping": {
+      "/payment-logs": [
+        "paymentLog",
+        "paymentLogDetail"
+      ]
+    },
+    "descriptions": {
+      "paymentLog": "Cursor-paged payment log list.",
+      "ping": "Health check."
+    }
+  },
+  "operations": [
+    {
+      "field": "ping",
+      "kind": "query",
+      "service": "System",
+      "controller": "SystemController",
+      "args": [],
+      "returnType": "Boolean",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "variableTypes": {},
+      "rest": {
+        "method": "GET",
+        "route": "/ping",
+        "moduleKey": "",
+        "moduleDefaultPrefix": "",
+        "exposed": true,
+        "bindings": []
+      }
+    },
+    {
+      "field": "paymentLog",
+      "kind": "query",
+      "service": "PaymentLogQuery",
+      "controller": "PaymentLogQueryController",
+      "args": [
+        {
+          "name": "first",
+          "gqlType": "Int",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "Int"
+        },
+        {
+          "name": "after",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "String"
+        },
+        {
+          "name": "where",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "PaymentLogFilterInput"
+        },
+        {
+          "name": "order",
+          "gqlType": "PaymentLogSortInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "variableType": "[PaymentLogSortInput!]"
+        }
+      ],
+      "returnType": "PaymentLogConnection",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "selection": "totalCount nodes { id amount paymentTime status remark tags } pageInfo { endCursor hasNextPage }",
+      "variableTypes": {
+        "first": "Int",
+        "after": "String",
+        "where": "PaymentLogFilterInput",
+        "order": "[PaymentLogSortInput!]"
+      }
+    },
+    {
+      "field": "paymentLogDetail",
+      "kind": "query",
+      "service": "PaymentLogQuery",
+      "controller": "PaymentLogQueryController",
+      "args": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "Long!"
+        }
+      ],
+      "returnType": "PaymentLog",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "selection": "id amount paymentTime status remark tags",
+      "variableTypes": {
+        "id": "Long!"
+      },
+      "rest": {
+        "method": "GET",
+        "route": "/payment-logs/{id}",
+        "moduleKey": "",
+        "moduleDefaultPrefix": "",
+        "exposed": true,
+        "bindings": [
+          {
+            "name": "id",
+            "source": "Route",
+            "wireName": "id",
+            "isBodyWrapper": false
+          }
+        ]
+      }
+    },
+    {
+      "field": "channelConfig",
+      "kind": "query",
+      "service": "ChannelConfig",
+      "controller": "ChannelConfigController",
+      "args": [
+        {
+          "name": "first",
+          "gqlType": "Int",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "Int"
+        },
+        {
+          "name": "after",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "String"
+        },
+        {
+          "name": "where",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "ChannelConfigFilterInput"
+        }
+      ],
+      "returnType": "ChannelConfigConnection",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "selection": "totalCount nodes { id labels tags notes regions enabled } pageInfo { endCursor hasNextPage }",
+      "variableTypes": {
+        "first": "Int",
+        "after": "String",
+        "where": "ChannelConfigFilterInput"
+      }
+    },
+    {
+      "field": "loginByPassword",
+      "kind": "mutation",
+      "service": "Auth",
+      "controller": "AuthController",
+      "args": [
+        {
+          "name": "userName",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        },
+        {
+          "name": "password",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        }
+      ],
+      "returnType": "LoginPayload",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "selection": "success userName displayName sessionKey",
+      "variableTypes": {
+        "userName": "String!",
+        "password": "String!"
+      }
+    },
+    {
+      "field": "updatePaymentRemark",
+      "kind": "mutation",
+      "service": "PaymentLogManage",
+      "controller": "PaymentLogManageController",
+      "args": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "Long!"
+        },
+        {
+          "name": "remark",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        }
+      ],
+      "returnType": "PaymentLog",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "selection": "id amount paymentTime status remark tags",
+      "variableTypes": {
+        "id": "Long!",
+        "remark": "String!"
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "PageInfo",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "endCursor",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "hasNextPage",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "LoginPayload",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "success",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "userName",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "displayName",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "sessionKey",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentLog",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "amount",
+          "gqlType": "Decimal",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "paymentTime",
+          "gqlType": "DateTime",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "status",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "remark",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "tags",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "totalCount",
+          "gqlType": "Int",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "nodes",
+          "gqlType": "PaymentLog",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "pageInfo",
+          "gqlType": "PageInfo",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "ChannelConfig",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "labels",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "isScalar": true
+        },
+        {
+          "name": "tags",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        },
+        {
+          "name": "notes",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        },
+        {
+          "name": "regions",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": true,
+          "isScalar": true
+        },
+        {
+          "name": "enabled",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "ChannelConfigConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "totalCount",
+          "gqlType": "Int",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "nodes",
+          "gqlType": "ChannelConfig",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "pageInfo",
+          "gqlType": "PageInfo",
+          "isNonNull": true,
+          "isList": false,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "and",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "or",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "id",
+          "gqlType": "LongOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "amount",
+          "gqlType": "DecimalOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "paymentTime",
+          "gqlType": "DateTimeOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "status",
+          "gqlType": "PaymentLogStatusOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "remark",
+          "gqlType": "StringOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogSortInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "id",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "amount",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "paymentTime",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "ChannelConfigFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "and",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "or",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "id",
+          "gqlType": "LongOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "enabled",
+          "gqlType": "BooleanOperationFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "LongOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "neq",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gt",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gte",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lt",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lte",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "in",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        },
+        {
+          "name": "nin",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "DecimalOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "neq",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gt",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gte",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lt",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lte",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "in",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        },
+        {
+          "name": "nin",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "DateTimeOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "neq",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gt",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "gte",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lt",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "lte",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "PaymentLogStatusOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "neq",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": false
+        },
+        {
+          "name": "in",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        },
+        {
+          "name": "nin",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": false
+        }
+      ]
+    },
+    {
+      "name": "StringOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "neq",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "contains",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "startsWith",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "endsWith",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "in",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        },
+        {
+          "name": "nin",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "isScalar": true
+        }
+      ]
+    },
+    {
+      "name": "BooleanOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "name": "eq",
+          "gqlType": "Boolean",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        },
+        {
+          "name": "neq",
+          "gqlType": "Boolean",
+          "isNonNull": false,
+          "isList": false,
+          "isScalar": true
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "PaymentLogStatus",
+      "values": [
+        "PENDING",
+        "PAID"
+      ]
+    },
+    {
+      "name": "SortEnumType",
+      "values": [
+        "ASC",
+        "DESC"
+      ]
+    }
+  ],
+  "queryableEntities": [
+    {
+      "name": "ChannelConfig",
+      "resolverField": "channelConfig",
+      "defaultFields": [
+        "id",
+        "labels",
+        "tags",
+        "notes",
+        "regions",
+        "enabled"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "operatorFamily": "number"
+        },
+        {
+          "name": "labels",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        },
+        {
+          "name": "tags",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        },
+        {
+          "name": "notes",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        },
+        {
+          "name": "regions",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        },
+        {
+          "name": "enabled",
+          "gqlType": "Boolean",
+          "operatorFamily": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "PaymentLog",
+      "resolverField": "paymentLog",
+      "defaultFields": [
+        "id",
+        "amount",
+        "paymentTime",
+        "status",
+        "remark",
+        "tags"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "gqlType": "Long",
+          "operatorFamily": "number"
+        },
+        {
+          "name": "amount",
+          "gqlType": "Decimal",
+          "operatorFamily": "decimal"
+        },
+        {
+          "name": "paymentTime",
+          "gqlType": "DateTime",
+          "operatorFamily": "date"
+        },
+        {
+          "name": "status",
+          "gqlType": "PaymentLogStatus",
+          "operatorFamily": "enum"
+        },
+        {
+          "name": "remark",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        },
+        {
+          "name": "tags",
+          "gqlType": "String",
+          "operatorFamily": "string"
+        }
+      ]
+    }
+  ],
+  "errorCodes": [
+    {
+      "name": "AuthRequired",
+      "code": "AUTH_REQUIRED",
+      "category": "auth",
+      "description": "Session is missing or expired.",
+      "defaultHandling": "redirectLogin"
+    },
+    {
+      "name": "Forbidden",
+      "code": "FORBIDDEN",
+      "category": "auth",
+      "description": "The caller is not allowed to perform the operation.",
+      "defaultHandling": "deny"
+    },
+    {
+      "name": "NetworkError",
+      "code": "NETWORK_ERROR",
+      "category": "network",
+      "description": "Client-side transport failure (never a server code).",
+      "defaultHandling": "retry",
+      "clientOnly": true
+    }
+  ],
+  "manifest": {
+    "schemaVersion": 1,
+    "sourceHashes": {
+      "schema": "sha256:3df9b30303c3990a7be296295d553430fee96880abd2a1e3c2be976745436827",
+      "apiContract": "sha256:cf8df11a8cac6d7c5600f1d0f292ae00d263e7729d9bb41ca5d9851eb599e2f7",
+      "errorCodes": "sha256:9708c17ca40941f4241a68da9a02b0d836f8eb8b8ce6963bfd91ad9b291675fc",
+      "config": "sha256:44ecd8d7203af76dadacc7fdacf0ee3935ff3aba3fb79f82ae4ac1fd71eed6ff"
+    },
+    "operationCount": 6,
+    "typeCount": 15,
+    "enumCount": 2,
+    "queryableEntityCount": 2,
+    "errorCodeCount": 3,
+    "operationNames": [
+      "channelConfig",
+      "loginByPassword",
+      "paymentLog",
+      "paymentLogDetail",
+      "ping",
+      "updatePaymentRemark"
+    ]
+  }
+}

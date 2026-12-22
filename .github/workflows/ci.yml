@@ -74,3 +74,41 @@ jobs:
         run: flutter analyze --fatal-infos
       - name: Run tests
         run: flutter test
+
+  sdk-lab:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/sdk_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Verify generated contract drift
+        run: >-
+          dart run tkwf_dart_client:codegen
+          --ir fixtures/contract/contract.ir.json
+          --out lib/contract --check
+      - name: Check formatting (sources only; lib/contract is byte-gated)
+        run: >-
+          dart format --output=none --set-exit-if-changed
+          lib/main.dart lib/app.dart lib/pages lib/lab tool test
+      - name: Analyze
+        run: flutter analyze --fatal-infos
+      - name: Run lab tests (authoritative)
+        run: |
+          mkdir -p build
+          flutter test --reporter json > build/flutter-test-results.json
+      - name: Scenario smoke runner
+        run: dart run tool/scenario_runner.dart
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sdk-lab-test-results
+          path: examples/sdk_lab/build/flutter-test-results.json
+          if-no-files-found: warn

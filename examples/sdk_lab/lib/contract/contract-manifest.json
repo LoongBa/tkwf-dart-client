@@ -1,0 +1,1065 @@
+{
+  "manifestVersion": 1,
+  "generator": "tkwf_dart_codegen v0.1.0",
+  "irSchemaVersion": 1,
+  "schemaVersion": 1,
+  "schemaHash": "sha256:3df9b30303c3990a7be296295d553430fee96880abd2a1e3c2be976745436827",
+  "contractHash": "sha256:d6ac02997acfeac5fb7934426579ade9845f1581abc2511f1b5547e1e24a6ec7",
+  "domain": "merchant",
+  "operations": [
+    {
+      "field": "channelConfig",
+      "kind": "query",
+      "service": "ChannelConfig",
+      "dartService": "ChannelConfigService",
+      "dartMethod": "channelConfig",
+      "returnType": "ChannelConfigConnection",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "hasSelection": true,
+      "variableTypes": {
+        "after": "String",
+        "first": "Int",
+        "where": "ChannelConfigFilterInput"
+      },
+      "args": [
+        {
+          "name": "first",
+          "dartName": "first",
+          "gqlType": "Int",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "Int"
+        },
+        {
+          "name": "after",
+          "dartName": "after",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "String"
+        },
+        {
+          "name": "where",
+          "dartName": "where",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "ChannelConfigFilterInput"
+        }
+      ]
+    },
+    {
+      "field": "loginByPassword",
+      "kind": "mutation",
+      "service": "Auth",
+      "dartService": "AuthService",
+      "dartMethod": "loginByPassword",
+      "returnType": "LoginPayload",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "hasSelection": true,
+      "variableTypes": {
+        "password": "String!",
+        "userName": "String!"
+      },
+      "args": [
+        {
+          "name": "userName",
+          "dartName": "userName",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        },
+        {
+          "name": "password",
+          "dartName": "password",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        }
+      ]
+    },
+    {
+      "field": "paymentLog",
+      "kind": "query",
+      "service": "PaymentLogQuery",
+      "dartService": "PaymentLogQueryService",
+      "dartMethod": "paymentLog",
+      "returnType": "PaymentLogConnection",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "hasSelection": true,
+      "variableTypes": {
+        "after": "String",
+        "first": "Int",
+        "order": "[PaymentLogSortInput!]",
+        "where": "PaymentLogFilterInput"
+      },
+      "args": [
+        {
+          "name": "first",
+          "dartName": "first",
+          "gqlType": "Int",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "Int"
+        },
+        {
+          "name": "after",
+          "dartName": "after",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "String"
+        },
+        {
+          "name": "where",
+          "dartName": "where",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": false,
+          "variableType": "PaymentLogFilterInput"
+        },
+        {
+          "name": "order",
+          "dartName": "order",
+          "gqlType": "PaymentLogSortInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true,
+          "variableType": "[PaymentLogSortInput!]"
+        }
+      ]
+    },
+    {
+      "field": "paymentLogDetail",
+      "kind": "query",
+      "service": "PaymentLogQuery",
+      "dartService": "PaymentLogQueryService",
+      "dartMethod": "paymentLogDetail",
+      "returnType": "PaymentLog",
+      "returnIsList": false,
+      "returnIsNonNull": false,
+      "hasSelection": true,
+      "variableTypes": {
+        "id": "Long!"
+      },
+      "args": [
+        {
+          "name": "id",
+          "dartName": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "Long!"
+        }
+      ]
+    },
+    {
+      "field": "ping",
+      "kind": "query",
+      "service": "System",
+      "dartService": "SystemService",
+      "dartMethod": "ping",
+      "returnType": "Boolean",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "hasSelection": false,
+      "variableTypes": {},
+      "args": []
+    },
+    {
+      "field": "updatePaymentRemark",
+      "kind": "mutation",
+      "service": "PaymentLogManage",
+      "dartService": "PaymentLogManageService",
+      "dartMethod": "updatePaymentRemark",
+      "returnType": "PaymentLog",
+      "returnIsList": false,
+      "returnIsNonNull": true,
+      "hasSelection": true,
+      "variableTypes": {
+        "id": "Long!",
+        "remark": "String!"
+      },
+      "args": [
+        {
+          "name": "id",
+          "dartName": "id",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "Long!"
+        },
+        {
+          "name": "remark",
+          "dartName": "remark",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": false,
+          "variableType": "String!"
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "schemaName": "BooleanOperationFilterInput",
+      "dartName": "BooleanOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "bool?",
+          "gqlType": "Boolean",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "bool?",
+          "gqlType": "Boolean",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "ChannelConfig",
+      "dartName": "ChannelConfig",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "dartType": "int",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "labels",
+          "dartName": "labels",
+          "dartType": "List<String?>?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true
+        },
+        {
+          "wireName": "tags",
+          "dartName": "tags",
+          "dartType": "List<String>",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "notes",
+          "dartName": "notes",
+          "dartType": "List<String>?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "regions",
+          "dartName": "regions",
+          "dartType": "List<String?>",
+          "gqlType": "String",
+          "isNonNull": true,
+          "isList": true
+        },
+        {
+          "wireName": "enabled",
+          "dartName": "enabled",
+          "dartType": "bool",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "ChannelConfigConnection",
+      "dartName": "ChannelConfigConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "totalCount",
+          "dartName": "totalCount",
+          "dartType": "int",
+          "gqlType": "Int",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "nodes",
+          "dartName": "nodes",
+          "dartType": "List<ChannelConfig>",
+          "gqlType": "ChannelConfig",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "pageInfo",
+          "dartName": "pageInfo",
+          "dartType": "PageInfo",
+          "gqlType": "PageInfo",
+          "isNonNull": true,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "ChannelConfigFilterInput",
+      "dartName": "ChannelConfigFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "and",
+          "dartName": "and",
+          "dartType": "List<ChannelConfigFilterInput>?",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "or",
+          "dartName": "or",
+          "dartType": "List<ChannelConfigFilterInput>?",
+          "gqlType": "ChannelConfigFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "dartType": "LongOperationFilterInput?",
+          "gqlType": "LongOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "enabled",
+          "dartName": "enabled",
+          "dartType": "BooleanOperationFilterInput?",
+          "gqlType": "BooleanOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "DateTimeOperationFilterInput",
+      "dartName": "DateTimeOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gt",
+          "dartName": "gt",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gte",
+          "dartName": "gte",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lt",
+          "dartName": "lt",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lte",
+          "dartName": "lte",
+          "dartType": "DateTime?",
+          "gqlType": "DateTime",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "DecimalOperationFilterInput",
+      "dartName": "DecimalOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gt",
+          "dartName": "gt",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gte",
+          "dartName": "gte",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lt",
+          "dartName": "lt",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lte",
+          "dartName": "lte",
+          "dartType": "String?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "in",
+          "dartName": "in_",
+          "dartType": "List<String>?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "nin",
+          "dartName": "nin",
+          "dartType": "List<String>?",
+          "gqlType": "Decimal",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        }
+      ]
+    },
+    {
+      "schemaName": "LoginPayload",
+      "dartName": "LoginPayload",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "success",
+          "dartName": "success",
+          "dartType": "bool",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "userName",
+          "dartName": "userName",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "displayName",
+          "dartName": "displayName",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "sessionKey",
+          "dartName": "sessionKey",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "LongOperationFilterInput",
+      "dartName": "LongOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gt",
+          "dartName": "gt",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "gte",
+          "dartName": "gte",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lt",
+          "dartName": "lt",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "lte",
+          "dartName": "lte",
+          "dartType": "int?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "in",
+          "dartName": "in_",
+          "dartType": "List<int>?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "nin",
+          "dartName": "nin",
+          "dartType": "List<int>?",
+          "gqlType": "Long",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        }
+      ]
+    },
+    {
+      "schemaName": "PageInfo",
+      "dartName": "PageInfo",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "endCursor",
+          "dartName": "endCursor",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "hasNextPage",
+          "dartName": "hasNextPage",
+          "dartType": "bool",
+          "gqlType": "Boolean",
+          "isNonNull": true,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLog",
+      "dartName": "PaymentLog",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "dartType": "int",
+          "gqlType": "Long",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "amount",
+          "dartName": "amount",
+          "dartType": "String",
+          "gqlType": "Decimal",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "paymentTime",
+          "dartName": "paymentTime",
+          "dartType": "DateTime",
+          "gqlType": "DateTime",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "status",
+          "dartName": "status",
+          "dartType": "PaymentLogStatus",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "remark",
+          "dartName": "remark",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "tags",
+          "dartName": "tags",
+          "dartType": "List<String>?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLogConnection",
+      "dartName": "PaymentLogConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "wireName": "totalCount",
+          "dartName": "totalCount",
+          "dartType": "int",
+          "gqlType": "Int",
+          "isNonNull": true,
+          "isList": false
+        },
+        {
+          "wireName": "nodes",
+          "dartName": "nodes",
+          "dartType": "List<PaymentLog>",
+          "gqlType": "PaymentLog",
+          "isNonNull": true,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "pageInfo",
+          "dartName": "pageInfo",
+          "dartType": "PageInfo",
+          "gqlType": "PageInfo",
+          "isNonNull": true,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLogFilterInput",
+      "dartName": "PaymentLogFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "and",
+          "dartName": "and",
+          "dartType": "List<PaymentLogFilterInput>?",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "or",
+          "dartName": "or",
+          "dartType": "List<PaymentLogFilterInput>?",
+          "gqlType": "PaymentLogFilterInput",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "dartType": "LongOperationFilterInput?",
+          "gqlType": "LongOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "amount",
+          "dartName": "amount",
+          "dartType": "DecimalOperationFilterInput?",
+          "gqlType": "DecimalOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "paymentTime",
+          "dartName": "paymentTime",
+          "dartType": "DateTimeOperationFilterInput?",
+          "gqlType": "DateTimeOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "status",
+          "dartName": "status",
+          "dartType": "PaymentLogStatusOperationFilterInput?",
+          "gqlType": "PaymentLogStatusOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "remark",
+          "dartName": "remark",
+          "dartType": "StringOperationFilterInput?",
+          "gqlType": "StringOperationFilterInput",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLogSortInput",
+      "dartName": "PaymentLogSortInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "dartType": "SortEnumType?",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "amount",
+          "dartName": "amount",
+          "dartType": "SortEnumType?",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "paymentTime",
+          "dartName": "paymentTime",
+          "dartType": "SortEnumType?",
+          "gqlType": "SortEnumType",
+          "isNonNull": false,
+          "isList": false
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLogStatusOperationFilterInput",
+      "dartName": "PaymentLogStatusOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "PaymentLogStatus?",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "PaymentLogStatus?",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "in",
+          "dartName": "in_",
+          "dartType": "List<PaymentLogStatus>?",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "nin",
+          "dartName": "nin",
+          "dartType": "List<PaymentLogStatus>?",
+          "gqlType": "PaymentLogStatus",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        }
+      ]
+    },
+    {
+      "schemaName": "StringOperationFilterInput",
+      "dartName": "StringOperationFilterInput",
+      "kind": "input",
+      "fields": [
+        {
+          "wireName": "eq",
+          "dartName": "eq",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "neq",
+          "dartName": "neq",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "contains",
+          "dartName": "contains",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "startsWith",
+          "dartName": "startsWith",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "endsWith",
+          "dartName": "endsWith",
+          "dartType": "String?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": false
+        },
+        {
+          "wireName": "in",
+          "dartName": "in_",
+          "dartType": "List<String>?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        },
+        {
+          "wireName": "nin",
+          "dartName": "nin",
+          "dartType": "List<String>?",
+          "gqlType": "String",
+          "isNonNull": false,
+          "isList": true,
+          "listElemNonNull": true
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "schemaName": "PaymentLogStatus",
+      "dartName": "PaymentLogStatus",
+      "values": [
+        {
+          "wire": "PENDING",
+          "member": "pending"
+        },
+        {
+          "wire": "PAID",
+          "member": "paid"
+        }
+      ]
+    },
+    {
+      "schemaName": "SortEnumType",
+      "dartName": "SortEnumType",
+      "values": [
+        {
+          "wire": "ASC",
+          "member": "asc"
+        },
+        {
+          "wire": "DESC",
+          "member": "desc"
+        }
+      ]
+    }
+  ],
+  "queryableEntities": [
+    {
+      "schemaName": "ChannelConfig",
+      "dartName": "ChannelConfig",
+      "queryBuilder": "ChannelConfigQueryBuilder",
+      "resolverField": "channelConfig",
+      "defaultFields": [
+        "id",
+        "labels",
+        "tags",
+        "notes",
+        "regions",
+        "enabled"
+      ],
+      "fields": [
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "operatorFamily": "number"
+        },
+        {
+          "wireName": "labels",
+          "dartName": "labels",
+          "operatorFamily": "string"
+        },
+        {
+          "wireName": "tags",
+          "dartName": "tags",
+          "operatorFamily": "string"
+        },
+        {
+          "wireName": "notes",
+          "dartName": "notes",
+          "operatorFamily": "string"
+        },
+        {
+          "wireName": "regions",
+          "dartName": "regions",
+          "operatorFamily": "string"
+        },
+        {
+          "wireName": "enabled",
+          "dartName": "enabled",
+          "operatorFamily": "boolean"
+        }
+      ]
+    },
+    {
+      "schemaName": "PaymentLog",
+      "dartName": "PaymentLog",
+      "queryBuilder": "PaymentLogQueryBuilder",
+      "resolverField": "paymentLog",
+      "defaultFields": [
+        "id",
+        "amount",
+        "paymentTime",
+        "status",
+        "remark",
+        "tags"
+      ],
+      "fields": [
+        {
+          "wireName": "id",
+          "dartName": "id",
+          "operatorFamily": "number"
+        },
+        {
+          "wireName": "amount",
+          "dartName": "amount",
+          "operatorFamily": "decimal"
+        },
+        {
+          "wireName": "paymentTime",
+          "dartName": "paymentTime",
+          "operatorFamily": "date"
+        },
+        {
+          "wireName": "status",
+          "dartName": "status",
+          "operatorFamily": "enum",
+          "enumType": "PaymentLogStatus"
+        },
+        {
+          "wireName": "remark",
+          "dartName": "remark",
+          "operatorFamily": "string"
+        },
+        {
+          "wireName": "tags",
+          "dartName": "tags",
+          "operatorFamily": "string"
+        }
+      ]
+    }
+  ],
+  "dartRenames": {},
+  "restOperations": {
+    "paymentLogDetail": {
+      "method": "GET",
+      "route": "/payment-logs/{id}",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": [
+        {
+          "name": "id",
+          "source": "Route",
+          "wireName": "id",
+          "isBodyWrapper": false
+        }
+      ]
+    },
+    "ping": {
+      "method": "GET",
+      "route": "/ping",
+      "moduleKey": "",
+      "moduleDefaultPrefix": "",
+      "bindings": []
+    }
+  }
+}

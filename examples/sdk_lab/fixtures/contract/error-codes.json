@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 2,
+  "sourceHash": "sha256:sdk-lab-ec",
+  "codes": [
+    {
+      "name": "AuthRequired",
+      "code": "AUTH_REQUIRED",
+      "category": "auth",
+      "description": "Session is missing or expired.",
+      "defaultHandling": "redirectLogin"
+    },
+    {
+      "name": "Forbidden",
+      "code": "FORBIDDEN",
+      "category": "auth",
+      "description": "The caller is not allowed to perform the operation.",
+      "defaultHandling": "deny"
+    },
+    {
+      "name": "NetworkError",
+      "code": "NETWORK_ERROR",
+      "category": "network",
+      "description": "Client-side transport failure (never a server code).",
+      "defaultHandling": "retry",
+      "clientOnly": true
+    }
+  ]
+}
