@@ -61,6 +61,20 @@ double tkwfDecodeDouble(Object? value, String path) {
   );
 }
 
+final RegExp _decimalStringPattern =
+    RegExp(r'^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$');
+
+/// v4.10.180 (ADR162): Decimal wire is a strict decimal string (invariant).
+/// JSON numbers are rejected fail-loud so old server/contract drift surfaces.
+String tkwfDecodeDecimal(Object? value, String path) {
+  if (value is String && _decimalStringPattern.hasMatch(value)) {
+    return value;
+  }
+  throw FormatException(
+    '$path: expected decimal string, got ${value.runtimeType}',
+  );
+}
+
 bool tkwfDecodeBool(Object? value, String path) {
   if (value is bool) return value;
   throw FormatException(

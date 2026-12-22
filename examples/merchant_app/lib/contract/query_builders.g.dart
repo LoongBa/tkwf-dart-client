@@ -123,7 +123,7 @@ class CategorySalesViewFields {
   DateFieldOperators<CategorySalesViewFields> get bizDate => DateFieldOperators<CategorySalesViewFields>('bizDate', this);
   StringFieldOperators<CategorySalesViewFields> get projectName => StringFieldOperators<CategorySalesViewFields>('projectName', this);
   StringFieldOperators<CategorySalesViewFields> get groupName => StringFieldOperators<CategorySalesViewFields>('groupName', this);
-  NumberFieldOperators<CategorySalesViewFields> get totalAmount => NumberFieldOperators<CategorySalesViewFields>('totalAmount', this);
+  DecimalFieldOperators<CategorySalesViewFields> get totalAmount => DecimalFieldOperators<CategorySalesViewFields>('totalAmount', this);
   NumberFieldOperators<CategorySalesViewFields> get orderCount => NumberFieldOperators<CategorySalesViewFields>('orderCount', this);
   BooleanFieldOperators<CategorySalesViewFields> get isFromPersistentSource => BooleanFieldOperators<CategorySalesViewFields>('isFromPersistentSource', this);
 }
@@ -251,14 +251,14 @@ class CouponReconLogFields {
   StringFieldOperators<CouponReconLogFields> get consumptionStoreId => StringFieldOperators<CouponReconLogFields>('consumptionStoreId', this);
   StringFieldOperators<CouponReconLogFields> get consumptionStoreName => StringFieldOperators<CouponReconLogFields>('consumptionStoreName', this);
   StringFieldOperators<CouponReconLogFields> get orderType => StringFieldOperators<CouponReconLogFields>('orderType', this);
-  NumberFieldOperators<CouponReconLogFields> get totalIncome => NumberFieldOperators<CouponReconLogFields>('totalIncome', this);
-  NumberFieldOperators<CouponReconLogFields> get technicalServiceFeeRate => NumberFieldOperators<CouponReconLogFields>('technicalServiceFeeRate', this);
-  NumberFieldOperators<CouponReconLogFields> get technicalServiceFee => NumberFieldOperators<CouponReconLogFields>('technicalServiceFee', this);
-  NumberFieldOperators<CouponReconLogFields> get merchantMarketingFee => NumberFieldOperators<CouponReconLogFields>('merchantMarketingFee', this);
-  NumberFieldOperators<CouponReconLogFields> get otherAdjustments => NumberFieldOperators<CouponReconLogFields>('otherAdjustments', this);
-  NumberFieldOperators<CouponReconLogFields> get packingFee => NumberFieldOperators<CouponReconLogFields>('packingFee', this);
-  NumberFieldOperators<CouponReconLogFields> get deliveryFee => NumberFieldOperators<CouponReconLogFields>('deliveryFee', this);
-  NumberFieldOperators<CouponReconLogFields> get settlementPrice => NumberFieldOperators<CouponReconLogFields>('settlementPrice', this);
+  DecimalFieldOperators<CouponReconLogFields> get totalIncome => DecimalFieldOperators<CouponReconLogFields>('totalIncome', this);
+  DecimalFieldOperators<CouponReconLogFields> get technicalServiceFeeRate => DecimalFieldOperators<CouponReconLogFields>('technicalServiceFeeRate', this);
+  DecimalFieldOperators<CouponReconLogFields> get technicalServiceFee => DecimalFieldOperators<CouponReconLogFields>('technicalServiceFee', this);
+  DecimalFieldOperators<CouponReconLogFields> get merchantMarketingFee => DecimalFieldOperators<CouponReconLogFields>('merchantMarketingFee', this);
+  DecimalFieldOperators<CouponReconLogFields> get otherAdjustments => DecimalFieldOperators<CouponReconLogFields>('otherAdjustments', this);
+  DecimalFieldOperators<CouponReconLogFields> get packingFee => DecimalFieldOperators<CouponReconLogFields>('packingFee', this);
+  DecimalFieldOperators<CouponReconLogFields> get deliveryFee => DecimalFieldOperators<CouponReconLogFields>('deliveryFee', this);
+  DecimalFieldOperators<CouponReconLogFields> get settlementPrice => DecimalFieldOperators<CouponReconLogFields>('settlementPrice', this);
   StringFieldOperators<CouponReconLogFields> get remarks => StringFieldOperators<CouponReconLogFields>('remarks', this);
   StringFieldOperators<CouponReconLogFields> get billingCycle => StringFieldOperators<CouponReconLogFields>('billingCycle', this);
   StringFieldOperators<CouponReconLogFields> get billingPeriodIdentifier => StringFieldOperators<CouponReconLogFields>('billingPeriodIdentifier', this);
@@ -422,7 +422,7 @@ class CouponReconRecordFields {
   DateFieldOperators<CouponReconRecordFields> get createTime => DateFieldOperators<CouponReconRecordFields>('createTime', this);
   DateFieldOperators<CouponReconRecordFields> get updateTime => DateFieldOperators<CouponReconRecordFields>('updateTime', this);
   BooleanFieldOperators<CouponReconRecordFields> get isDeleted => BooleanFieldOperators<CouponReconRecordFields>('isDeleted', this);
-  NumberFieldOperators<CouponReconRecordFields> get amountDifference => NumberFieldOperators<CouponReconRecordFields>('amountDifference', this);
+  DecimalFieldOperators<CouponReconRecordFields> get amountDifference => DecimalFieldOperators<CouponReconRecordFields>('amountDifference', this);
   StringFieldOperators<CouponReconRecordFields> get matchedDisplay => StringFieldOperators<CouponReconRecordFields>('matchedDisplay', this);
   BooleanFieldOperators<CouponReconRecordFields> get isFromPersistentSource => BooleanFieldOperators<CouponReconRecordFields>('isFromPersistentSource', this);
 }
@@ -1339,9 +1339,9 @@ class PaymentLogFields {
   EnumFieldOperators<PaymentLogFields, OrderStatusTypeEnum> get orderStatus =>
       EnumFieldOperators<PaymentLogFields, OrderStatusTypeEnum>('orderStatus', this, (e) => e.wireValue);
   StringFieldOperators<PaymentLogFields> get orderRemark => StringFieldOperators<PaymentLogFields>('orderRemark', this);
-  NumberFieldOperators<PaymentLogFields> get totalAmount => NumberFieldOperators<PaymentLogFields>('totalAmount', this);
-  NumberFieldOperators<PaymentLogFields> get discountAmount => NumberFieldOperators<PaymentLogFields>('discountAmount', this);
-  NumberFieldOperators<PaymentLogFields> get actualAmount => NumberFieldOperators<PaymentLogFields>('actualAmount', this);
+  DecimalFieldOperators<PaymentLogFields> get totalAmount => DecimalFieldOperators<PaymentLogFields>('totalAmount', this);
+  DecimalFieldOperators<PaymentLogFields> get discountAmount => DecimalFieldOperators<PaymentLogFields>('discountAmount', this);
+  DecimalFieldOperators<PaymentLogFields> get actualAmount => DecimalFieldOperators<PaymentLogFields>('actualAmount', this);
   StringFieldOperators<PaymentLogFields> get discountRemark => StringFieldOperators<PaymentLogFields>('discountRemark', this);
   EnumFieldOperators<PaymentLogFields, TradeTypeEnum> get tradeType =>
       EnumFieldOperators<PaymentLogFields, TradeTypeEnum>('tradeType', this, (e) => e.wireValue);
@@ -1498,10 +1498,10 @@ extension PaymentLogQueryBuilderApi on QueryBuilderBase<PaymentLog> {
 class PaymentLogDailyStatViewFields {
   NumberFieldOperators<PaymentLogDailyStatViewFields> get id => NumberFieldOperators<PaymentLogDailyStatViewFields>('id', this);
   DateFieldOperators<PaymentLogDailyStatViewFields> get bizDate => DateFieldOperators<PaymentLogDailyStatViewFields>('bizDate', this);
-  NumberFieldOperators<PaymentLogDailyStatViewFields> get totalAmount => NumberFieldOperators<PaymentLogDailyStatViewFields>('totalAmount', this);
-  NumberFieldOperators<PaymentLogDailyStatViewFields> get discountAmount => NumberFieldOperators<PaymentLogDailyStatViewFields>('discountAmount', this);
-  NumberFieldOperators<PaymentLogDailyStatViewFields> get actualAmount => NumberFieldOperators<PaymentLogDailyStatViewFields>('actualAmount', this);
-  NumberFieldOperators<PaymentLogDailyStatViewFields> get paidActualAmount => NumberFieldOperators<PaymentLogDailyStatViewFields>('paidActualAmount', this);
+  DecimalFieldOperators<PaymentLogDailyStatViewFields> get totalAmount => DecimalFieldOperators<PaymentLogDailyStatViewFields>('totalAmount', this);
+  DecimalFieldOperators<PaymentLogDailyStatViewFields> get discountAmount => DecimalFieldOperators<PaymentLogDailyStatViewFields>('discountAmount', this);
+  DecimalFieldOperators<PaymentLogDailyStatViewFields> get actualAmount => DecimalFieldOperators<PaymentLogDailyStatViewFields>('actualAmount', this);
+  DecimalFieldOperators<PaymentLogDailyStatViewFields> get paidActualAmount => DecimalFieldOperators<PaymentLogDailyStatViewFields>('paidActualAmount', this);
   NumberFieldOperators<PaymentLogDailyStatViewFields> get totalCount => NumberFieldOperators<PaymentLogDailyStatViewFields>('totalCount', this);
   NumberFieldOperators<PaymentLogDailyStatViewFields> get paidCount => NumberFieldOperators<PaymentLogDailyStatViewFields>('paidCount', this);
   NumberFieldOperators<PaymentLogDailyStatViewFields> get unpaidCount => NumberFieldOperators<PaymentLogDailyStatViewFields>('unpaidCount', this);
@@ -1620,7 +1620,7 @@ extension PaymentLogDailyStatViewQueryBuilderApi on QueryBuilderBase<PaymentLogD
 
 class PaymentLogFinanceFields {
   NumberFieldOperators<PaymentLogFinanceFields> get id => NumberFieldOperators<PaymentLogFinanceFields>('id', this);
-  NumberFieldOperators<PaymentLogFinanceFields> get totalSalesAmount => NumberFieldOperators<PaymentLogFinanceFields>('totalSalesAmount', this);
+  DecimalFieldOperators<PaymentLogFinanceFields> get totalSalesAmount => DecimalFieldOperators<PaymentLogFinanceFields>('totalSalesAmount', this);
   NumberFieldOperators<PaymentLogFinanceFields> get totalOrderCount => NumberFieldOperators<PaymentLogFinanceFields>('totalOrderCount', this);
   BooleanFieldOperators<PaymentLogFinanceFields> get isFromPersistentSource => BooleanFieldOperators<PaymentLogFinanceFields>('isFromPersistentSource', this);
 }
@@ -1737,10 +1737,10 @@ class PaymentLogStatViewFields {
   StringFieldOperators<PaymentLogStatViewFields> get projectName => StringFieldOperators<PaymentLogStatViewFields>('projectName', this);
   StringFieldOperators<PaymentLogStatViewFields> get groupName => StringFieldOperators<PaymentLogStatViewFields>('groupName', this);
   StringFieldOperators<PaymentLogStatViewFields> get tags => StringFieldOperators<PaymentLogStatViewFields>('tags', this);
-  NumberFieldOperators<PaymentLogStatViewFields> get totalAmount => NumberFieldOperators<PaymentLogStatViewFields>('totalAmount', this);
-  NumberFieldOperators<PaymentLogStatViewFields> get discountAmount => NumberFieldOperators<PaymentLogStatViewFields>('discountAmount', this);
-  NumberFieldOperators<PaymentLogStatViewFields> get actualAmount => NumberFieldOperators<PaymentLogStatViewFields>('actualAmount', this);
-  NumberFieldOperators<PaymentLogStatViewFields> get paidActualAmount => NumberFieldOperators<PaymentLogStatViewFields>('paidActualAmount', this);
+  DecimalFieldOperators<PaymentLogStatViewFields> get totalAmount => DecimalFieldOperators<PaymentLogStatViewFields>('totalAmount', this);
+  DecimalFieldOperators<PaymentLogStatViewFields> get discountAmount => DecimalFieldOperators<PaymentLogStatViewFields>('discountAmount', this);
+  DecimalFieldOperators<PaymentLogStatViewFields> get actualAmount => DecimalFieldOperators<PaymentLogStatViewFields>('actualAmount', this);
+  DecimalFieldOperators<PaymentLogStatViewFields> get paidActualAmount => DecimalFieldOperators<PaymentLogStatViewFields>('paidActualAmount', this);
   NumberFieldOperators<PaymentLogStatViewFields> get totalCount => NumberFieldOperators<PaymentLogStatViewFields>('totalCount', this);
   NumberFieldOperators<PaymentLogStatViewFields> get paidCount => NumberFieldOperators<PaymentLogStatViewFields>('paidCount', this);
   NumberFieldOperators<PaymentLogStatViewFields> get unpaidCount => NumberFieldOperators<PaymentLogStatViewFields>('unpaidCount', this);
@@ -1876,9 +1876,9 @@ class PaymentLogViewFields {
   StringFieldOperators<PaymentLogViewFields> get comboName => StringFieldOperators<PaymentLogViewFields>('comboName', this);
   DateFieldOperators<PaymentLogViewFields> get paymentTime => DateFieldOperators<PaymentLogViewFields>('paymentTime', this);
   StringFieldOperators<PaymentLogViewFields> get orderPerson => StringFieldOperators<PaymentLogViewFields>('orderPerson', this);
-  NumberFieldOperators<PaymentLogViewFields> get totalAmount => NumberFieldOperators<PaymentLogViewFields>('totalAmount', this);
-  NumberFieldOperators<PaymentLogViewFields> get discountAmount => NumberFieldOperators<PaymentLogViewFields>('discountAmount', this);
-  NumberFieldOperators<PaymentLogViewFields> get actualAmount => NumberFieldOperators<PaymentLogViewFields>('actualAmount', this);
+  DecimalFieldOperators<PaymentLogViewFields> get totalAmount => DecimalFieldOperators<PaymentLogViewFields>('totalAmount', this);
+  DecimalFieldOperators<PaymentLogViewFields> get discountAmount => DecimalFieldOperators<PaymentLogViewFields>('discountAmount', this);
+  DecimalFieldOperators<PaymentLogViewFields> get actualAmount => DecimalFieldOperators<PaymentLogViewFields>('actualAmount', this);
   StringFieldOperators<PaymentLogViewFields> get orderRemark => StringFieldOperators<PaymentLogViewFields>('orderRemark', this);
   StringFieldOperators<PaymentLogViewFields> get paymentMethod => StringFieldOperators<PaymentLogViewFields>('paymentMethod', this);
   EnumFieldOperators<PaymentLogViewFields, PaymentStatusTypeEnum> get paymentStatus =>
@@ -2239,7 +2239,7 @@ class StoreRankingViewFields {
   DateFieldOperators<StoreRankingViewFields> get bizDate => DateFieldOperators<StoreRankingViewFields>('bizDate', this);
   StringFieldOperators<StoreRankingViewFields> get storeUid => StringFieldOperators<StoreRankingViewFields>('storeUid', this);
   StringFieldOperators<StoreRankingViewFields> get storeName => StringFieldOperators<StoreRankingViewFields>('storeName', this);
-  NumberFieldOperators<StoreRankingViewFields> get salesAmount => NumberFieldOperators<StoreRankingViewFields>('salesAmount', this);
+  DecimalFieldOperators<StoreRankingViewFields> get salesAmount => DecimalFieldOperators<StoreRankingViewFields>('salesAmount', this);
   NumberFieldOperators<StoreRankingViewFields> get orderCount => NumberFieldOperators<StoreRankingViewFields>('orderCount', this);
   BooleanFieldOperators<StoreRankingViewFields> get isFromPersistentSource => BooleanFieldOperators<StoreRankingViewFields>('isFromPersistentSource', this);
 }

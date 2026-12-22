@@ -8010,7 +8010,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8018,7 +8018,7 @@
         {
           "wireName": "activityId",
           "dartName": "activityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8026,7 +8026,7 @@
         {
           "wireName": "participantCount",
           "dartName": "participantCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8232,7 +8232,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8240,7 +8240,7 @@
         {
           "wireName": "activityId",
           "dartName": "activityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8248,7 +8248,7 @@
         {
           "wireName": "participantCount",
           "dartName": "participantCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8263,7 +8263,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8271,7 +8271,7 @@
         {
           "wireName": "activityId",
           "dartName": "activityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8279,7 +8279,7 @@
         {
           "wireName": "participantCount",
           "dartName": "participantCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8349,7 +8349,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8357,7 +8357,7 @@
         {
           "wireName": "activityId",
           "dartName": "activityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8365,7 +8365,7 @@
         {
           "wireName": "participantCount",
           "dartName": "participantCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -8428,7 +8428,7 @@
         {
           "wireName": "prizeValue",
           "dartName": "prizeValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -8483,7 +8483,7 @@
         {
           "wireName": "value",
           "dartName": "value",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -8507,7 +8507,7 @@
         {
           "wireName": "monthAvg",
           "dartName": "monthAvg",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9051,7 +9051,7 @@
         {
           "wireName": "rechargeAmount",
           "dartName": "rechargeAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9059,7 +9059,7 @@
         {
           "wireName": "bonusAmount",
           "dartName": "bonusAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9067,7 +9067,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9258,7 +9258,7 @@
         {
           "wireName": "changeAmount",
           "dartName": "changeAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9266,7 +9266,7 @@
         {
           "wireName": "balanceBefore",
           "dartName": "balanceBefore",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9274,7 +9274,7 @@
         {
           "wireName": "balanceAfter",
           "dartName": "balanceAfter",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9449,7 +9449,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9527,7 +9527,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9535,7 +9535,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9543,7 +9543,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9638,7 +9638,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -9765,7 +9765,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9773,7 +9773,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9781,7 +9781,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9796,7 +9796,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9804,7 +9804,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9812,7 +9812,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9890,7 +9890,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9898,7 +9898,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -9906,7 +9906,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10117,7 +10117,7 @@
         {
           "wireName": "faceValue",
           "dartName": "faceValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10125,7 +10125,7 @@
         {
           "wireName": "discountRate",
           "dartName": "discountRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10276,7 +10276,7 @@
         {
           "wireName": "faceValue",
           "dartName": "faceValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10284,7 +10284,7 @@
         {
           "wireName": "discountRate",
           "dartName": "discountRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10292,7 +10292,7 @@
         {
           "wireName": "minConsumption",
           "dartName": "minConsumption",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10653,7 +10653,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10661,7 +10661,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10669,7 +10669,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10677,7 +10677,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10685,7 +10685,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10693,7 +10693,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10701,7 +10701,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10709,7 +10709,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -10843,7 +10843,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10851,7 +10851,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10859,7 +10859,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10867,7 +10867,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10875,7 +10875,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10883,7 +10883,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10891,7 +10891,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10899,7 +10899,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -10907,7 +10907,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11098,7 +11098,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11106,7 +11106,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11114,7 +11114,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11122,7 +11122,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11130,7 +11130,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11138,7 +11138,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11146,7 +11146,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11154,7 +11154,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11657,7 +11657,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11665,7 +11665,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11673,7 +11673,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11681,7 +11681,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11689,7 +11689,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11697,7 +11697,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11705,7 +11705,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11713,7 +11713,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -11800,7 +11800,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11808,7 +11808,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11816,7 +11816,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11824,7 +11824,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11832,7 +11832,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11840,7 +11840,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11848,7 +11848,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11856,7 +11856,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11864,7 +11864,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11879,7 +11879,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11887,7 +11887,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11895,7 +11895,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11903,7 +11903,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11911,7 +11911,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11919,7 +11919,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11927,7 +11927,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11935,7 +11935,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -11943,7 +11943,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12221,7 +12221,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12229,7 +12229,7 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12237,7 +12237,7 @@
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12245,7 +12245,7 @@
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12253,7 +12253,7 @@
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12261,7 +12261,7 @@
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12269,7 +12269,7 @@
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12277,7 +12277,7 @@
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12285,7 +12285,7 @@
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12452,7 +12452,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12530,7 +12530,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12538,7 +12538,7 @@
         {
           "wireName": "matchedPaymentLogId",
           "dartName": "matchedPaymentLogId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -12546,7 +12546,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13143,7 +13143,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13151,7 +13151,7 @@
         {
           "wireName": "matchedPaymentLogId",
           "dartName": "matchedPaymentLogId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13159,7 +13159,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13174,7 +13174,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13182,7 +13182,7 @@
         {
           "wireName": "matchedPaymentLogId",
           "dartName": "matchedPaymentLogId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13190,7 +13190,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13380,7 +13380,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13388,7 +13388,7 @@
         {
           "wireName": "matchedPaymentLogId",
           "dartName": "matchedPaymentLogId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13396,7 +13396,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13649,7 +13649,7 @@
         {
           "wireName": "totalCouponAmount",
           "dartName": "totalCouponAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -13657,7 +13657,7 @@
         {
           "wireName": "matchedCouponAmount",
           "dartName": "matchedCouponAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -13855,7 +13855,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -13981,7 +13981,7 @@
         {
           "wireName": "eq",
           "dartName": "eq",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13989,7 +13989,7 @@
         {
           "wireName": "neq",
           "dartName": "neq",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -13997,7 +13997,7 @@
         {
           "wireName": "in",
           "dartName": "in_",
-          "dartType": "List<double?>?",
+          "dartType": "List<String?>?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": true
@@ -14005,7 +14005,7 @@
         {
           "wireName": "nin",
           "dartName": "nin",
-          "dartType": "List<double?>?",
+          "dartType": "List<String?>?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": true
@@ -14013,7 +14013,7 @@
         {
           "wireName": "gt",
           "dartName": "gt",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14021,7 +14021,7 @@
         {
           "wireName": "ngt",
           "dartName": "ngt",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14029,7 +14029,7 @@
         {
           "wireName": "gte",
           "dartName": "gte",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14037,7 +14037,7 @@
         {
           "wireName": "ngte",
           "dartName": "ngte",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14045,7 +14045,7 @@
         {
           "wireName": "lt",
           "dartName": "lt",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14053,7 +14053,7 @@
         {
           "wireName": "nlt",
           "dartName": "nlt",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14061,7 +14061,7 @@
         {
           "wireName": "lte",
           "dartName": "lte",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14069,7 +14069,7 @@
         {
           "wireName": "nlte",
           "dartName": "nlte",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -14345,7 +14345,7 @@
         {
           "wireName": "costPoints",
           "dartName": "costPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -14353,7 +14353,7 @@
         {
           "wireName": "pointsBalanceAfter",
           "dartName": "pointsBalanceAfter",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -14572,7 +14572,7 @@
         {
           "wireName": "pointsBalanceAfter",
           "dartName": "pointsBalanceAfter",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -15237,7 +15237,7 @@
         {
           "wireName": "balance",
           "dartName": "balance",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -15245,7 +15245,7 @@
         {
           "wireName": "totalRecharge",
           "dartName": "totalRecharge",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -15253,7 +15253,7 @@
         {
           "wireName": "totalConsumption",
           "dartName": "totalConsumption",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -15812,7 +15812,7 @@
         {
           "wireName": "activePointsBalance",
           "dartName": "activePointsBalance",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -15820,7 +15820,7 @@
         {
           "wireName": "consumptionPointsBalance",
           "dartName": "consumptionPointsBalance",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -16130,7 +16130,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16138,7 +16138,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16146,7 +16146,7 @@
         {
           "wireName": "successCount",
           "dartName": "successCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16154,7 +16154,7 @@
         {
           "wireName": "failCount",
           "dartName": "failCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16824,7 +16824,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16832,7 +16832,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16840,7 +16840,7 @@
         {
           "wireName": "successCount",
           "dartName": "successCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16848,7 +16848,7 @@
         {
           "wireName": "failCount",
           "dartName": "failCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16863,7 +16863,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16871,7 +16871,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16879,7 +16879,7 @@
         {
           "wireName": "successCount",
           "dartName": "successCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -16887,7 +16887,7 @@
         {
           "wireName": "failCount",
           "dartName": "failCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -17101,7 +17101,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -17109,7 +17109,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -17117,7 +17117,7 @@
         {
           "wireName": "successCount",
           "dartName": "successCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -17125,7 +17125,7 @@
         {
           "wireName": "failCount",
           "dartName": "failCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -17699,7 +17699,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17707,7 +17707,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17723,7 +17723,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17731,7 +17731,7 @@
         {
           "wireName": "couponAmount",
           "dartName": "couponAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17739,7 +17739,7 @@
         {
           "wireName": "meituanAmount",
           "dartName": "meituanAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17747,7 +17747,7 @@
         {
           "wireName": "douyinAmount",
           "dartName": "douyinAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17755,7 +17755,7 @@
         {
           "wireName": "posAmount",
           "dartName": "posAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17763,7 +17763,7 @@
         {
           "wireName": "cashAmount",
           "dartName": "cashAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17771,7 +17771,7 @@
         {
           "wireName": "cardAmount",
           "dartName": "cardAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17779,7 +17779,7 @@
         {
           "wireName": "alipayAmount",
           "dartName": "alipayAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -17787,7 +17787,7 @@
         {
           "wireName": "otherAmount",
           "dartName": "otherAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -18374,7 +18374,7 @@
         {
           "wireName": "costPoints",
           "dartName": "costPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -18509,7 +18509,7 @@
         {
           "wireName": "winRate",
           "dartName": "winRate",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -18564,7 +18564,7 @@
         {
           "wireName": "prizeValue",
           "dartName": "prizeValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -18580,7 +18580,7 @@
         {
           "wireName": "probability",
           "dartName": "probability",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19093,7 +19093,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19101,7 +19101,7 @@
         {
           "wireName": "totalMemberCount",
           "dartName": "totalMemberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19259,7 +19259,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19267,7 +19267,7 @@
         {
           "wireName": "totalMemberCount",
           "dartName": "totalMemberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19282,7 +19282,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19290,7 +19290,7 @@
         {
           "wireName": "totalMemberCount",
           "dartName": "totalMemberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19336,7 +19336,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19344,7 +19344,7 @@
         {
           "wireName": "totalMemberCount",
           "dartName": "totalMemberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19471,7 +19471,7 @@
         {
           "wireName": "totalEarnedPoints",
           "dartName": "totalEarnedPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19479,7 +19479,7 @@
         {
           "wireName": "totalSpentPoints",
           "dartName": "totalSpentPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19487,7 +19487,7 @@
         {
           "wireName": "totalPoints",
           "dartName": "totalPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19495,7 +19495,7 @@
         {
           "wireName": "activePoints",
           "dartName": "activePoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19503,7 +19503,7 @@
         {
           "wireName": "consumptionPoints",
           "dartName": "consumptionPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19511,7 +19511,7 @@
         {
           "wireName": "experiencePoints",
           "dartName": "experiencePoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19638,7 +19638,7 @@
         {
           "wireName": "requiredExperience",
           "dartName": "requiredExperience",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19733,7 +19733,7 @@
         {
           "wireName": "requiredExperience",
           "dartName": "requiredExperience",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -19874,7 +19874,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -19882,7 +19882,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20072,7 +20072,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20080,7 +20080,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20095,7 +20095,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20103,7 +20103,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20165,7 +20165,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20173,7 +20173,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20252,7 +20252,7 @@
         {
           "wireName": "points",
           "dartName": "points",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -20260,7 +20260,7 @@
         {
           "wireName": "changeAmount",
           "dartName": "changeAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -20268,7 +20268,7 @@
         {
           "wireName": "balanceAfter",
           "dartName": "balanceAfter",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -20308,7 +20308,7 @@
         {
           "wireName": "experienceChange",
           "dartName": "experienceChange",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20316,7 +20316,7 @@
         {
           "wireName": "consumptionPointsChange",
           "dartName": "consumptionPointsChange",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20324,7 +20324,7 @@
         {
           "wireName": "activePointsChange",
           "dartName": "activePointsChange",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20457,7 +20457,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20465,7 +20465,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20639,7 +20639,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20647,7 +20647,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20662,7 +20662,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20670,7 +20670,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20724,7 +20724,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -20732,7 +20732,7 @@
         {
           "wireName": "memberCount",
           "dartName": "memberCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -21127,7 +21127,7 @@
         {
           "wireName": "totalSales",
           "dartName": "totalSales",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -21388,7 +21388,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -21834,7 +21834,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -21849,7 +21849,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -22039,7 +22039,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -22516,7 +22516,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -22524,7 +22524,7 @@
         {
           "wireName": "age",
           "dartName": "age",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23058,7 +23058,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23066,7 +23066,7 @@
         {
           "wireName": "age",
           "dartName": "age",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23081,7 +23081,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23089,7 +23089,7 @@
         {
           "wireName": "age",
           "dartName": "age",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23335,7 +23335,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -23343,7 +23343,7 @@
         {
           "wireName": "age",
           "dartName": "age",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -24328,7 +24328,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24336,7 +24336,7 @@
         {
           "wireName": "avgOrderValue",
           "dartName": "avgOrderValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24596,7 +24596,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24604,7 +24604,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24620,7 +24620,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24628,7 +24628,7 @@
         {
           "wireName": "couponAmount",
           "dartName": "couponAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24636,7 +24636,7 @@
         {
           "wireName": "meituanAmount",
           "dartName": "meituanAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24644,7 +24644,7 @@
         {
           "wireName": "douyinAmount",
           "dartName": "douyinAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24652,7 +24652,7 @@
         {
           "wireName": "posAmount",
           "dartName": "posAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24660,7 +24660,7 @@
         {
           "wireName": "cashAmount",
           "dartName": "cashAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24668,7 +24668,7 @@
         {
           "wireName": "cardAmount",
           "dartName": "cardAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24676,7 +24676,7 @@
         {
           "wireName": "alipayAmount",
           "dartName": "alipayAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24684,7 +24684,7 @@
         {
           "wireName": "otherAmount",
           "dartName": "otherAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24827,7 +24827,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24835,7 +24835,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -24843,7 +24843,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25073,7 +25073,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25081,7 +25081,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25089,7 +25089,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25097,7 +25097,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25105,7 +25105,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25113,7 +25113,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25121,7 +25121,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25192,7 +25192,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25200,7 +25200,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25208,7 +25208,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25216,7 +25216,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25318,7 +25318,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25326,7 +25326,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25334,7 +25334,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25342,7 +25342,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25350,7 +25350,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25358,7 +25358,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25366,7 +25366,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25374,7 +25374,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25382,7 +25382,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25461,7 +25461,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25469,7 +25469,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25477,7 +25477,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25485,7 +25485,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -25668,7 +25668,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25676,7 +25676,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25684,7 +25684,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25692,7 +25692,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25700,7 +25700,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25708,7 +25708,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25716,7 +25716,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25724,7 +25724,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25732,7 +25732,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25747,7 +25747,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25755,7 +25755,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25763,7 +25763,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25771,7 +25771,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25779,7 +25779,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25787,7 +25787,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25795,7 +25795,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25803,7 +25803,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25811,7 +25811,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25921,7 +25921,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25929,7 +25929,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25937,7 +25937,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25945,7 +25945,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25953,7 +25953,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25961,7 +25961,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25969,7 +25969,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25977,7 +25977,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -25985,7 +25985,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26136,7 +26136,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -26144,7 +26144,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -26152,7 +26152,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -26623,7 +26623,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -26701,7 +26701,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26709,7 +26709,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26717,7 +26717,7 @@
         {
           "wireName": "totalOrderCount",
           "dartName": "totalOrderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26788,7 +26788,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -26891,7 +26891,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26899,7 +26899,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26907,7 +26907,7 @@
         {
           "wireName": "totalOrderCount",
           "dartName": "totalOrderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26922,7 +26922,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26930,7 +26930,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26938,7 +26938,7 @@
         {
           "wireName": "totalOrderCount",
           "dartName": "totalOrderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -26992,7 +26992,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27000,7 +27000,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27008,7 +27008,7 @@
         {
           "wireName": "totalOrderCount",
           "dartName": "totalOrderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27151,7 +27151,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27159,7 +27159,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27167,7 +27167,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27350,7 +27350,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27358,7 +27358,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27366,7 +27366,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27374,7 +27374,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27382,7 +27382,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27390,7 +27390,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27398,7 +27398,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27413,7 +27413,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27421,7 +27421,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27429,7 +27429,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27437,7 +27437,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27445,7 +27445,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27453,7 +27453,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27461,7 +27461,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27835,7 +27835,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27843,7 +27843,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27851,7 +27851,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27859,7 +27859,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -27961,7 +27961,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27969,7 +27969,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27977,7 +27977,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27985,7 +27985,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -27993,7 +27993,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28001,7 +28001,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28009,7 +28009,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28017,7 +28017,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28025,7 +28025,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28160,7 +28160,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28168,7 +28168,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28176,7 +28176,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28184,7 +28184,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28423,7 +28423,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28431,7 +28431,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28439,7 +28439,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28447,7 +28447,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28455,7 +28455,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28463,7 +28463,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28471,7 +28471,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28479,7 +28479,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28487,7 +28487,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28502,7 +28502,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28510,7 +28510,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28518,7 +28518,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28526,7 +28526,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28534,7 +28534,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28542,7 +28542,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28550,7 +28550,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28558,7 +28558,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28566,7 +28566,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28732,7 +28732,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28740,7 +28740,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28748,7 +28748,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28756,7 +28756,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28764,7 +28764,7 @@
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28772,7 +28772,7 @@
         {
           "wireName": "totalCount",
           "dartName": "totalCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28780,7 +28780,7 @@
         {
           "wireName": "paidCount",
           "dartName": "paidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28788,7 +28788,7 @@
         {
           "wireName": "unpaidCount",
           "dartName": "unpaidCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28796,7 +28796,7 @@
         {
           "wireName": "refundCount",
           "dartName": "refundCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28843,7 +28843,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28851,7 +28851,7 @@
         {
           "wireName": "totalDiscount",
           "dartName": "totalDiscount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28859,7 +28859,7 @@
         {
           "wireName": "totalActual",
           "dartName": "totalActual",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -28874,7 +28874,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28882,7 +28882,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28890,7 +28890,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28898,7 +28898,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28906,7 +28906,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28914,7 +28914,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -28922,7 +28922,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29100,7 +29100,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29108,7 +29108,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29116,7 +29116,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29258,7 +29258,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29266,7 +29266,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29274,7 +29274,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29282,7 +29282,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29290,7 +29290,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29298,7 +29298,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29306,7 +29306,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29457,7 +29457,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29465,7 +29465,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29473,7 +29473,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -29800,7 +29800,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29808,7 +29808,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29816,7 +29816,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29824,7 +29824,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29832,7 +29832,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29840,7 +29840,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29848,7 +29848,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29863,7 +29863,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29871,7 +29871,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29879,7 +29879,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29887,7 +29887,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29895,7 +29895,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29903,7 +29903,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -29911,7 +29911,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30125,7 +30125,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30133,7 +30133,7 @@
         {
           "wireName": "portfolioGroupId",
           "dartName": "portfolioGroupId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30141,7 +30141,7 @@
         {
           "wireName": "portfolioItemId",
           "dartName": "portfolioItemId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30149,7 +30149,7 @@
         {
           "wireName": "quantity",
           "dartName": "quantity",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30157,7 +30157,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30165,7 +30165,7 @@
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30173,7 +30173,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -30196,7 +30196,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30243,7 +30243,7 @@
         {
           "wireName": "paidByMeituan",
           "dartName": "paidByMeituan",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30251,7 +30251,7 @@
         {
           "wireName": "paidByDouyin",
           "dartName": "paidByDouyin",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30259,7 +30259,7 @@
         {
           "wireName": "paidByCash",
           "dartName": "paidByCash",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30267,7 +30267,7 @@
         {
           "wireName": "paidByPOS",
           "dartName": "paidByPOS",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30275,7 +30275,7 @@
         {
           "wireName": "paidByCard",
           "dartName": "paidByCard",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30283,7 +30283,7 @@
         {
           "wireName": "paidByAlipay",
           "dartName": "paidByAlipay",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30291,7 +30291,7 @@
         {
           "wireName": "paidByOther",
           "dartName": "paidByOther",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30299,7 +30299,7 @@
         {
           "wireName": "paidByCoupon",
           "dartName": "paidByCoupon",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30315,7 +30315,7 @@
         {
           "wireName": "priceBalanced",
           "dartName": "priceBalanced",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30323,7 +30323,7 @@
         {
           "wireName": "marketingFee",
           "dartName": "marketingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30346,7 +30346,7 @@
         {
           "wireName": "paidByMeituan",
           "dartName": "paidByMeituan",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30354,7 +30354,7 @@
         {
           "wireName": "paidByDouyin",
           "dartName": "paidByDouyin",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30362,7 +30362,7 @@
         {
           "wireName": "paidByCash",
           "dartName": "paidByCash",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30370,7 +30370,7 @@
         {
           "wireName": "paidByPOS",
           "dartName": "paidByPOS",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30378,7 +30378,7 @@
         {
           "wireName": "paidByCard",
           "dartName": "paidByCard",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30386,7 +30386,7 @@
         {
           "wireName": "paidByAlipay",
           "dartName": "paidByAlipay",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30394,7 +30394,7 @@
         {
           "wireName": "paidByOther",
           "dartName": "paidByOther",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30402,7 +30402,7 @@
         {
           "wireName": "paidByCoupon",
           "dartName": "paidByCoupon",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30418,7 +30418,7 @@
         {
           "wireName": "priceBalanced",
           "dartName": "priceBalanced",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30426,7 +30426,7 @@
         {
           "wireName": "marketingFee",
           "dartName": "marketingFee",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30465,7 +30465,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30545,7 +30545,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -30553,7 +30553,7 @@
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -31766,7 +31766,7 @@
         {
           "wireName": "rechargeAmount",
           "dartName": "rechargeAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -31813,7 +31813,7 @@
         {
           "wireName": "bonusAmount",
           "dartName": "bonusAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -31821,7 +31821,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -31829,7 +31829,7 @@
         {
           "wireName": "balanceAfter",
           "dartName": "balanceAfter",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -32364,7 +32364,7 @@
         {
           "wireName": "value",
           "dartName": "value",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -32632,7 +32632,7 @@
         {
           "wireName": "prizeValue",
           "dartName": "prizeValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -32648,7 +32648,7 @@
         {
           "wireName": "probability",
           "dartName": "probability",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -32922,7 +32922,7 @@
         {
           "wireName": "inviteRewardPoints",
           "dartName": "inviteRewardPoints",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -33150,7 +33150,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33158,7 +33158,7 @@
         {
           "wireName": "shareActivityId",
           "dartName": "shareActivityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33166,7 +33166,7 @@
         {
           "wireName": "inviteCount",
           "dartName": "inviteCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33174,7 +33174,7 @@
         {
           "wireName": "rank",
           "dartName": "rank",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33380,7 +33380,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33388,7 +33388,7 @@
         {
           "wireName": "shareActivityId",
           "dartName": "shareActivityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33396,7 +33396,7 @@
         {
           "wireName": "inviteCount",
           "dartName": "inviteCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33404,7 +33404,7 @@
         {
           "wireName": "rank",
           "dartName": "rank",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33419,7 +33419,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33427,7 +33427,7 @@
         {
           "wireName": "shareActivityId",
           "dartName": "shareActivityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33435,7 +33435,7 @@
         {
           "wireName": "inviteCount",
           "dartName": "inviteCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33443,7 +33443,7 @@
         {
           "wireName": "rank",
           "dartName": "rank",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33513,7 +33513,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33521,7 +33521,7 @@
         {
           "wireName": "shareActivityId",
           "dartName": "shareActivityId",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33529,7 +33529,7 @@
         {
           "wireName": "inviteCount",
           "dartName": "inviteCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33537,7 +33537,7 @@
         {
           "wireName": "rank",
           "dartName": "rank",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33803,7 +33803,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33811,7 +33811,7 @@
         {
           "wireName": "totalStoreCount",
           "dartName": "totalStoreCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33969,7 +33969,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33977,7 +33977,7 @@
         {
           "wireName": "totalStoreCount",
           "dartName": "totalStoreCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -33992,7 +33992,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34000,7 +34000,7 @@
         {
           "wireName": "totalStoreCount",
           "dartName": "totalStoreCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34046,7 +34046,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34054,7 +34054,7 @@
         {
           "wireName": "totalStoreCount",
           "dartName": "totalStoreCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34458,7 +34458,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -34474,7 +34474,7 @@
         {
           "wireName": "avgOrderValue",
           "dartName": "avgOrderValue",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -34521,7 +34521,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -34599,7 +34599,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34607,7 +34607,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34615,7 +34615,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34710,7 +34710,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -34837,7 +34837,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34845,7 +34845,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34853,7 +34853,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34868,7 +34868,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34876,7 +34876,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34884,7 +34884,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34962,7 +34962,7 @@
         {
           "wireName": "id",
           "dartName": "id",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34970,7 +34970,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -34978,7 +34978,7 @@
         {
           "wireName": "orderCount",
           "dartName": "orderCount",
-          "dartType": "double?",
+          "dartType": "String?",
           "gqlType": "Decimal",
           "isNonNull": false,
           "isList": false
@@ -35745,7 +35745,7 @@
         {
           "wireName": "value",
           "dartName": "value",
-          "dartType": "double",
+          "dartType": "String",
           "gqlType": "Decimal",
           "isNonNull": true,
           "isList": false
@@ -37457,7 +37457,7 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "orderCount",
@@ -37595,42 +37595,42 @@
         {
           "wireName": "totalIncome",
           "dartName": "totalIncome",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "technicalServiceFeeRate",
           "dartName": "technicalServiceFeeRate",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "technicalServiceFee",
           "dartName": "technicalServiceFee",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "merchantMarketingFee",
           "dartName": "merchantMarketingFee",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "otherAdjustments",
           "dartName": "otherAdjustments",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "packingFee",
           "dartName": "packingFee",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "deliveryFee",
           "dartName": "deliveryFee",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "settlementPrice",
           "dartName": "settlementPrice",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "remarks",
@@ -37800,7 +37800,7 @@
         {
           "wireName": "amountDifference",
           "dartName": "amountDifference",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "matchedDisplay",
@@ -38498,17 +38498,17 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "discountRemark",
@@ -38626,22 +38626,22 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "totalCount",
@@ -38690,7 +38690,7 @@
         {
           "wireName": "totalSalesAmount",
           "dartName": "totalSalesAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "totalOrderCount",
@@ -38778,22 +38778,22 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "paidActualAmount",
           "dartName": "paidActualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "totalCount",
@@ -38912,17 +38912,17 @@
         {
           "wireName": "totalAmount",
           "dartName": "totalAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "discountAmount",
           "dartName": "discountAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "actualAmount",
           "dartName": "actualAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "orderRemark",
@@ -39089,7 +39089,7 @@
         {
           "wireName": "salesAmount",
           "dartName": "salesAmount",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "wireName": "orderCount",

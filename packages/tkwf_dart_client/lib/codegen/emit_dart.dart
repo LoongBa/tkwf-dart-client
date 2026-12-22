@@ -88,6 +88,57 @@ class _QeField {
   final String? enumDartType;
 }
 
+const Set<String> _scalarWireKinds = {
+  'string',
+  'number',
+  'bigint',
+  'boolean',
+  'decimal',
+  'date-time',
+  'date',
+  'any',
+};
+
+Map<String, String> _resolveScalarWires(ContractIR ir) {
+  final raw = ir.scalarWires;
+  if (raw == null) return kDefaultScalarWires;
+  if (raw.keys.toSet().length != kDefaultScalarWires.length ||
+      raw.keys.any((k) => !kDefaultScalarWires.containsKey(k))) {
+    throw IrFormatError('IR scalarWires 必须为固定全量映射（fail-loud）');
+  }
+  for (final entry in raw.entries) {
+    if (!_scalarWireKinds.contains(entry.value)) {
+      throw IrFormatError('IR scalarWires.${entry.key} 非法：${entry.value}');
+    }
+  }
+  return raw;
+}
+
+String? _expectedOperatorFamily(
+  String gqlType,
+  Set<String> enumNames,
+  Map<String, String> scalarWires,
+) {
+  if (enumNames.contains(gqlType)) return 'enum';
+  final wire = scalarWires[gqlType];
+  switch (wire) {
+    case 'string':
+      return 'string';
+    case 'number':
+    case 'bigint':
+      return 'number';
+    case 'decimal':
+      return 'decimal';
+    case 'date-time':
+    case 'date':
+      return 'date';
+    case 'boolean':
+      return 'boolean';
+    default:
+      return null;
+  }
+}
+
 class _EmitPlan {
   _EmitPlan(this.ir) {
     for (final type in ir.types) {
@@ -133,6 +184,30 @@ class _EmitPlan {
       ..._enumNames,
     ]..sort(_compareText);
     _typeNaming = TypeNaming(schemaNames);
+
+    // v4.10.180 (ADR162): per-field operatorFamily must agree with scalarWires
+    // (legacy IR without scalarWires uses the same default table as ts-client).
+    final scalarWires = _resolveScalarWires(ir);
+    for (final entity in ir.queryableEntities) {
+      for (final f in entity.fields) {
+        final gqlName = namedType(f.gqlType);
+        final expected =
+            _expectedOperatorFamily(gqlName, _enumNames, scalarWires);
+        if (expected == null) {
+          throw IrFormatError(
+            'IR 可查询实体 "${entity.name}" 字段 "${f.name}" 类型 "$gqlName" '
+            '在 scalarWires 中无操作符族（fail-loud）',
+          );
+        }
+        if (f.operatorFamily != expected) {
+          throw IrFormatError(
+            'IR 可查询实体 "${entity.name}" 字段 "${f.name}" '
+            'operatorFamily "${f.operatorFamily}" 与 scalarWires 不一致'
+            '（期望 "$expected"，gqlType=$gqlName；fail-loud）',
+          );
+        }
+      }
+    }
 
     for (final e in ir.enums) {
       final dartName = _typeNaming.dartName(e.name);
@@ -354,6 +429,7 @@ class _EmitPlan {
       case 'Url':
       case 'URL':
       case 'LocalDate':
+      case 'Decimal':
         return 'String';
       case 'Int':
       case 'Byte':
@@ -361,7 +437,6 @@ class _EmitPlan {
       case 'Long':
         return 'int';
       case 'Float':
-      case 'Decimal':
         return 'double';
       case 'DateTime':
         return 'DateTime';
@@ -467,8 +542,9 @@ class _EmitPlan {
       case 'Long':
         return 'tkwfDecodeInt($expr, $path)';
       case 'Float':
-      case 'Decimal':
         return 'tkwfDecodeDouble($expr, $path)';
+      case 'Decimal':
+        return 'tkwfDecodeDecimal($expr, $path)';
       case 'DateTime':
         return 'tkwfDecodeDateTime($expr, $path)';
       case 'Boolean':
@@ -885,6 +961,8 @@ String _operatorClassFor(_QeField field) {
       return 'StringFieldOperators';
     case 'number':
       return 'NumberFieldOperators';
+    case 'decimal':
+      return 'DecimalFieldOperators';
     case 'date':
       return 'DateFieldOperators';
     case 'boolean':

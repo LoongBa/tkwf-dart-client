@@ -310,9 +310,9 @@ class ActivityParticipationCountAvgFields {
     this.participantCount,
   });
 
-  final double? id;
-  final double? activityId;
-  final double? participantCount;
+  final String? id;
+  final String? activityId;
+  final String? participantCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -323,9 +323,9 @@ class ActivityParticipationCountAvgFields {
 
   factory ActivityParticipationCountAvgFields.fromJson(Map<String, dynamic> json) {
     return ActivityParticipationCountAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ActivityParticipationCountAvgFields.id'),
-      activityId: json['activityId'] == null ? null : tkwfDecodeDouble(json['activityId'], 'ActivityParticipationCountAvgFields.activityId'),
-      participantCount: json['participantCount'] == null ? null : tkwfDecodeDouble(json['participantCount'], 'ActivityParticipationCountAvgFields.participantCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ActivityParticipationCountAvgFields.id'),
+      activityId: json['activityId'] == null ? null : tkwfDecodeDecimal(json['activityId'], 'ActivityParticipationCountAvgFields.activityId'),
+      participantCount: json['participantCount'] == null ? null : tkwfDecodeDecimal(json['participantCount'], 'ActivityParticipationCountAvgFields.participantCount'),
     );
   }
 
@@ -525,9 +525,9 @@ class ActivityParticipationCountMaxFields {
     this.participantCount,
   });
 
-  final double? id;
-  final double? activityId;
-  final double? participantCount;
+  final String? id;
+  final String? activityId;
+  final String? participantCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -538,9 +538,9 @@ class ActivityParticipationCountMaxFields {
 
   factory ActivityParticipationCountMaxFields.fromJson(Map<String, dynamic> json) {
     return ActivityParticipationCountMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ActivityParticipationCountMaxFields.id'),
-      activityId: json['activityId'] == null ? null : tkwfDecodeDouble(json['activityId'], 'ActivityParticipationCountMaxFields.activityId'),
-      participantCount: json['participantCount'] == null ? null : tkwfDecodeDouble(json['participantCount'], 'ActivityParticipationCountMaxFields.participantCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ActivityParticipationCountMaxFields.id'),
+      activityId: json['activityId'] == null ? null : tkwfDecodeDecimal(json['activityId'], 'ActivityParticipationCountMaxFields.activityId'),
+      participantCount: json['participantCount'] == null ? null : tkwfDecodeDecimal(json['participantCount'], 'ActivityParticipationCountMaxFields.participantCount'),
     );
   }
 
@@ -560,9 +560,9 @@ class ActivityParticipationCountMinFields {
     this.participantCount,
   });
 
-  final double? id;
-  final double? activityId;
-  final double? participantCount;
+  final String? id;
+  final String? activityId;
+  final String? participantCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -573,9 +573,9 @@ class ActivityParticipationCountMinFields {
 
   factory ActivityParticipationCountMinFields.fromJson(Map<String, dynamic> json) {
     return ActivityParticipationCountMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ActivityParticipationCountMinFields.id'),
-      activityId: json['activityId'] == null ? null : tkwfDecodeDouble(json['activityId'], 'ActivityParticipationCountMinFields.activityId'),
-      participantCount: json['participantCount'] == null ? null : tkwfDecodeDouble(json['participantCount'], 'ActivityParticipationCountMinFields.participantCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ActivityParticipationCountMinFields.id'),
+      activityId: json['activityId'] == null ? null : tkwfDecodeDecimal(json['activityId'], 'ActivityParticipationCountMinFields.activityId'),
+      participantCount: json['participantCount'] == null ? null : tkwfDecodeDecimal(json['participantCount'], 'ActivityParticipationCountMinFields.participantCount'),
     );
   }
 
@@ -645,9 +645,9 @@ class ActivityParticipationCountSumFields {
     this.participantCount,
   });
 
-  final double? id;
-  final double? activityId;
-  final double? participantCount;
+  final String? id;
+  final String? activityId;
+  final String? participantCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -658,9 +658,9 @@ class ActivityParticipationCountSumFields {
 
   factory ActivityParticipationCountSumFields.fromJson(Map<String, dynamic> json) {
     return ActivityParticipationCountSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ActivityParticipationCountSumFields.id'),
-      activityId: json['activityId'] == null ? null : tkwfDecodeDouble(json['activityId'], 'ActivityParticipationCountSumFields.activityId'),
-      participantCount: json['participantCount'] == null ? null : tkwfDecodeDouble(json['participantCount'], 'ActivityParticipationCountSumFields.participantCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ActivityParticipationCountSumFields.id'),
+      activityId: json['activityId'] == null ? null : tkwfDecodeDecimal(json['activityId'], 'ActivityParticipationCountSumFields.activityId'),
+      participantCount: json['participantCount'] == null ? null : tkwfDecodeDecimal(json['participantCount'], 'ActivityParticipationCountSumFields.participantCount'),
     );
   }
 
@@ -695,7 +695,7 @@ class ActivityPrizeDto {
   final int activityId;
   final PrizeTypeEnum prizeType;
   final String prizeName;
-  final double prizeValue;
+  final String prizeValue;
   final int? totalQuantity;
   final int? remainingQuantity;
   final DateTime createTime;
@@ -726,7 +726,7 @@ class ActivityPrizeDto {
       activityId: tkwfDecodeInt(json['activityId'], 'ActivityPrizeDto.activityId'),
       prizeType: PrizeTypeEnum.fromWire(tkwfDecodeString(json['prizeType'], 'ActivityPrizeDto.prizeType')),
       prizeName: tkwfDecodeString(json['prizeName'], 'ActivityPrizeDto.prizeName'),
-      prizeValue: tkwfDecodeDouble(json['prizeValue'], 'ActivityPrizeDto.prizeValue'),
+      prizeValue: tkwfDecodeDecimal(json['prizeValue'], 'ActivityPrizeDto.prizeValue'),
       totalQuantity: json['totalQuantity'] == null ? null : tkwfDecodeInt(json['totalQuantity'], 'ActivityPrizeDto.totalQuantity'),
       remainingQuantity: json['remainingQuantity'] == null ? null : tkwfDecodeInt(json['remainingQuantity'], 'ActivityPrizeDto.remainingQuantity'),
       createTime: tkwfDecodeDateTime(json['createTime'], 'ActivityPrizeDto.createTime'),
@@ -761,10 +761,10 @@ class AnalysisMetricDto {
     required this.monthAvg,
   });
 
-  final double value;
+  final String value;
   final double dayChangePct;
   final double weekChangePct;
-  final double monthAvg;
+  final String monthAvg;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -776,10 +776,10 @@ class AnalysisMetricDto {
 
   factory AnalysisMetricDto.fromJson(Map<String, dynamic> json) {
     return AnalysisMetricDto(
-      value: tkwfDecodeDouble(json['value'], 'AnalysisMetricDto.value'),
+      value: tkwfDecodeDecimal(json['value'], 'AnalysisMetricDto.value'),
       dayChangePct: tkwfDecodeDouble(json['dayChangePct'], 'AnalysisMetricDto.dayChangePct'),
       weekChangePct: tkwfDecodeDouble(json['weekChangePct'], 'AnalysisMetricDto.weekChangePct'),
-      monthAvg: tkwfDecodeDouble(json['monthAvg'], 'AnalysisMetricDto.monthAvg'),
+      monthAvg: tkwfDecodeDecimal(json['monthAvg'], 'AnalysisMetricDto.monthAvg'),
     );
   }
 
@@ -1254,9 +1254,9 @@ class BalanceActivityDto {
   final int id;
   final String merchantUId;
   final String activityName;
-  final double rechargeAmount;
-  final double bonusAmount;
-  final double totalAmount;
+  final String rechargeAmount;
+  final String bonusAmount;
+  final String totalAmount;
   final String? description;
   final DateTime validStartTime;
   final DateTime validEndTime;
@@ -1297,9 +1297,9 @@ class BalanceActivityDto {
       id: tkwfDecodeInt(json['id'], 'BalanceActivityDto.id'),
       merchantUId: tkwfDecodeString(json['merchantUId'], 'BalanceActivityDto.merchantUId'),
       activityName: tkwfDecodeString(json['activityName'], 'BalanceActivityDto.activityName'),
-      rechargeAmount: tkwfDecodeDouble(json['rechargeAmount'], 'BalanceActivityDto.rechargeAmount'),
-      bonusAmount: tkwfDecodeDouble(json['bonusAmount'], 'BalanceActivityDto.bonusAmount'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'BalanceActivityDto.totalAmount'),
+      rechargeAmount: tkwfDecodeDecimal(json['rechargeAmount'], 'BalanceActivityDto.rechargeAmount'),
+      bonusAmount: tkwfDecodeDecimal(json['bonusAmount'], 'BalanceActivityDto.bonusAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'BalanceActivityDto.totalAmount'),
       description: json['description'] == null ? null : tkwfDecodeString(json['description'], 'BalanceActivityDto.description'),
       validStartTime: tkwfDecodeDateTime(json['validStartTime'], 'BalanceActivityDto.validStartTime'),
       validEndTime: tkwfDecodeDateTime(json['validEndTime'], 'BalanceActivityDto.validEndTime'),
@@ -1405,9 +1405,9 @@ class BalanceLogDto {
   final String memberUId;
   final int balanceAccountId;
   final BalanceChangeTypeEnum changeType;
-  final double changeAmount;
-  final double balanceBefore;
-  final double balanceAfter;
+  final String changeAmount;
+  final String balanceBefore;
+  final String balanceAfter;
   final String title;
   final String? description;
   final BalanceSourceEnum source;
@@ -1446,9 +1446,9 @@ class BalanceLogDto {
       memberUId: tkwfDecodeString(json['memberUId'], 'BalanceLogDto.memberUId'),
       balanceAccountId: tkwfDecodeInt(json['balanceAccountId'], 'BalanceLogDto.balanceAccountId'),
       changeType: BalanceChangeTypeEnum.fromWire(tkwfDecodeString(json['changeType'], 'BalanceLogDto.changeType')),
-      changeAmount: tkwfDecodeDouble(json['changeAmount'], 'BalanceLogDto.changeAmount'),
-      balanceBefore: tkwfDecodeDouble(json['balanceBefore'], 'BalanceLogDto.balanceBefore'),
-      balanceAfter: tkwfDecodeDouble(json['balanceAfter'], 'BalanceLogDto.balanceAfter'),
+      changeAmount: tkwfDecodeDecimal(json['changeAmount'], 'BalanceLogDto.changeAmount'),
+      balanceBefore: tkwfDecodeDecimal(json['balanceBefore'], 'BalanceLogDto.balanceBefore'),
+      balanceAfter: tkwfDecodeDecimal(json['balanceAfter'], 'BalanceLogDto.balanceAfter'),
       title: tkwfDecodeString(json['title'], 'BalanceLogDto.title'),
       description: json['description'] == null ? null : tkwfDecodeString(json['description'], 'BalanceLogDto.description'),
       source: BalanceSourceEnum.fromWire(tkwfDecodeString(json['source'], 'BalanceLogDto.source')),
@@ -1568,7 +1568,7 @@ class CategorySalesView {
   final String bizDate;
   final String projectName;
   final String groupName;
-  final double totalAmount;
+  final String totalAmount;
   final int orderCount;
   final bool isFromPersistentSource;
 
@@ -1589,7 +1589,7 @@ class CategorySalesView {
       bizDate: tkwfDecodeString(json['bizDate'], 'CategorySalesView.bizDate'),
       projectName: tkwfDecodeString(json['projectName'], 'CategorySalesView.projectName'),
       groupName: tkwfDecodeString(json['groupName'], 'CategorySalesView.groupName'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'CategorySalesView.totalAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesView.totalAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'CategorySalesView.orderCount'),
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'CategorySalesView.isFromPersistentSource'),
     );
@@ -1660,9 +1660,9 @@ class CategorySalesViewAvgFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? orderCount;
+  final String? id;
+  final String? totalAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -1673,9 +1673,9 @@ class CategorySalesViewAvgFields {
 
   factory CategorySalesViewAvgFields.fromJson(Map<String, dynamic> json) {
     return CategorySalesViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CategorySalesViewAvgFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'CategorySalesViewAvgFields.totalAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'CategorySalesViewAvgFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CategorySalesViewAvgFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesViewAvgFields.totalAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'CategorySalesViewAvgFields.orderCount'),
     );
   }
 
@@ -1744,7 +1744,7 @@ class CategorySalesViewDto {
   final String bizDate;
   final String projectName;
   final String groupName;
-  final double totalAmount;
+  final String totalAmount;
   final int orderCount;
 
   /// Dart field name → GraphQL wire field name.
@@ -1765,7 +1765,7 @@ class CategorySalesViewDto {
       bizDate: tkwfDecodeString(json['bizDate'], 'CategorySalesViewDto.bizDate'),
       projectName: tkwfDecodeString(json['projectName'], 'CategorySalesViewDto.projectName'),
       groupName: tkwfDecodeString(json['groupName'], 'CategorySalesViewDto.groupName'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'CategorySalesViewDto.totalAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesViewDto.totalAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'CategorySalesViewDto.orderCount'),
     );
   }
@@ -1885,9 +1885,9 @@ class CategorySalesViewMaxFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? orderCount;
+  final String? id;
+  final String? totalAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -1898,9 +1898,9 @@ class CategorySalesViewMaxFields {
 
   factory CategorySalesViewMaxFields.fromJson(Map<String, dynamic> json) {
     return CategorySalesViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CategorySalesViewMaxFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'CategorySalesViewMaxFields.totalAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'CategorySalesViewMaxFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CategorySalesViewMaxFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesViewMaxFields.totalAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'CategorySalesViewMaxFields.orderCount'),
     );
   }
 
@@ -1920,9 +1920,9 @@ class CategorySalesViewMinFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? orderCount;
+  final String? id;
+  final String? totalAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -1933,9 +1933,9 @@ class CategorySalesViewMinFields {
 
   factory CategorySalesViewMinFields.fromJson(Map<String, dynamic> json) {
     return CategorySalesViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CategorySalesViewMinFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'CategorySalesViewMinFields.totalAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'CategorySalesViewMinFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CategorySalesViewMinFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesViewMinFields.totalAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'CategorySalesViewMinFields.orderCount'),
     );
   }
 
@@ -2010,9 +2010,9 @@ class CategorySalesViewSumFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? orderCount;
+  final String? id;
+  final String? totalAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -2023,9 +2023,9 @@ class CategorySalesViewSumFields {
 
   factory CategorySalesViewSumFields.fromJson(Map<String, dynamic> json) {
     return CategorySalesViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CategorySalesViewSumFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'CategorySalesViewSumFields.totalAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'CategorySalesViewSumFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CategorySalesViewSumFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'CategorySalesViewSumFields.totalAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'CategorySalesViewSumFields.orderCount'),
     );
   }
 
@@ -2216,8 +2216,8 @@ class CouponAssignmentDto {
   final String couponCode;
   final String couponName;
   final CouponTypeEnum couponType;
-  final double faceValue;
-  final double? discountRate;
+  final String faceValue;
+  final String? discountRate;
   final String? usageDescription;
   final CouponStatusEnum status;
   final ClaimSourceEnum claimSource;
@@ -2265,8 +2265,8 @@ class CouponAssignmentDto {
       couponCode: tkwfDecodeString(json['couponCode'], 'CouponAssignmentDto.couponCode'),
       couponName: tkwfDecodeString(json['couponName'], 'CouponAssignmentDto.couponName'),
       couponType: CouponTypeEnum.fromWire(tkwfDecodeString(json['couponType'], 'CouponAssignmentDto.couponType')),
-      faceValue: tkwfDecodeDouble(json['faceValue'], 'CouponAssignmentDto.faceValue'),
-      discountRate: json['discountRate'] == null ? null : tkwfDecodeDouble(json['discountRate'], 'CouponAssignmentDto.discountRate'),
+      faceValue: tkwfDecodeDecimal(json['faceValue'], 'CouponAssignmentDto.faceValue'),
+      discountRate: json['discountRate'] == null ? null : tkwfDecodeDecimal(json['discountRate'], 'CouponAssignmentDto.discountRate'),
       usageDescription: json['usageDescription'] == null ? null : tkwfDecodeString(json['usageDescription'], 'CouponAssignmentDto.usageDescription'),
       status: CouponStatusEnum.fromWire(tkwfDecodeString(json['status'], 'CouponAssignmentDto.status')),
       claimSource: ClaimSourceEnum.fromWire(tkwfDecodeString(json['claimSource'], 'CouponAssignmentDto.claimSource')),
@@ -2339,9 +2339,9 @@ class CouponDefinitionDto {
   final CouponTypeEnum couponType;
   final String couponName;
   final String? description;
-  final double faceValue;
-  final double? discountRate;
-  final double? minConsumption;
+  final String faceValue;
+  final String? discountRate;
+  final String? minConsumption;
   final String? usageDescription;
   final int? validDays;
   final DateTime? validStartTime;
@@ -2388,9 +2388,9 @@ class CouponDefinitionDto {
       couponType: CouponTypeEnum.fromWire(tkwfDecodeString(json['couponType'], 'CouponDefinitionDto.couponType')),
       couponName: tkwfDecodeString(json['couponName'], 'CouponDefinitionDto.couponName'),
       description: json['description'] == null ? null : tkwfDecodeString(json['description'], 'CouponDefinitionDto.description'),
-      faceValue: tkwfDecodeDouble(json['faceValue'], 'CouponDefinitionDto.faceValue'),
-      discountRate: json['discountRate'] == null ? null : tkwfDecodeDouble(json['discountRate'], 'CouponDefinitionDto.discountRate'),
-      minConsumption: json['minConsumption'] == null ? null : tkwfDecodeDouble(json['minConsumption'], 'CouponDefinitionDto.minConsumption'),
+      faceValue: tkwfDecodeDecimal(json['faceValue'], 'CouponDefinitionDto.faceValue'),
+      discountRate: json['discountRate'] == null ? null : tkwfDecodeDecimal(json['discountRate'], 'CouponDefinitionDto.discountRate'),
+      minConsumption: json['minConsumption'] == null ? null : tkwfDecodeDecimal(json['minConsumption'], 'CouponDefinitionDto.minConsumption'),
       usageDescription: json['usageDescription'] == null ? null : tkwfDecodeString(json['usageDescription'], 'CouponDefinitionDto.usageDescription'),
       validDays: json['validDays'] == null ? null : tkwfDecodeInt(json['validDays'], 'CouponDefinitionDto.validDays'),
       validStartTime: json['validStartTime'] == null ? null : tkwfDecodeDateTime(json['validStartTime'], 'CouponDefinitionDto.validStartTime'),
@@ -2606,14 +2606,14 @@ class CouponReconLog {
   final String consumptionStoreId;
   final String consumptionStoreName;
   final String orderType;
-  final double totalIncome;
-  final double technicalServiceFeeRate;
-  final double technicalServiceFee;
-  final double merchantMarketingFee;
-  final double otherAdjustments;
-  final double packingFee;
-  final double deliveryFee;
-  final double settlementPrice;
+  final String totalIncome;
+  final String technicalServiceFeeRate;
+  final String technicalServiceFee;
+  final String merchantMarketingFee;
+  final String otherAdjustments;
+  final String packingFee;
+  final String deliveryFee;
+  final String settlementPrice;
   final String remarks;
   final String billingCycle;
   final String billingPeriodIdentifier;
@@ -2679,14 +2679,14 @@ class CouponReconLog {
       consumptionStoreId: tkwfDecodeString(json['consumptionStoreId'], 'CouponReconLog.consumptionStoreId'),
       consumptionStoreName: tkwfDecodeString(json['consumptionStoreName'], 'CouponReconLog.consumptionStoreName'),
       orderType: tkwfDecodeString(json['orderType'], 'CouponReconLog.orderType'),
-      totalIncome: tkwfDecodeDouble(json['totalIncome'], 'CouponReconLog.totalIncome'),
-      technicalServiceFeeRate: tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLog.technicalServiceFeeRate'),
-      technicalServiceFee: tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLog.technicalServiceFee'),
-      merchantMarketingFee: tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLog.merchantMarketingFee'),
-      otherAdjustments: tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLog.otherAdjustments'),
-      packingFee: tkwfDecodeDouble(json['packingFee'], 'CouponReconLog.packingFee'),
-      deliveryFee: tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLog.deliveryFee'),
-      settlementPrice: tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLog.settlementPrice'),
+      totalIncome: tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLog.totalIncome'),
+      technicalServiceFeeRate: tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLog.technicalServiceFeeRate'),
+      technicalServiceFee: tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLog.technicalServiceFee'),
+      merchantMarketingFee: tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLog.merchantMarketingFee'),
+      otherAdjustments: tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLog.otherAdjustments'),
+      packingFee: tkwfDecodeDecimal(json['packingFee'], 'CouponReconLog.packingFee'),
+      deliveryFee: tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLog.deliveryFee'),
+      settlementPrice: tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLog.settlementPrice'),
       remarks: tkwfDecodeString(json['remarks'], 'CouponReconLog.remarks'),
       billingCycle: tkwfDecodeString(json['billingCycle'], 'CouponReconLog.billingCycle'),
       billingPeriodIdentifier: tkwfDecodeString(json['billingPeriodIdentifier'], 'CouponReconLog.billingPeriodIdentifier'),
@@ -2796,15 +2796,15 @@ class CouponReconLogAvgFields {
     this.settlementPrice,
   });
 
-  final double? id;
-  final double? totalIncome;
-  final double? technicalServiceFeeRate;
-  final double? technicalServiceFee;
-  final double? merchantMarketingFee;
-  final double? otherAdjustments;
-  final double? packingFee;
-  final double? deliveryFee;
-  final double? settlementPrice;
+  final String? id;
+  final String? totalIncome;
+  final String? technicalServiceFeeRate;
+  final String? technicalServiceFee;
+  final String? merchantMarketingFee;
+  final String? otherAdjustments;
+  final String? packingFee;
+  final String? deliveryFee;
+  final String? settlementPrice;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -2821,15 +2821,15 @@ class CouponReconLogAvgFields {
 
   factory CouponReconLogAvgFields.fromJson(Map<String, dynamic> json) {
     return CouponReconLogAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconLogAvgFields.id'),
-      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogAvgFields.totalIncome'),
-      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogAvgFields.technicalServiceFeeRate'),
-      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogAvgFields.technicalServiceFee'),
-      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogAvgFields.merchantMarketingFee'),
-      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogAvgFields.otherAdjustments'),
-      packingFee: json['packingFee'] == null ? null : tkwfDecodeDouble(json['packingFee'], 'CouponReconLogAvgFields.packingFee'),
-      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogAvgFields.deliveryFee'),
-      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogAvgFields.settlementPrice'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconLogAvgFields.id'),
+      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogAvgFields.totalIncome'),
+      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogAvgFields.technicalServiceFeeRate'),
+      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogAvgFields.technicalServiceFee'),
+      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogAvgFields.merchantMarketingFee'),
+      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogAvgFields.otherAdjustments'),
+      packingFee: json['packingFee'] == null ? null : tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogAvgFields.packingFee'),
+      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogAvgFields.deliveryFee'),
+      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogAvgFields.settlementPrice'),
     );
   }
 
@@ -2941,14 +2941,14 @@ class CouponReconLogDto {
   final String consumptionStoreId;
   final String consumptionStoreName;
   final String orderType;
-  final double totalIncome;
-  final double technicalServiceFeeRate;
-  final double technicalServiceFee;
-  final double merchantMarketingFee;
-  final double otherAdjustments;
-  final double packingFee;
-  final double deliveryFee;
-  final double settlementPrice;
+  final String totalIncome;
+  final String technicalServiceFeeRate;
+  final String technicalServiceFee;
+  final String merchantMarketingFee;
+  final String otherAdjustments;
+  final String packingFee;
+  final String deliveryFee;
+  final String settlementPrice;
   final String remarks;
   final String billingCycle;
   final String billingPeriodIdentifier;
@@ -3012,14 +3012,14 @@ class CouponReconLogDto {
       consumptionStoreId: tkwfDecodeString(json['consumptionStoreId'], 'CouponReconLogDto.consumptionStoreId'),
       consumptionStoreName: tkwfDecodeString(json['consumptionStoreName'], 'CouponReconLogDto.consumptionStoreName'),
       orderType: tkwfDecodeString(json['orderType'], 'CouponReconLogDto.orderType'),
-      totalIncome: tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogDto.totalIncome'),
-      technicalServiceFeeRate: tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogDto.technicalServiceFeeRate'),
-      technicalServiceFee: tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogDto.technicalServiceFee'),
-      merchantMarketingFee: tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogDto.merchantMarketingFee'),
-      otherAdjustments: tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogDto.otherAdjustments'),
-      packingFee: tkwfDecodeDouble(json['packingFee'], 'CouponReconLogDto.packingFee'),
-      deliveryFee: tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogDto.deliveryFee'),
-      settlementPrice: tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogDto.settlementPrice'),
+      totalIncome: tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogDto.totalIncome'),
+      technicalServiceFeeRate: tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogDto.technicalServiceFeeRate'),
+      technicalServiceFee: tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogDto.technicalServiceFee'),
+      merchantMarketingFee: tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogDto.merchantMarketingFee'),
+      otherAdjustments: tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogDto.otherAdjustments'),
+      packingFee: tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogDto.packingFee'),
+      deliveryFee: tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogDto.deliveryFee'),
+      settlementPrice: tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogDto.settlementPrice'),
       remarks: tkwfDecodeString(json['remarks'], 'CouponReconLogDto.remarks'),
       billingCycle: tkwfDecodeString(json['billingCycle'], 'CouponReconLogDto.billingCycle'),
       billingPeriodIdentifier: tkwfDecodeString(json['billingPeriodIdentifier'], 'CouponReconLogDto.billingPeriodIdentifier'),
@@ -3341,14 +3341,14 @@ class CouponReconLogInput {
   final String consumptionStoreId;
   final String consumptionStoreName;
   final String orderType;
-  final double totalIncome;
-  final double technicalServiceFeeRate;
-  final double technicalServiceFee;
-  final double merchantMarketingFee;
-  final double otherAdjustments;
-  final double packingFee;
-  final double deliveryFee;
-  final double settlementPrice;
+  final String totalIncome;
+  final String technicalServiceFeeRate;
+  final String technicalServiceFee;
+  final String merchantMarketingFee;
+  final String otherAdjustments;
+  final String packingFee;
+  final String deliveryFee;
+  final String settlementPrice;
   final String remarks;
   final String billingCycle;
   final String billingPeriodIdentifier;
@@ -3414,14 +3414,14 @@ class CouponReconLogInput {
       consumptionStoreId: tkwfDecodeString(json['consumptionStoreId'], 'CouponReconLogInput.consumptionStoreId'),
       consumptionStoreName: tkwfDecodeString(json['consumptionStoreName'], 'CouponReconLogInput.consumptionStoreName'),
       orderType: tkwfDecodeString(json['orderType'], 'CouponReconLogInput.orderType'),
-      totalIncome: tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogInput.totalIncome'),
-      technicalServiceFeeRate: tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogInput.technicalServiceFeeRate'),
-      technicalServiceFee: tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogInput.technicalServiceFee'),
-      merchantMarketingFee: tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogInput.merchantMarketingFee'),
-      otherAdjustments: tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogInput.otherAdjustments'),
-      packingFee: tkwfDecodeDouble(json['packingFee'], 'CouponReconLogInput.packingFee'),
-      deliveryFee: tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogInput.deliveryFee'),
-      settlementPrice: tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogInput.settlementPrice'),
+      totalIncome: tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogInput.totalIncome'),
+      technicalServiceFeeRate: tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogInput.technicalServiceFeeRate'),
+      technicalServiceFee: tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogInput.technicalServiceFee'),
+      merchantMarketingFee: tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogInput.merchantMarketingFee'),
+      otherAdjustments: tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogInput.otherAdjustments'),
+      packingFee: tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogInput.packingFee'),
+      deliveryFee: tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogInput.deliveryFee'),
+      settlementPrice: tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogInput.settlementPrice'),
       remarks: tkwfDecodeString(json['remarks'], 'CouponReconLogInput.remarks'),
       billingCycle: tkwfDecodeString(json['billingCycle'], 'CouponReconLogInput.billingCycle'),
       billingPeriodIdentifier: tkwfDecodeString(json['billingPeriodIdentifier'], 'CouponReconLogInput.billingPeriodIdentifier'),
@@ -3486,15 +3486,15 @@ class CouponReconLogMaxFields {
     this.settlementPrice,
   });
 
-  final double? id;
-  final double? totalIncome;
-  final double? technicalServiceFeeRate;
-  final double? technicalServiceFee;
-  final double? merchantMarketingFee;
-  final double? otherAdjustments;
-  final double? packingFee;
-  final double? deliveryFee;
-  final double? settlementPrice;
+  final String? id;
+  final String? totalIncome;
+  final String? technicalServiceFeeRate;
+  final String? technicalServiceFee;
+  final String? merchantMarketingFee;
+  final String? otherAdjustments;
+  final String? packingFee;
+  final String? deliveryFee;
+  final String? settlementPrice;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -3511,15 +3511,15 @@ class CouponReconLogMaxFields {
 
   factory CouponReconLogMaxFields.fromJson(Map<String, dynamic> json) {
     return CouponReconLogMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconLogMaxFields.id'),
-      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogMaxFields.totalIncome'),
-      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogMaxFields.technicalServiceFeeRate'),
-      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogMaxFields.technicalServiceFee'),
-      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogMaxFields.merchantMarketingFee'),
-      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogMaxFields.otherAdjustments'),
-      packingFee: json['packingFee'] == null ? null : tkwfDecodeDouble(json['packingFee'], 'CouponReconLogMaxFields.packingFee'),
-      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogMaxFields.deliveryFee'),
-      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogMaxFields.settlementPrice'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconLogMaxFields.id'),
+      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogMaxFields.totalIncome'),
+      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogMaxFields.technicalServiceFeeRate'),
+      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogMaxFields.technicalServiceFee'),
+      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogMaxFields.merchantMarketingFee'),
+      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogMaxFields.otherAdjustments'),
+      packingFee: json['packingFee'] == null ? null : tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogMaxFields.packingFee'),
+      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogMaxFields.deliveryFee'),
+      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogMaxFields.settlementPrice'),
     );
   }
 
@@ -3551,15 +3551,15 @@ class CouponReconLogMinFields {
     this.settlementPrice,
   });
 
-  final double? id;
-  final double? totalIncome;
-  final double? technicalServiceFeeRate;
-  final double? technicalServiceFee;
-  final double? merchantMarketingFee;
-  final double? otherAdjustments;
-  final double? packingFee;
-  final double? deliveryFee;
-  final double? settlementPrice;
+  final String? id;
+  final String? totalIncome;
+  final String? technicalServiceFeeRate;
+  final String? technicalServiceFee;
+  final String? merchantMarketingFee;
+  final String? otherAdjustments;
+  final String? packingFee;
+  final String? deliveryFee;
+  final String? settlementPrice;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -3576,15 +3576,15 @@ class CouponReconLogMinFields {
 
   factory CouponReconLogMinFields.fromJson(Map<String, dynamic> json) {
     return CouponReconLogMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconLogMinFields.id'),
-      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogMinFields.totalIncome'),
-      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogMinFields.technicalServiceFeeRate'),
-      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogMinFields.technicalServiceFee'),
-      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogMinFields.merchantMarketingFee'),
-      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogMinFields.otherAdjustments'),
-      packingFee: json['packingFee'] == null ? null : tkwfDecodeDouble(json['packingFee'], 'CouponReconLogMinFields.packingFee'),
-      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogMinFields.deliveryFee'),
-      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogMinFields.settlementPrice'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconLogMinFields.id'),
+      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogMinFields.totalIncome'),
+      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogMinFields.technicalServiceFeeRate'),
+      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogMinFields.technicalServiceFee'),
+      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogMinFields.merchantMarketingFee'),
+      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogMinFields.otherAdjustments'),
+      packingFee: json['packingFee'] == null ? null : tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogMinFields.packingFee'),
+      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogMinFields.deliveryFee'),
+      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogMinFields.settlementPrice'),
     );
   }
 
@@ -3796,15 +3796,15 @@ class CouponReconLogSumFields {
     this.settlementPrice,
   });
 
-  final double? id;
-  final double? totalIncome;
-  final double? technicalServiceFeeRate;
-  final double? technicalServiceFee;
-  final double? merchantMarketingFee;
-  final double? otherAdjustments;
-  final double? packingFee;
-  final double? deliveryFee;
-  final double? settlementPrice;
+  final String? id;
+  final String? totalIncome;
+  final String? technicalServiceFeeRate;
+  final String? technicalServiceFee;
+  final String? merchantMarketingFee;
+  final String? otherAdjustments;
+  final String? packingFee;
+  final String? deliveryFee;
+  final String? settlementPrice;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -3821,15 +3821,15 @@ class CouponReconLogSumFields {
 
   factory CouponReconLogSumFields.fromJson(Map<String, dynamic> json) {
     return CouponReconLogSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconLogSumFields.id'),
-      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDouble(json['totalIncome'], 'CouponReconLogSumFields.totalIncome'),
-      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDouble(json['technicalServiceFeeRate'], 'CouponReconLogSumFields.technicalServiceFeeRate'),
-      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDouble(json['technicalServiceFee'], 'CouponReconLogSumFields.technicalServiceFee'),
-      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDouble(json['merchantMarketingFee'], 'CouponReconLogSumFields.merchantMarketingFee'),
-      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDouble(json['otherAdjustments'], 'CouponReconLogSumFields.otherAdjustments'),
-      packingFee: json['packingFee'] == null ? null : tkwfDecodeDouble(json['packingFee'], 'CouponReconLogSumFields.packingFee'),
-      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDouble(json['deliveryFee'], 'CouponReconLogSumFields.deliveryFee'),
-      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDouble(json['settlementPrice'], 'CouponReconLogSumFields.settlementPrice'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconLogSumFields.id'),
+      totalIncome: json['totalIncome'] == null ? null : tkwfDecodeDecimal(json['totalIncome'], 'CouponReconLogSumFields.totalIncome'),
+      technicalServiceFeeRate: json['technicalServiceFeeRate'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFeeRate'], 'CouponReconLogSumFields.technicalServiceFeeRate'),
+      technicalServiceFee: json['technicalServiceFee'] == null ? null : tkwfDecodeDecimal(json['technicalServiceFee'], 'CouponReconLogSumFields.technicalServiceFee'),
+      merchantMarketingFee: json['merchantMarketingFee'] == null ? null : tkwfDecodeDecimal(json['merchantMarketingFee'], 'CouponReconLogSumFields.merchantMarketingFee'),
+      otherAdjustments: json['otherAdjustments'] == null ? null : tkwfDecodeDecimal(json['otherAdjustments'], 'CouponReconLogSumFields.otherAdjustments'),
+      packingFee: json['packingFee'] == null ? null : tkwfDecodeDecimal(json['packingFee'], 'CouponReconLogSumFields.packingFee'),
+      deliveryFee: json['deliveryFee'] == null ? null : tkwfDecodeDecimal(json['deliveryFee'], 'CouponReconLogSumFields.deliveryFee'),
+      settlementPrice: json['settlementPrice'] == null ? null : tkwfDecodeDecimal(json['settlementPrice'], 'CouponReconLogSumFields.settlementPrice'),
     );
   }
 
@@ -3893,7 +3893,7 @@ class CouponReconRecord {
   final DateTime updateTime;
   final bool isDeleted;
   final CouponReconLog? couponReconLog;
-  final double? amountDifference;
+  final String? amountDifference;
   final String matchedDisplay;
   final bool isFromPersistentSource;
 
@@ -3944,7 +3944,7 @@ class CouponReconRecord {
       updateTime: tkwfDecodeDateTime(json['updateTime'], 'CouponReconRecord.updateTime'),
       isDeleted: tkwfDecodeBool(json['isDeleted'], 'CouponReconRecord.isDeleted'),
       couponReconLog: json['couponReconLog'] == null ? null : CouponReconLog.fromJson(tkwfDecodeMap(json['couponReconLog'], 'CouponReconRecord.couponReconLog')),
-      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDouble(json['amountDifference'], 'CouponReconRecord.amountDifference'),
+      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDecimal(json['amountDifference'], 'CouponReconRecord.amountDifference'),
       matchedDisplay: tkwfDecodeString(json['matchedDisplay'], 'CouponReconRecord.matchedDisplay'),
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'CouponReconRecord.isFromPersistentSource'),
     );
@@ -4030,9 +4030,9 @@ class CouponReconRecordAvgFields {
     this.amountDifference,
   });
 
-  final double? id;
-  final double? matchedPaymentLogId;
-  final double? amountDifference;
+  final String? id;
+  final String? matchedPaymentLogId;
+  final String? amountDifference;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -4043,9 +4043,9 @@ class CouponReconRecordAvgFields {
 
   factory CouponReconRecordAvgFields.fromJson(Map<String, dynamic> json) {
     return CouponReconRecordAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconRecordAvgFields.id'),
-      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDouble(json['matchedPaymentLogId'], 'CouponReconRecordAvgFields.matchedPaymentLogId'),
-      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDouble(json['amountDifference'], 'CouponReconRecordAvgFields.amountDifference'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconRecordAvgFields.id'),
+      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDecimal(json['matchedPaymentLogId'], 'CouponReconRecordAvgFields.matchedPaymentLogId'),
+      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDecimal(json['amountDifference'], 'CouponReconRecordAvgFields.amountDifference'),
     );
   }
 
@@ -4505,9 +4505,9 @@ class CouponReconRecordMaxFields {
     this.amountDifference,
   });
 
-  final double? id;
-  final double? matchedPaymentLogId;
-  final double? amountDifference;
+  final String? id;
+  final String? matchedPaymentLogId;
+  final String? amountDifference;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -4518,9 +4518,9 @@ class CouponReconRecordMaxFields {
 
   factory CouponReconRecordMaxFields.fromJson(Map<String, dynamic> json) {
     return CouponReconRecordMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconRecordMaxFields.id'),
-      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDouble(json['matchedPaymentLogId'], 'CouponReconRecordMaxFields.matchedPaymentLogId'),
-      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDouble(json['amountDifference'], 'CouponReconRecordMaxFields.amountDifference'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconRecordMaxFields.id'),
+      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDecimal(json['matchedPaymentLogId'], 'CouponReconRecordMaxFields.matchedPaymentLogId'),
+      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDecimal(json['amountDifference'], 'CouponReconRecordMaxFields.amountDifference'),
     );
   }
 
@@ -4540,9 +4540,9 @@ class CouponReconRecordMinFields {
     this.amountDifference,
   });
 
-  final double? id;
-  final double? matchedPaymentLogId;
-  final double? amountDifference;
+  final String? id;
+  final String? matchedPaymentLogId;
+  final String? amountDifference;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -4553,9 +4553,9 @@ class CouponReconRecordMinFields {
 
   factory CouponReconRecordMinFields.fromJson(Map<String, dynamic> json) {
     return CouponReconRecordMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconRecordMinFields.id'),
-      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDouble(json['matchedPaymentLogId'], 'CouponReconRecordMinFields.matchedPaymentLogId'),
-      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDouble(json['amountDifference'], 'CouponReconRecordMinFields.amountDifference'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconRecordMinFields.id'),
+      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDecimal(json['matchedPaymentLogId'], 'CouponReconRecordMinFields.matchedPaymentLogId'),
+      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDecimal(json['amountDifference'], 'CouponReconRecordMinFields.amountDifference'),
     );
   }
 
@@ -4700,9 +4700,9 @@ class CouponReconRecordSumFields {
     this.amountDifference,
   });
 
-  final double? id;
-  final double? matchedPaymentLogId;
-  final double? amountDifference;
+  final String? id;
+  final String? matchedPaymentLogId;
+  final String? amountDifference;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -4713,9 +4713,9 @@ class CouponReconRecordSumFields {
 
   factory CouponReconRecordSumFields.fromJson(Map<String, dynamic> json) {
     return CouponReconRecordSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'CouponReconRecordSumFields.id'),
-      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDouble(json['matchedPaymentLogId'], 'CouponReconRecordSumFields.matchedPaymentLogId'),
-      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDouble(json['amountDifference'], 'CouponReconRecordSumFields.amountDifference'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'CouponReconRecordSumFields.id'),
+      matchedPaymentLogId: json['matchedPaymentLogId'] == null ? null : tkwfDecodeDecimal(json['matchedPaymentLogId'], 'CouponReconRecordSumFields.matchedPaymentLogId'),
+      amountDifference: json['amountDifference'] == null ? null : tkwfDecodeDecimal(json['amountDifference'], 'CouponReconRecordSumFields.amountDifference'),
     );
   }
 
@@ -4895,8 +4895,8 @@ class CouponReconTemplateModelData {
   final int unMatchedCouponCount;
   final int outScopeCouponCount;
   final int otherCouponCount;
-  final double totalCouponAmount;
-  final double matchedCouponAmount;
+  final String totalCouponAmount;
+  final String matchedCouponAmount;
   final DateTime reconciliationTime;
 
   /// Dart field name → GraphQL wire field name.
@@ -4928,8 +4928,8 @@ class CouponReconTemplateModelData {
       unMatchedCouponCount: tkwfDecodeInt(json['unMatchedCouponCount'], 'CouponReconTemplateModelData.unMatchedCouponCount'),
       outScopeCouponCount: tkwfDecodeInt(json['outScopeCouponCount'], 'CouponReconTemplateModelData.outScopeCouponCount'),
       otherCouponCount: tkwfDecodeInt(json['otherCouponCount'], 'CouponReconTemplateModelData.otherCouponCount'),
-      totalCouponAmount: tkwfDecodeDouble(json['totalCouponAmount'], 'CouponReconTemplateModelData.totalCouponAmount'),
-      matchedCouponAmount: tkwfDecodeDouble(json['matchedCouponAmount'], 'CouponReconTemplateModelData.matchedCouponAmount'),
+      totalCouponAmount: tkwfDecodeDecimal(json['totalCouponAmount'], 'CouponReconTemplateModelData.totalCouponAmount'),
+      matchedCouponAmount: tkwfDecodeDecimal(json['matchedCouponAmount'], 'CouponReconTemplateModelData.matchedCouponAmount'),
       reconciliationTime: tkwfDecodeDateTime(json['reconciliationTime'], 'CouponReconTemplateModelData.reconciliationTime'),
     );
   }
@@ -5141,7 +5141,7 @@ class DailySalesTrendValueDto {
   });
 
   final String bizDate;
-  final double totalAmount;
+  final String totalAmount;
   final int paidCount;
 
   /// Dart field name → GraphQL wire field name.
@@ -5154,7 +5154,7 @@ class DailySalesTrendValueDto {
   factory DailySalesTrendValueDto.fromJson(Map<String, dynamic> json) {
     return DailySalesTrendValueDto(
       bizDate: tkwfDecodeString(json['bizDate'], 'DailySalesTrendValueDto.bizDate'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'DailySalesTrendValueDto.totalAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'DailySalesTrendValueDto.totalAmount'),
       paidCount: tkwfDecodeInt(json['paidCount'], 'DailySalesTrendValueDto.paidCount'),
     );
   }
@@ -5264,18 +5264,18 @@ class DecimalOperationFilterInput {
     this.nlte,
   });
 
-  final double? eq;
-  final double? neq;
-  final List<double?>? in_;
-  final List<double?>? nin;
-  final double? gt;
-  final double? ngt;
-  final double? gte;
-  final double? ngte;
-  final double? lt;
-  final double? nlt;
-  final double? lte;
-  final double? nlte;
+  final String? eq;
+  final String? neq;
+  final List<String?>? in_;
+  final List<String?>? nin;
+  final String? gt;
+  final String? ngt;
+  final String? gte;
+  final String? ngte;
+  final String? lt;
+  final String? nlt;
+  final String? lte;
+  final String? nlte;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -5295,18 +5295,18 @@ class DecimalOperationFilterInput {
 
   factory DecimalOperationFilterInput.fromJson(Map<String, dynamic> json) {
     return DecimalOperationFilterInput(
-      eq: json['eq'] == null ? null : tkwfDecodeDouble(json['eq'], 'DecimalOperationFilterInput.eq'),
-      neq: json['neq'] == null ? null : tkwfDecodeDouble(json['neq'], 'DecimalOperationFilterInput.neq'),
-      in_: json['in'] == null ? null : tkwfDecodeListOf<double?>(json['in'], 'DecimalOperationFilterInput.in', (item, itemPath) => item == null ? null : tkwfDecodeDouble(item, itemPath)),
-      nin: json['nin'] == null ? null : tkwfDecodeListOf<double?>(json['nin'], 'DecimalOperationFilterInput.nin', (item, itemPath) => item == null ? null : tkwfDecodeDouble(item, itemPath)),
-      gt: json['gt'] == null ? null : tkwfDecodeDouble(json['gt'], 'DecimalOperationFilterInput.gt'),
-      ngt: json['ngt'] == null ? null : tkwfDecodeDouble(json['ngt'], 'DecimalOperationFilterInput.ngt'),
-      gte: json['gte'] == null ? null : tkwfDecodeDouble(json['gte'], 'DecimalOperationFilterInput.gte'),
-      ngte: json['ngte'] == null ? null : tkwfDecodeDouble(json['ngte'], 'DecimalOperationFilterInput.ngte'),
-      lt: json['lt'] == null ? null : tkwfDecodeDouble(json['lt'], 'DecimalOperationFilterInput.lt'),
-      nlt: json['nlt'] == null ? null : tkwfDecodeDouble(json['nlt'], 'DecimalOperationFilterInput.nlt'),
-      lte: json['lte'] == null ? null : tkwfDecodeDouble(json['lte'], 'DecimalOperationFilterInput.lte'),
-      nlte: json['nlte'] == null ? null : tkwfDecodeDouble(json['nlte'], 'DecimalOperationFilterInput.nlte'),
+      eq: json['eq'] == null ? null : tkwfDecodeDecimal(json['eq'], 'DecimalOperationFilterInput.eq'),
+      neq: json['neq'] == null ? null : tkwfDecodeDecimal(json['neq'], 'DecimalOperationFilterInput.neq'),
+      in_: json['in'] == null ? null : tkwfDecodeListOf<String?>(json['in'], 'DecimalOperationFilterInput.in', (item, itemPath) => item == null ? null : tkwfDecodeDecimal(item, itemPath)),
+      nin: json['nin'] == null ? null : tkwfDecodeListOf<String?>(json['nin'], 'DecimalOperationFilterInput.nin', (item, itemPath) => item == null ? null : tkwfDecodeDecimal(item, itemPath)),
+      gt: json['gt'] == null ? null : tkwfDecodeDecimal(json['gt'], 'DecimalOperationFilterInput.gt'),
+      ngt: json['ngt'] == null ? null : tkwfDecodeDecimal(json['ngt'], 'DecimalOperationFilterInput.ngt'),
+      gte: json['gte'] == null ? null : tkwfDecodeDecimal(json['gte'], 'DecimalOperationFilterInput.gte'),
+      ngte: json['ngte'] == null ? null : tkwfDecodeDecimal(json['ngte'], 'DecimalOperationFilterInput.ngte'),
+      lt: json['lt'] == null ? null : tkwfDecodeDecimal(json['lt'], 'DecimalOperationFilterInput.lt'),
+      nlt: json['nlt'] == null ? null : tkwfDecodeDecimal(json['nlt'], 'DecimalOperationFilterInput.nlt'),
+      lte: json['lte'] == null ? null : tkwfDecodeDecimal(json['lte'], 'DecimalOperationFilterInput.lte'),
+      nlte: json['nlte'] == null ? null : tkwfDecodeDecimal(json['nlte'], 'DecimalOperationFilterInput.nlte'),
     );
   }
 
@@ -5526,8 +5526,8 @@ class DrawLotteryResponseDto {
   final int? prizeId;
   final String? prizeName;
   final String? prizeIcon;
-  final double costPoints;
-  final double pointsBalanceAfter;
+  final String costPoints;
+  final String pointsBalanceAfter;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -5549,8 +5549,8 @@ class DrawLotteryResponseDto {
       prizeId: json['prizeId'] == null ? null : tkwfDecodeInt(json['prizeId'], 'DrawLotteryResponseDto.prizeId'),
       prizeName: json['prizeName'] == null ? null : tkwfDecodeString(json['prizeName'], 'DrawLotteryResponseDto.prizeName'),
       prizeIcon: json['prizeIcon'] == null ? null : tkwfDecodeString(json['prizeIcon'], 'DrawLotteryResponseDto.prizeIcon'),
-      costPoints: tkwfDecodeDouble(json['costPoints'], 'DrawLotteryResponseDto.costPoints'),
-      pointsBalanceAfter: tkwfDecodeDouble(json['pointsBalanceAfter'], 'DrawLotteryResponseDto.pointsBalanceAfter'),
+      costPoints: tkwfDecodeDecimal(json['costPoints'], 'DrawLotteryResponseDto.costPoints'),
+      pointsBalanceAfter: tkwfDecodeDecimal(json['pointsBalanceAfter'], 'DrawLotteryResponseDto.pointsBalanceAfter'),
     );
   }
 
@@ -5754,7 +5754,7 @@ class ExchangePointsResponseDto {
   final bool success;
   final String? errorMessage;
   final int? couponAssignmentId;
-  final double pointsBalanceAfter;
+  final String pointsBalanceAfter;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -5769,7 +5769,7 @@ class ExchangePointsResponseDto {
       success: tkwfDecodeBool(json['success'], 'ExchangePointsResponseDto.success'),
       errorMessage: json['errorMessage'] == null ? null : tkwfDecodeString(json['errorMessage'], 'ExchangePointsResponseDto.errorMessage'),
       couponAssignmentId: json['couponAssignmentId'] == null ? null : tkwfDecodeInt(json['couponAssignmentId'], 'ExchangePointsResponseDto.couponAssignmentId'),
-      pointsBalanceAfter: tkwfDecodeDouble(json['pointsBalanceAfter'], 'ExchangePointsResponseDto.pointsBalanceAfter'),
+      pointsBalanceAfter: tkwfDecodeDecimal(json['pointsBalanceAfter'], 'ExchangePointsResponseDto.pointsBalanceAfter'),
     );
   }
 
@@ -6427,9 +6427,9 @@ class GetBalanceLogsResponseDto {
     required this.totalCount,
   });
 
-  final double balance;
-  final double totalRecharge;
-  final double totalConsumption;
+  final String balance;
+  final String totalRecharge;
+  final String totalConsumption;
   final List<BalanceLogDto> items;
   final int totalCount;
 
@@ -6444,9 +6444,9 @@ class GetBalanceLogsResponseDto {
 
   factory GetBalanceLogsResponseDto.fromJson(Map<String, dynamic> json) {
     return GetBalanceLogsResponseDto(
-      balance: tkwfDecodeDouble(json['balance'], 'GetBalanceLogsResponseDto.balance'),
-      totalRecharge: tkwfDecodeDouble(json['totalRecharge'], 'GetBalanceLogsResponseDto.totalRecharge'),
-      totalConsumption: tkwfDecodeDouble(json['totalConsumption'], 'GetBalanceLogsResponseDto.totalConsumption'),
+      balance: tkwfDecodeDecimal(json['balance'], 'GetBalanceLogsResponseDto.balance'),
+      totalRecharge: tkwfDecodeDecimal(json['totalRecharge'], 'GetBalanceLogsResponseDto.totalRecharge'),
+      totalConsumption: tkwfDecodeDecimal(json['totalConsumption'], 'GetBalanceLogsResponseDto.totalConsumption'),
       items: tkwfDecodeListOf<BalanceLogDto>(json['items'], 'GetBalanceLogsResponseDto.items', (item, itemPath) => BalanceLogDto.fromJson(tkwfDecodeMap(item, itemPath))),
       totalCount: tkwfDecodeInt(json['totalCount'], 'GetBalanceLogsResponseDto.totalCount'),
     );
@@ -7038,8 +7038,8 @@ class GetPointsLogsResponseDto {
 
   final List<MemberPointsLogDto> items;
   final int totalCount;
-  final double activePointsBalance;
-  final double consumptionPointsBalance;
+  final String activePointsBalance;
+  final String consumptionPointsBalance;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -7053,8 +7053,8 @@ class GetPointsLogsResponseDto {
     return GetPointsLogsResponseDto(
       items: tkwfDecodeListOf<MemberPointsLogDto>(json['items'], 'GetPointsLogsResponseDto.items', (item, itemPath) => MemberPointsLogDto.fromJson(tkwfDecodeMap(item, itemPath))),
       totalCount: tkwfDecodeInt(json['totalCount'], 'GetPointsLogsResponseDto.totalCount'),
-      activePointsBalance: tkwfDecodeDouble(json['activePointsBalance'], 'GetPointsLogsResponseDto.activePointsBalance'),
-      consumptionPointsBalance: tkwfDecodeDouble(json['consumptionPointsBalance'], 'GetPointsLogsResponseDto.consumptionPointsBalance'),
+      activePointsBalance: tkwfDecodeDecimal(json['activePointsBalance'], 'GetPointsLogsResponseDto.activePointsBalance'),
+      consumptionPointsBalance: tkwfDecodeDecimal(json['consumptionPointsBalance'], 'GetPointsLogsResponseDto.consumptionPointsBalance'),
     );
   }
 
@@ -7321,10 +7321,10 @@ class ImportBatchAvgFields {
     this.failCount,
   });
 
-  final double? id;
-  final double? totalCount;
-  final double? successCount;
-  final double? failCount;
+  final String? id;
+  final String? totalCount;
+  final String? successCount;
+  final String? failCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -7336,10 +7336,10 @@ class ImportBatchAvgFields {
 
   factory ImportBatchAvgFields.fromJson(Map<String, dynamic> json) {
     return ImportBatchAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ImportBatchAvgFields.id'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'ImportBatchAvgFields.totalCount'),
-      successCount: json['successCount'] == null ? null : tkwfDecodeDouble(json['successCount'], 'ImportBatchAvgFields.successCount'),
-      failCount: json['failCount'] == null ? null : tkwfDecodeDouble(json['failCount'], 'ImportBatchAvgFields.failCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ImportBatchAvgFields.id'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'ImportBatchAvgFields.totalCount'),
+      successCount: json['successCount'] == null ? null : tkwfDecodeDecimal(json['successCount'], 'ImportBatchAvgFields.successCount'),
+      failCount: json['failCount'] == null ? null : tkwfDecodeDecimal(json['failCount'], 'ImportBatchAvgFields.failCount'),
     );
   }
 
@@ -7861,10 +7861,10 @@ class ImportBatchMaxFields {
     this.failCount,
   });
 
-  final double? id;
-  final double? totalCount;
-  final double? successCount;
-  final double? failCount;
+  final String? id;
+  final String? totalCount;
+  final String? successCount;
+  final String? failCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -7876,10 +7876,10 @@ class ImportBatchMaxFields {
 
   factory ImportBatchMaxFields.fromJson(Map<String, dynamic> json) {
     return ImportBatchMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ImportBatchMaxFields.id'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'ImportBatchMaxFields.totalCount'),
-      successCount: json['successCount'] == null ? null : tkwfDecodeDouble(json['successCount'], 'ImportBatchMaxFields.successCount'),
-      failCount: json['failCount'] == null ? null : tkwfDecodeDouble(json['failCount'], 'ImportBatchMaxFields.failCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ImportBatchMaxFields.id'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'ImportBatchMaxFields.totalCount'),
+      successCount: json['successCount'] == null ? null : tkwfDecodeDecimal(json['successCount'], 'ImportBatchMaxFields.successCount'),
+      failCount: json['failCount'] == null ? null : tkwfDecodeDecimal(json['failCount'], 'ImportBatchMaxFields.failCount'),
     );
   }
 
@@ -7901,10 +7901,10 @@ class ImportBatchMinFields {
     this.failCount,
   });
 
-  final double? id;
-  final double? totalCount;
-  final double? successCount;
-  final double? failCount;
+  final String? id;
+  final String? totalCount;
+  final String? successCount;
+  final String? failCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -7916,10 +7916,10 @@ class ImportBatchMinFields {
 
   factory ImportBatchMinFields.fromJson(Map<String, dynamic> json) {
     return ImportBatchMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ImportBatchMinFields.id'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'ImportBatchMinFields.totalCount'),
-      successCount: json['successCount'] == null ? null : tkwfDecodeDouble(json['successCount'], 'ImportBatchMinFields.successCount'),
-      failCount: json['failCount'] == null ? null : tkwfDecodeDouble(json['failCount'], 'ImportBatchMinFields.failCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ImportBatchMinFields.id'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'ImportBatchMinFields.totalCount'),
+      successCount: json['successCount'] == null ? null : tkwfDecodeDecimal(json['successCount'], 'ImportBatchMinFields.successCount'),
+      failCount: json['failCount'] == null ? null : tkwfDecodeDecimal(json['failCount'], 'ImportBatchMinFields.failCount'),
     );
   }
 
@@ -8096,10 +8096,10 @@ class ImportBatchSumFields {
     this.failCount,
   });
 
-  final double? id;
-  final double? totalCount;
-  final double? successCount;
-  final double? failCount;
+  final String? id;
+  final String? totalCount;
+  final String? successCount;
+  final String? failCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -8111,10 +8111,10 @@ class ImportBatchSumFields {
 
   factory ImportBatchSumFields.fromJson(Map<String, dynamic> json) {
     return ImportBatchSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ImportBatchSumFields.id'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'ImportBatchSumFields.totalCount'),
-      successCount: json['successCount'] == null ? null : tkwfDecodeDouble(json['successCount'], 'ImportBatchSumFields.successCount'),
-      failCount: json['failCount'] == null ? null : tkwfDecodeDouble(json['failCount'], 'ImportBatchSumFields.failCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ImportBatchSumFields.id'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'ImportBatchSumFields.totalCount'),
+      successCount: json['successCount'] == null ? null : tkwfDecodeDecimal(json['successCount'], 'ImportBatchSumFields.successCount'),
+      failCount: json['failCount'] == null ? null : tkwfDecodeDecimal(json['failCount'], 'ImportBatchSumFields.failCount'),
     );
   }
 
@@ -8566,18 +8566,18 @@ class ItemPaymentModel {
   final String groupName;
   final String date;
   final String dateText;
-  final double totalAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String actualAmount;
   final int orderCount;
-  final double discountAmount;
-  final double couponAmount;
-  final double meituanAmount;
-  final double douyinAmount;
-  final double posAmount;
-  final double cashAmount;
-  final double cardAmount;
-  final double alipayAmount;
-  final double otherAmount;
+  final String discountAmount;
+  final String couponAmount;
+  final String meituanAmount;
+  final String douyinAmount;
+  final String posAmount;
+  final String cashAmount;
+  final String cardAmount;
+  final String alipayAmount;
+  final String otherAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -8609,18 +8609,18 @@ class ItemPaymentModel {
       groupName: tkwfDecodeString(json['groupName'], 'ItemPaymentModel.groupName'),
       date: tkwfDecodeString(json['date'], 'ItemPaymentModel.date'),
       dateText: tkwfDecodeString(json['dateText'], 'ItemPaymentModel.dateText'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'ItemPaymentModel.totalAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'ItemPaymentModel.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'ItemPaymentModel.totalAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'ItemPaymentModel.actualAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'ItemPaymentModel.orderCount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'ItemPaymentModel.discountAmount'),
-      couponAmount: tkwfDecodeDouble(json['couponAmount'], 'ItemPaymentModel.couponAmount'),
-      meituanAmount: tkwfDecodeDouble(json['meituanAmount'], 'ItemPaymentModel.meituanAmount'),
-      douyinAmount: tkwfDecodeDouble(json['douyinAmount'], 'ItemPaymentModel.douyinAmount'),
-      posAmount: tkwfDecodeDouble(json['posAmount'], 'ItemPaymentModel.posAmount'),
-      cashAmount: tkwfDecodeDouble(json['cashAmount'], 'ItemPaymentModel.cashAmount'),
-      cardAmount: tkwfDecodeDouble(json['cardAmount'], 'ItemPaymentModel.cardAmount'),
-      alipayAmount: tkwfDecodeDouble(json['alipayAmount'], 'ItemPaymentModel.alipayAmount'),
-      otherAmount: tkwfDecodeDouble(json['otherAmount'], 'ItemPaymentModel.otherAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'ItemPaymentModel.discountAmount'),
+      couponAmount: tkwfDecodeDecimal(json['couponAmount'], 'ItemPaymentModel.couponAmount'),
+      meituanAmount: tkwfDecodeDecimal(json['meituanAmount'], 'ItemPaymentModel.meituanAmount'),
+      douyinAmount: tkwfDecodeDecimal(json['douyinAmount'], 'ItemPaymentModel.douyinAmount'),
+      posAmount: tkwfDecodeDecimal(json['posAmount'], 'ItemPaymentModel.posAmount'),
+      cashAmount: tkwfDecodeDecimal(json['cashAmount'], 'ItemPaymentModel.cashAmount'),
+      cardAmount: tkwfDecodeDecimal(json['cardAmount'], 'ItemPaymentModel.cardAmount'),
+      alipayAmount: tkwfDecodeDecimal(json['alipayAmount'], 'ItemPaymentModel.alipayAmount'),
+      otherAmount: tkwfDecodeDecimal(json['otherAmount'], 'ItemPaymentModel.otherAmount'),
     );
   }
 
@@ -9156,7 +9156,7 @@ class LotteryActivityDto {
   final String merchantUId;
   final int activityId;
   final LotteryTemplateEnum templateType;
-  final double costPoints;
+  final String costPoints;
   final String costPointsType;
   final int? dailyLimit;
   final int? totalLimit;
@@ -9191,7 +9191,7 @@ class LotteryActivityDto {
       merchantUId: tkwfDecodeString(json['merchantUId'], 'LotteryActivityDto.merchantUId'),
       activityId: tkwfDecodeInt(json['activityId'], 'LotteryActivityDto.activityId'),
       templateType: LotteryTemplateEnum.fromWire(tkwfDecodeString(json['templateType'], 'LotteryActivityDto.templateType')),
-      costPoints: tkwfDecodeDouble(json['costPoints'], 'LotteryActivityDto.costPoints'),
+      costPoints: tkwfDecodeDecimal(json['costPoints'], 'LotteryActivityDto.costPoints'),
       costPointsType: tkwfDecodeString(json['costPointsType'], 'LotteryActivityDto.costPointsType'),
       dailyLimit: json['dailyLimit'] == null ? null : tkwfDecodeInt(json['dailyLimit'], 'LotteryActivityDto.dailyLimit'),
       totalLimit: json['totalLimit'] == null ? null : tkwfDecodeInt(json['totalLimit'], 'LotteryActivityDto.totalLimit'),
@@ -9272,7 +9272,7 @@ class LotteryActivityStatsResponseDto {
 
   final int totalCount;
   final int winCount;
-  final double winRate;
+  final String winRate;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -9285,7 +9285,7 @@ class LotteryActivityStatsResponseDto {
     return LotteryActivityStatsResponseDto(
       totalCount: tkwfDecodeInt(json['totalCount'], 'LotteryActivityStatsResponseDto.totalCount'),
       winCount: tkwfDecodeInt(json['winCount'], 'LotteryActivityStatsResponseDto.winCount'),
-      winRate: tkwfDecodeDouble(json['winRate'], 'LotteryActivityStatsResponseDto.winRate'),
+      winRate: tkwfDecodeDecimal(json['winRate'], 'LotteryActivityStatsResponseDto.winRate'),
     );
   }
 
@@ -9323,9 +9323,9 @@ class LotteryPrizeDto {
   final int lotteryActivityId;
   final LotteryPrizeTypeEnum prizeType;
   final String prizeName;
-  final double prizeValue;
+  final String prizeValue;
   final String? prizeIcon;
-  final double probability;
+  final String probability;
   final int sortOrder;
   final bool isJackpot;
   final int? totalQuantity;
@@ -9362,9 +9362,9 @@ class LotteryPrizeDto {
       lotteryActivityId: tkwfDecodeInt(json['lotteryActivityId'], 'LotteryPrizeDto.lotteryActivityId'),
       prizeType: LotteryPrizeTypeEnum.fromWire(tkwfDecodeString(json['prizeType'], 'LotteryPrizeDto.prizeType')),
       prizeName: tkwfDecodeString(json['prizeName'], 'LotteryPrizeDto.prizeName'),
-      prizeValue: tkwfDecodeDouble(json['prizeValue'], 'LotteryPrizeDto.prizeValue'),
+      prizeValue: tkwfDecodeDecimal(json['prizeValue'], 'LotteryPrizeDto.prizeValue'),
       prizeIcon: json['prizeIcon'] == null ? null : tkwfDecodeString(json['prizeIcon'], 'LotteryPrizeDto.prizeIcon'),
-      probability: tkwfDecodeDouble(json['probability'], 'LotteryPrizeDto.probability'),
+      probability: tkwfDecodeDecimal(json['probability'], 'LotteryPrizeDto.probability'),
       sortOrder: tkwfDecodeInt(json['sortOrder'], 'LotteryPrizeDto.sortOrder'),
       isJackpot: tkwfDecodeBool(json['isJackpot'], 'LotteryPrizeDto.isJackpot'),
       totalQuantity: json['totalQuantity'] == null ? null : tkwfDecodeInt(json['totalQuantity'], 'LotteryPrizeDto.totalQuantity'),
@@ -9769,8 +9769,8 @@ class MemberCountAvgFields {
     this.totalMemberCount,
   });
 
-  final double? id;
-  final double? totalMemberCount;
+  final String? id;
+  final String? totalMemberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -9780,8 +9780,8 @@ class MemberCountAvgFields {
 
   factory MemberCountAvgFields.fromJson(Map<String, dynamic> json) {
     return MemberCountAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberCountAvgFields.id'),
-      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDouble(json['totalMemberCount'], 'MemberCountAvgFields.totalMemberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberCountAvgFields.id'),
+      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDecimal(json['totalMemberCount'], 'MemberCountAvgFields.totalMemberCount'),
     );
   }
 
@@ -9949,8 +9949,8 @@ class MemberCountMaxFields {
     this.totalMemberCount,
   });
 
-  final double? id;
-  final double? totalMemberCount;
+  final String? id;
+  final String? totalMemberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -9960,8 +9960,8 @@ class MemberCountMaxFields {
 
   factory MemberCountMaxFields.fromJson(Map<String, dynamic> json) {
     return MemberCountMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberCountMaxFields.id'),
-      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDouble(json['totalMemberCount'], 'MemberCountMaxFields.totalMemberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberCountMaxFields.id'),
+      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDecimal(json['totalMemberCount'], 'MemberCountMaxFields.totalMemberCount'),
     );
   }
 
@@ -9979,8 +9979,8 @@ class MemberCountMinFields {
     this.totalMemberCount,
   });
 
-  final double? id;
-  final double? totalMemberCount;
+  final String? id;
+  final String? totalMemberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -9990,8 +9990,8 @@ class MemberCountMinFields {
 
   factory MemberCountMinFields.fromJson(Map<String, dynamic> json) {
     return MemberCountMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberCountMinFields.id'),
-      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDouble(json['totalMemberCount'], 'MemberCountMinFields.totalMemberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberCountMinFields.id'),
+      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDecimal(json['totalMemberCount'], 'MemberCountMinFields.totalMemberCount'),
     );
   }
 
@@ -10044,8 +10044,8 @@ class MemberCountSumFields {
     this.totalMemberCount,
   });
 
-  final double? id;
-  final double? totalMemberCount;
+  final String? id;
+  final String? totalMemberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -10055,8 +10055,8 @@ class MemberCountSumFields {
 
   factory MemberCountSumFields.fromJson(Map<String, dynamic> json) {
     return MemberCountSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberCountSumFields.id'),
-      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDouble(json['totalMemberCount'], 'MemberCountSumFields.totalMemberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberCountSumFields.id'),
+      totalMemberCount: json['totalMemberCount'] == null ? null : tkwfDecodeDecimal(json['totalMemberCount'], 'MemberCountSumFields.totalMemberCount'),
     );
   }
 
@@ -10114,12 +10114,12 @@ class MemberInfoDto {
   final GenderEnum? gender;
   final DateTime? birthdayDate;
   final bool isMobileVerified;
-  final double totalEarnedPoints;
-  final double totalSpentPoints;
-  final double totalPoints;
-  final double activePoints;
-  final double consumptionPoints;
-  final double experiencePoints;
+  final String totalEarnedPoints;
+  final String totalSpentPoints;
+  final String totalPoints;
+  final String activePoints;
+  final String consumptionPoints;
+  final String experiencePoints;
   final int? currentLevelId;
   final String? currentLevelName;
   final String? registerSource;
@@ -10177,12 +10177,12 @@ class MemberInfoDto {
       gender: json['gender'] == null ? null : GenderEnum.fromWire(tkwfDecodeString(json['gender'], 'MemberInfoDto.gender')),
       birthdayDate: json['birthdayDate'] == null ? null : tkwfDecodeDateTime(json['birthdayDate'], 'MemberInfoDto.birthdayDate'),
       isMobileVerified: tkwfDecodeBool(json['isMobileVerified'], 'MemberInfoDto.isMobileVerified'),
-      totalEarnedPoints: tkwfDecodeDouble(json['totalEarnedPoints'], 'MemberInfoDto.totalEarnedPoints'),
-      totalSpentPoints: tkwfDecodeDouble(json['totalSpentPoints'], 'MemberInfoDto.totalSpentPoints'),
-      totalPoints: tkwfDecodeDouble(json['totalPoints'], 'MemberInfoDto.totalPoints'),
-      activePoints: tkwfDecodeDouble(json['activePoints'], 'MemberInfoDto.activePoints'),
-      consumptionPoints: tkwfDecodeDouble(json['consumptionPoints'], 'MemberInfoDto.consumptionPoints'),
-      experiencePoints: tkwfDecodeDouble(json['experiencePoints'], 'MemberInfoDto.experiencePoints'),
+      totalEarnedPoints: tkwfDecodeDecimal(json['totalEarnedPoints'], 'MemberInfoDto.totalEarnedPoints'),
+      totalSpentPoints: tkwfDecodeDecimal(json['totalSpentPoints'], 'MemberInfoDto.totalSpentPoints'),
+      totalPoints: tkwfDecodeDecimal(json['totalPoints'], 'MemberInfoDto.totalPoints'),
+      activePoints: tkwfDecodeDecimal(json['activePoints'], 'MemberInfoDto.activePoints'),
+      consumptionPoints: tkwfDecodeDecimal(json['consumptionPoints'], 'MemberInfoDto.consumptionPoints'),
+      experiencePoints: tkwfDecodeDecimal(json['experiencePoints'], 'MemberInfoDto.experiencePoints'),
       currentLevelId: json['currentLevelId'] == null ? null : tkwfDecodeInt(json['currentLevelId'], 'MemberInfoDto.currentLevelId'),
       currentLevelName: json['currentLevelName'] == null ? null : tkwfDecodeString(json['currentLevelName'], 'MemberInfoDto.currentLevelName'),
       registerSource: json['registerSource'] == null ? null : tkwfDecodeString(json['registerSource'], 'MemberInfoDto.registerSource'),
@@ -10249,7 +10249,7 @@ class MemberLevelConfig {
   final String merchantUId;
   final int levelNumber;
   final String levelName;
-  final double requiredExperience;
+  final String requiredExperience;
   final bool isDefault;
   final DateTime createTime;
   final DateTime updateTime;
@@ -10278,7 +10278,7 @@ class MemberLevelConfig {
       merchantUId: tkwfDecodeString(json['merchantUId'], 'MemberLevelConfig.merchantUId'),
       levelNumber: tkwfDecodeInt(json['levelNumber'], 'MemberLevelConfig.levelNumber'),
       levelName: tkwfDecodeString(json['levelName'], 'MemberLevelConfig.levelName'),
-      requiredExperience: tkwfDecodeDouble(json['requiredExperience'], 'MemberLevelConfig.requiredExperience'),
+      requiredExperience: tkwfDecodeDecimal(json['requiredExperience'], 'MemberLevelConfig.requiredExperience'),
       isDefault: tkwfDecodeBool(json['isDefault'], 'MemberLevelConfig.isDefault'),
       createTime: tkwfDecodeDateTime(json['createTime'], 'MemberLevelConfig.createTime'),
       updateTime: tkwfDecodeDateTime(json['updateTime'], 'MemberLevelConfig.updateTime'),
@@ -10324,7 +10324,7 @@ class MemberLevelConfigDto {
   final String merchantUId;
   final int levelNumber;
   final String levelName;
-  final double requiredExperience;
+  final String requiredExperience;
   final bool isDefault;
   final DateTime createTime;
   final DateTime updateTime;
@@ -10353,7 +10353,7 @@ class MemberLevelConfigDto {
       merchantUId: tkwfDecodeString(json['merchantUId'], 'MemberLevelConfigDto.merchantUId'),
       levelNumber: tkwfDecodeInt(json['levelNumber'], 'MemberLevelConfigDto.levelNumber'),
       levelName: tkwfDecodeString(json['levelName'], 'MemberLevelConfigDto.levelName'),
-      requiredExperience: tkwfDecodeDouble(json['requiredExperience'], 'MemberLevelConfigDto.requiredExperience'),
+      requiredExperience: tkwfDecodeDecimal(json['requiredExperience'], 'MemberLevelConfigDto.requiredExperience'),
       isDefault: tkwfDecodeBool(json['isDefault'], 'MemberLevelConfigDto.isDefault'),
       createTime: tkwfDecodeDateTime(json['createTime'], 'MemberLevelConfigDto.createTime'),
       updateTime: tkwfDecodeDateTime(json['updateTime'], 'MemberLevelConfigDto.updateTime'),
@@ -10474,8 +10474,8 @@ class MemberNewByDateViewAvgFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -10485,8 +10485,8 @@ class MemberNewByDateViewAvgFields {
 
   factory MemberNewByDateViewAvgFields.fromJson(Map<String, dynamic> json) {
     return MemberNewByDateViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberNewByDateViewAvgFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberNewByDateViewAvgFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberNewByDateViewAvgFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberNewByDateViewAvgFields.memberCount'),
     );
   }
 
@@ -10674,8 +10674,8 @@ class MemberNewByDateViewMaxFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -10685,8 +10685,8 @@ class MemberNewByDateViewMaxFields {
 
   factory MemberNewByDateViewMaxFields.fromJson(Map<String, dynamic> json) {
     return MemberNewByDateViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberNewByDateViewMaxFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberNewByDateViewMaxFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberNewByDateViewMaxFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberNewByDateViewMaxFields.memberCount'),
     );
   }
 
@@ -10704,8 +10704,8 @@ class MemberNewByDateViewMinFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -10715,8 +10715,8 @@ class MemberNewByDateViewMinFields {
 
   factory MemberNewByDateViewMinFields.fromJson(Map<String, dynamic> json) {
     return MemberNewByDateViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberNewByDateViewMinFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberNewByDateViewMinFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberNewByDateViewMinFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberNewByDateViewMinFields.memberCount'),
     );
   }
 
@@ -10779,8 +10779,8 @@ class MemberNewByDateViewSumFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -10790,8 +10790,8 @@ class MemberNewByDateViewSumFields {
 
   factory MemberNewByDateViewSumFields.fromJson(Map<String, dynamic> json) {
     return MemberNewByDateViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberNewByDateViewSumFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberNewByDateViewSumFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberNewByDateViewSumFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberNewByDateViewSumFields.memberCount'),
     );
   }
 
@@ -10837,16 +10837,16 @@ class MemberPointsLogDto {
   final String? userName;
   final String pointsType;
   final String changeType;
-  final double points;
-  final double changeAmount;
-  final double balanceAfter;
+  final String points;
+  final String changeAmount;
+  final String balanceAfter;
   final String source;
   final String? sourceType;
   final int? sourceId;
   final String? remark;
-  final double? experienceChange;
-  final double? consumptionPointsChange;
-  final double? activePointsChange;
+  final String? experienceChange;
+  final String? consumptionPointsChange;
+  final String? activePointsChange;
   final DateTime createTime;
   final DateTime updateTime;
   final bool isDeleted;
@@ -10888,16 +10888,16 @@ class MemberPointsLogDto {
       userName: json['userName'] == null ? null : tkwfDecodeString(json['userName'], 'MemberPointsLogDto.userName'),
       pointsType: tkwfDecodeString(json['pointsType'], 'MemberPointsLogDto.pointsType'),
       changeType: tkwfDecodeString(json['changeType'], 'MemberPointsLogDto.changeType'),
-      points: tkwfDecodeDouble(json['points'], 'MemberPointsLogDto.points'),
-      changeAmount: tkwfDecodeDouble(json['changeAmount'], 'MemberPointsLogDto.changeAmount'),
-      balanceAfter: tkwfDecodeDouble(json['balanceAfter'], 'MemberPointsLogDto.balanceAfter'),
+      points: tkwfDecodeDecimal(json['points'], 'MemberPointsLogDto.points'),
+      changeAmount: tkwfDecodeDecimal(json['changeAmount'], 'MemberPointsLogDto.changeAmount'),
+      balanceAfter: tkwfDecodeDecimal(json['balanceAfter'], 'MemberPointsLogDto.balanceAfter'),
       source: tkwfDecodeString(json['source'], 'MemberPointsLogDto.source'),
       sourceType: json['sourceType'] == null ? null : tkwfDecodeString(json['sourceType'], 'MemberPointsLogDto.sourceType'),
       sourceId: json['sourceId'] == null ? null : tkwfDecodeInt(json['sourceId'], 'MemberPointsLogDto.sourceId'),
       remark: json['remark'] == null ? null : tkwfDecodeString(json['remark'], 'MemberPointsLogDto.remark'),
-      experienceChange: json['experienceChange'] == null ? null : tkwfDecodeDouble(json['experienceChange'], 'MemberPointsLogDto.experienceChange'),
-      consumptionPointsChange: json['consumptionPointsChange'] == null ? null : tkwfDecodeDouble(json['consumptionPointsChange'], 'MemberPointsLogDto.consumptionPointsChange'),
-      activePointsChange: json['activePointsChange'] == null ? null : tkwfDecodeDouble(json['activePointsChange'], 'MemberPointsLogDto.activePointsChange'),
+      experienceChange: json['experienceChange'] == null ? null : tkwfDecodeDecimal(json['experienceChange'], 'MemberPointsLogDto.experienceChange'),
+      consumptionPointsChange: json['consumptionPointsChange'] == null ? null : tkwfDecodeDecimal(json['consumptionPointsChange'], 'MemberPointsLogDto.consumptionPointsChange'),
+      activePointsChange: json['activePointsChange'] == null ? null : tkwfDecodeDecimal(json['activePointsChange'], 'MemberPointsLogDto.activePointsChange'),
       createTime: tkwfDecodeDateTime(json['createTime'], 'MemberPointsLogDto.createTime'),
       updateTime: tkwfDecodeDateTime(json['updateTime'], 'MemberPointsLogDto.updateTime'),
       isDeleted: tkwfDecodeBool(json['isDeleted'], 'MemberPointsLogDto.isDeleted'),
@@ -11024,8 +11024,8 @@ class MemberSourceDistViewAvgFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -11035,8 +11035,8 @@ class MemberSourceDistViewAvgFields {
 
   factory MemberSourceDistViewAvgFields.fromJson(Map<String, dynamic> json) {
     return MemberSourceDistViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberSourceDistViewAvgFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberSourceDistViewAvgFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberSourceDistViewAvgFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberSourceDistViewAvgFields.memberCount'),
     );
   }
 
@@ -11214,8 +11214,8 @@ class MemberSourceDistViewMaxFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -11225,8 +11225,8 @@ class MemberSourceDistViewMaxFields {
 
   factory MemberSourceDistViewMaxFields.fromJson(Map<String, dynamic> json) {
     return MemberSourceDistViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberSourceDistViewMaxFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberSourceDistViewMaxFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberSourceDistViewMaxFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberSourceDistViewMaxFields.memberCount'),
     );
   }
 
@@ -11244,8 +11244,8 @@ class MemberSourceDistViewMinFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -11255,8 +11255,8 @@ class MemberSourceDistViewMinFields {
 
   factory MemberSourceDistViewMinFields.fromJson(Map<String, dynamic> json) {
     return MemberSourceDistViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberSourceDistViewMinFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberSourceDistViewMinFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberSourceDistViewMinFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberSourceDistViewMinFields.memberCount'),
     );
   }
 
@@ -11314,8 +11314,8 @@ class MemberSourceDistViewSumFields {
     this.memberCount,
   });
 
-  final double? id;
-  final double? memberCount;
+  final String? id;
+  final String? memberCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -11325,8 +11325,8 @@ class MemberSourceDistViewSumFields {
 
   factory MemberSourceDistViewSumFields.fromJson(Map<String, dynamic> json) {
     return MemberSourceDistViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MemberSourceDistViewSumFields.id'),
-      memberCount: json['memberCount'] == null ? null : tkwfDecodeDouble(json['memberCount'], 'MemberSourceDistViewSumFields.memberCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MemberSourceDistViewSumFields.id'),
+      memberCount: json['memberCount'] == null ? null : tkwfDecodeDecimal(json['memberCount'], 'MemberSourceDistViewSumFields.memberCount'),
     );
   }
 
@@ -11646,7 +11646,7 @@ class MerchantFinanceSummaryDto {
     required this.memberCount,
   });
 
-  final double totalSales;
+  final String totalSales;
   final int transactionCount;
   final int storeCount;
   final int memberCount;
@@ -11661,7 +11661,7 @@ class MerchantFinanceSummaryDto {
 
   factory MerchantFinanceSummaryDto.fromJson(Map<String, dynamic> json) {
     return MerchantFinanceSummaryDto(
-      totalSales: tkwfDecodeDouble(json['totalSales'], 'MerchantFinanceSummaryDto.totalSales'),
+      totalSales: tkwfDecodeDecimal(json['totalSales'], 'MerchantFinanceSummaryDto.totalSales'),
       transactionCount: tkwfDecodeInt(json['transactionCount'], 'MerchantFinanceSummaryDto.transactionCount'),
       storeCount: tkwfDecodeInt(json['storeCount'], 'MerchantFinanceSummaryDto.storeCount'),
       memberCount: tkwfDecodeInt(json['memberCount'], 'MerchantFinanceSummaryDto.memberCount'),
@@ -11853,7 +11853,7 @@ class MerchantInfoAvgFields {
     this.id,
   });
 
-  final double? id;
+  final String? id;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -11862,7 +11862,7 @@ class MerchantInfoAvgFields {
 
   factory MerchantInfoAvgFields.fromJson(Map<String, dynamic> json) {
     return MerchantInfoAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantInfoAvgFields.id'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantInfoAvgFields.id'),
     );
   }
 
@@ -12208,7 +12208,7 @@ class MerchantInfoMaxFields {
     this.id,
   });
 
-  final double? id;
+  final String? id;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -12217,7 +12217,7 @@ class MerchantInfoMaxFields {
 
   factory MerchantInfoMaxFields.fromJson(Map<String, dynamic> json) {
     return MerchantInfoMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantInfoMaxFields.id'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantInfoMaxFields.id'),
     );
   }
 
@@ -12233,7 +12233,7 @@ class MerchantInfoMinFields {
     this.id,
   });
 
-  final double? id;
+  final String? id;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -12242,7 +12242,7 @@ class MerchantInfoMinFields {
 
   factory MerchantInfoMinFields.fromJson(Map<String, dynamic> json) {
     return MerchantInfoMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantInfoMinFields.id'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantInfoMinFields.id'),
     );
   }
 
@@ -12383,7 +12383,7 @@ class MerchantInfoSumFields {
     this.id,
   });
 
-  final double? id;
+  final String? id;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -12392,7 +12392,7 @@ class MerchantInfoSumFields {
 
   factory MerchantInfoSumFields.fromJson(Map<String, dynamic> json) {
     return MerchantInfoSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantInfoSumFields.id'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantInfoSumFields.id'),
     );
   }
 
@@ -12774,8 +12774,8 @@ class MerchantUserInfoAvgFields {
     this.age,
   });
 
-  final double? id;
-  final double? age;
+  final String? id;
+  final String? age;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -12785,8 +12785,8 @@ class MerchantUserInfoAvgFields {
 
   factory MerchantUserInfoAvgFields.fromJson(Map<String, dynamic> json) {
     return MerchantUserInfoAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantUserInfoAvgFields.id'),
-      age: json['age'] == null ? null : tkwfDecodeDouble(json['age'], 'MerchantUserInfoAvgFields.age'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantUserInfoAvgFields.id'),
+      age: json['age'] == null ? null : tkwfDecodeDecimal(json['age'], 'MerchantUserInfoAvgFields.age'),
     );
   }
 
@@ -13189,8 +13189,8 @@ class MerchantUserInfoMaxFields {
     this.age,
   });
 
-  final double? id;
-  final double? age;
+  final String? id;
+  final String? age;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -13200,8 +13200,8 @@ class MerchantUserInfoMaxFields {
 
   factory MerchantUserInfoMaxFields.fromJson(Map<String, dynamic> json) {
     return MerchantUserInfoMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantUserInfoMaxFields.id'),
-      age: json['age'] == null ? null : tkwfDecodeDouble(json['age'], 'MerchantUserInfoMaxFields.age'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantUserInfoMaxFields.id'),
+      age: json['age'] == null ? null : tkwfDecodeDecimal(json['age'], 'MerchantUserInfoMaxFields.age'),
     );
   }
 
@@ -13219,8 +13219,8 @@ class MerchantUserInfoMinFields {
     this.age,
   });
 
-  final double? id;
-  final double? age;
+  final String? id;
+  final String? age;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -13230,8 +13230,8 @@ class MerchantUserInfoMinFields {
 
   factory MerchantUserInfoMinFields.fromJson(Map<String, dynamic> json) {
     return MerchantUserInfoMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantUserInfoMinFields.id'),
-      age: json['age'] == null ? null : tkwfDecodeDouble(json['age'], 'MerchantUserInfoMinFields.age'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantUserInfoMinFields.id'),
+      age: json['age'] == null ? null : tkwfDecodeDecimal(json['age'], 'MerchantUserInfoMinFields.age'),
     );
   }
 
@@ -13409,8 +13409,8 @@ class MerchantUserInfoSumFields {
     this.age,
   });
 
-  final double? id;
-  final double? age;
+  final String? id;
+  final String? age;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -13420,8 +13420,8 @@ class MerchantUserInfoSumFields {
 
   factory MerchantUserInfoSumFields.fromJson(Map<String, dynamic> json) {
     return MerchantUserInfoSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'MerchantUserInfoSumFields.id'),
-      age: json['age'] == null ? null : tkwfDecodeDouble(json['age'], 'MerchantUserInfoSumFields.age'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'MerchantUserInfoSumFields.id'),
+      age: json['age'] == null ? null : tkwfDecodeDecimal(json['age'], 'MerchantUserInfoSumFields.age'),
     );
   }
 
@@ -14213,8 +14213,8 @@ class OverviewMetricDto {
   });
 
   final int orderCount;
-  final double salesAmount;
-  final double avgOrderValue;
+  final String salesAmount;
+  final String avgOrderValue;
   final int newMemberCount;
   final int? browseCount;
 
@@ -14230,8 +14230,8 @@ class OverviewMetricDto {
   factory OverviewMetricDto.fromJson(Map<String, dynamic> json) {
     return OverviewMetricDto(
       orderCount: tkwfDecodeInt(json['orderCount'], 'OverviewMetricDto.orderCount'),
-      salesAmount: tkwfDecodeDouble(json['salesAmount'], 'OverviewMetricDto.salesAmount'),
-      avgOrderValue: tkwfDecodeDouble(json['avgOrderValue'], 'OverviewMetricDto.avgOrderValue'),
+      salesAmount: tkwfDecodeDecimal(json['salesAmount'], 'OverviewMetricDto.salesAmount'),
+      avgOrderValue: tkwfDecodeDecimal(json['avgOrderValue'], 'OverviewMetricDto.avgOrderValue'),
       newMemberCount: tkwfDecodeInt(json['newMemberCount'], 'OverviewMetricDto.newMemberCount'),
       browseCount: json['browseCount'] == null ? null : tkwfDecodeInt(json['browseCount'], 'OverviewMetricDto.browseCount'),
     );
@@ -14484,18 +14484,18 @@ class PaymentDetailModel {
     required this.otherAmount,
   });
 
-  final double totalAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String actualAmount;
   final int orderCount;
-  final double discountAmount;
-  final double couponAmount;
-  final double meituanAmount;
-  final double douyinAmount;
-  final double posAmount;
-  final double cashAmount;
-  final double cardAmount;
-  final double alipayAmount;
-  final double otherAmount;
+  final String discountAmount;
+  final String couponAmount;
+  final String meituanAmount;
+  final String douyinAmount;
+  final String posAmount;
+  final String cashAmount;
+  final String cardAmount;
+  final String alipayAmount;
+  final String otherAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -14515,18 +14515,18 @@ class PaymentDetailModel {
 
   factory PaymentDetailModel.fromJson(Map<String, dynamic> json) {
     return PaymentDetailModel(
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentDetailModel.totalAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentDetailModel.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentDetailModel.totalAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentDetailModel.actualAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'PaymentDetailModel.orderCount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentDetailModel.discountAmount'),
-      couponAmount: tkwfDecodeDouble(json['couponAmount'], 'PaymentDetailModel.couponAmount'),
-      meituanAmount: tkwfDecodeDouble(json['meituanAmount'], 'PaymentDetailModel.meituanAmount'),
-      douyinAmount: tkwfDecodeDouble(json['douyinAmount'], 'PaymentDetailModel.douyinAmount'),
-      posAmount: tkwfDecodeDouble(json['posAmount'], 'PaymentDetailModel.posAmount'),
-      cashAmount: tkwfDecodeDouble(json['cashAmount'], 'PaymentDetailModel.cashAmount'),
-      cardAmount: tkwfDecodeDouble(json['cardAmount'], 'PaymentDetailModel.cardAmount'),
-      alipayAmount: tkwfDecodeDouble(json['alipayAmount'], 'PaymentDetailModel.alipayAmount'),
-      otherAmount: tkwfDecodeDouble(json['otherAmount'], 'PaymentDetailModel.otherAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentDetailModel.discountAmount'),
+      couponAmount: tkwfDecodeDecimal(json['couponAmount'], 'PaymentDetailModel.couponAmount'),
+      meituanAmount: tkwfDecodeDecimal(json['meituanAmount'], 'PaymentDetailModel.meituanAmount'),
+      douyinAmount: tkwfDecodeDecimal(json['douyinAmount'], 'PaymentDetailModel.douyinAmount'),
+      posAmount: tkwfDecodeDecimal(json['posAmount'], 'PaymentDetailModel.posAmount'),
+      cashAmount: tkwfDecodeDecimal(json['cashAmount'], 'PaymentDetailModel.cashAmount'),
+      cardAmount: tkwfDecodeDecimal(json['cardAmount'], 'PaymentDetailModel.cardAmount'),
+      alipayAmount: tkwfDecodeDecimal(json['alipayAmount'], 'PaymentDetailModel.alipayAmount'),
+      otherAmount: tkwfDecodeDecimal(json['otherAmount'], 'PaymentDetailModel.otherAmount'),
     );
   }
 
@@ -14608,9 +14608,9 @@ class PaymentLog {
   final String recommender;
   final OrderStatusTypeEnum orderStatus;
   final String? orderRemark;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
   final String? discountRemark;
   final TradeTypeEnum tradeType;
   final String paymentMethod;
@@ -14695,9 +14695,9 @@ class PaymentLog {
       recommender: tkwfDecodeString(json['recommender'], 'PaymentLog.recommender'),
       orderStatus: OrderStatusTypeEnum.fromWire(tkwfDecodeString(json['orderStatus'], 'PaymentLog.orderStatus')),
       orderRemark: json['orderRemark'] == null ? null : tkwfDecodeString(json['orderRemark'], 'PaymentLog.orderRemark'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLog.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLog.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLog.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLog.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLog.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLog.actualAmount'),
       discountRemark: json['discountRemark'] == null ? null : tkwfDecodeString(json['discountRemark'], 'PaymentLog.discountRemark'),
       tradeType: TradeTypeEnum.fromWire(tkwfDecodeString(json['tradeType'], 'PaymentLog.tradeType')),
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentLog.paymentMethod'),
@@ -14824,13 +14824,13 @@ class PaymentLogAvgFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -14845,13 +14845,13 @@ class PaymentLogAvgFields {
 
   factory PaymentLogAvgFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogAvgFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogAvgFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogAvgFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogAvgFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogAvgFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogAvgFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogAvgFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogAvgFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogAvgFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogAvgFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogAvgFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogAvgFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogAvgFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogAvgFields.actualAmount'),
     );
   }
 
@@ -14925,10 +14925,10 @@ class PaymentLogDailyStatView {
 
   final int id;
   final String bizDate;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
-  final double paidActualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
+  final String paidActualAmount;
   final int totalCount;
   final int paidCount;
   final int unpaidCount;
@@ -14954,10 +14954,10 @@ class PaymentLogDailyStatView {
     return PaymentLogDailyStatView(
       id: tkwfDecodeInt(json['id'], 'PaymentLogDailyStatView.id'),
       bizDate: tkwfDecodeString(json['bizDate'], 'PaymentLogDailyStatView.bizDate'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatView.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatView.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatView.actualAmount'),
-      paidActualAmount: tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatView.paidActualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatView.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatView.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatView.actualAmount'),
+      paidActualAmount: tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatView.paidActualAmount'),
       totalCount: tkwfDecodeInt(json['totalCount'], 'PaymentLogDailyStatView.totalCount'),
       paidCount: tkwfDecodeInt(json['paidCount'], 'PaymentLogDailyStatView.paidCount'),
       unpaidCount: tkwfDecodeInt(json['unpaidCount'], 'PaymentLogDailyStatView.unpaidCount'),
@@ -15041,15 +15041,15 @@ class PaymentLogDailyStatViewAvgFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -15066,15 +15066,15 @@ class PaymentLogDailyStatViewAvgFields {
 
   factory PaymentLogDailyStatViewAvgFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogDailyStatViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogDailyStatViewAvgFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatViewAvgFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatViewAvgFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatViewAvgFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatViewAvgFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogDailyStatViewAvgFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogDailyStatViewAvgFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogDailyStatViewAvgFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogDailyStatViewAvgFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogDailyStatViewAvgFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatViewAvgFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatViewAvgFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatViewAvgFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatViewAvgFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogDailyStatViewAvgFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogDailyStatViewAvgFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogDailyStatViewAvgFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogDailyStatViewAvgFields.refundCount'),
     );
   }
 
@@ -15151,10 +15151,10 @@ class PaymentLogDailyStatViewDto {
   final bool isFromPersistentSource;
   final int id;
   final String bizDate;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
-  final double paidActualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
+  final String paidActualAmount;
   final int totalCount;
   final int paidCount;
   final int unpaidCount;
@@ -15180,10 +15180,10 @@ class PaymentLogDailyStatViewDto {
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'PaymentLogDailyStatViewDto.isFromPersistentSource'),
       id: tkwfDecodeInt(json['id'], 'PaymentLogDailyStatViewDto.id'),
       bizDate: tkwfDecodeString(json['bizDate'], 'PaymentLogDailyStatViewDto.bizDate'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatViewDto.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatViewDto.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatViewDto.actualAmount'),
-      paidActualAmount: tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatViewDto.paidActualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatViewDto.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatViewDto.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatViewDto.actualAmount'),
+      paidActualAmount: tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatViewDto.paidActualAmount'),
       totalCount: tkwfDecodeInt(json['totalCount'], 'PaymentLogDailyStatViewDto.totalCount'),
       paidCount: tkwfDecodeInt(json['paidCount'], 'PaymentLogDailyStatViewDto.paidCount'),
       unpaidCount: tkwfDecodeInt(json['unpaidCount'], 'PaymentLogDailyStatViewDto.unpaidCount'),
@@ -15336,15 +15336,15 @@ class PaymentLogDailyStatViewMaxFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -15361,15 +15361,15 @@ class PaymentLogDailyStatViewMaxFields {
 
   factory PaymentLogDailyStatViewMaxFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogDailyStatViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogDailyStatViewMaxFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatViewMaxFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatViewMaxFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatViewMaxFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatViewMaxFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogDailyStatViewMaxFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogDailyStatViewMaxFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogDailyStatViewMaxFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogDailyStatViewMaxFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogDailyStatViewMaxFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatViewMaxFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatViewMaxFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatViewMaxFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatViewMaxFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogDailyStatViewMaxFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogDailyStatViewMaxFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogDailyStatViewMaxFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogDailyStatViewMaxFields.refundCount'),
     );
   }
 
@@ -15401,15 +15401,15 @@ class PaymentLogDailyStatViewMinFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -15426,15 +15426,15 @@ class PaymentLogDailyStatViewMinFields {
 
   factory PaymentLogDailyStatViewMinFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogDailyStatViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogDailyStatViewMinFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatViewMinFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatViewMinFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatViewMinFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatViewMinFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogDailyStatViewMinFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogDailyStatViewMinFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogDailyStatViewMinFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogDailyStatViewMinFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogDailyStatViewMinFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatViewMinFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatViewMinFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatViewMinFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatViewMinFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogDailyStatViewMinFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogDailyStatViewMinFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogDailyStatViewMinFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogDailyStatViewMinFields.refundCount'),
     );
   }
 
@@ -15541,15 +15541,15 @@ class PaymentLogDailyStatViewSumFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -15566,15 +15566,15 @@ class PaymentLogDailyStatViewSumFields {
 
   factory PaymentLogDailyStatViewSumFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogDailyStatViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogDailyStatViewSumFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDailyStatViewSumFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDailyStatViewSumFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDailyStatViewSumFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogDailyStatViewSumFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogDailyStatViewSumFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogDailyStatViewSumFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogDailyStatViewSumFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogDailyStatViewSumFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogDailyStatViewSumFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDailyStatViewSumFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDailyStatViewSumFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDailyStatViewSumFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogDailyStatViewSumFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogDailyStatViewSumFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogDailyStatViewSumFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogDailyStatViewSumFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogDailyStatViewSumFields.refundCount'),
     );
   }
 
@@ -15649,9 +15649,9 @@ class PaymentLogDto {
   final String recommender;
   final OrderStatusTypeEnum orderStatus;
   final String? orderRemark;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
   final String? discountRemark;
   final TradeTypeEnum tradeType;
   final String paymentMethod;
@@ -15726,9 +15726,9 @@ class PaymentLogDto {
       recommender: tkwfDecodeString(json['recommender'], 'PaymentLogDto.recommender'),
       orderStatus: OrderStatusTypeEnum.fromWire(tkwfDecodeString(json['orderStatus'], 'PaymentLogDto.orderStatus')),
       orderRemark: json['orderRemark'] == null ? null : tkwfDecodeString(json['orderRemark'], 'PaymentLogDto.orderRemark'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogDto.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogDto.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogDto.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogDto.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogDto.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogDto.actualAmount'),
       discountRemark: json['discountRemark'] == null ? null : tkwfDecodeString(json['discountRemark'], 'PaymentLogDto.discountRemark'),
       tradeType: TradeTypeEnum.fromWire(tkwfDecodeString(json['tradeType'], 'PaymentLogDto.tradeType')),
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentLogDto.paymentMethod'),
@@ -16032,7 +16032,7 @@ class PaymentLogFinance {
   });
 
   final int id;
-  final double totalSalesAmount;
+  final String totalSalesAmount;
   final int totalOrderCount;
   final bool isFromPersistentSource;
 
@@ -16047,7 +16047,7 @@ class PaymentLogFinance {
   factory PaymentLogFinance.fromJson(Map<String, dynamic> json) {
     return PaymentLogFinance(
       id: tkwfDecodeInt(json['id'], 'PaymentLogFinance.id'),
-      totalSalesAmount: tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinance.totalSalesAmount'),
+      totalSalesAmount: tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinance.totalSalesAmount'),
       totalOrderCount: tkwfDecodeInt(json['totalOrderCount'], 'PaymentLogFinance.totalOrderCount'),
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'PaymentLogFinance.isFromPersistentSource'),
     );
@@ -16115,9 +16115,9 @@ class PaymentLogFinanceAvgFields {
     this.totalOrderCount,
   });
 
-  final double? id;
-  final double? totalSalesAmount;
-  final double? totalOrderCount;
+  final String? id;
+  final String? totalSalesAmount;
+  final String? totalOrderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16128,9 +16128,9 @@ class PaymentLogFinanceAvgFields {
 
   factory PaymentLogFinanceAvgFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogFinanceAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogFinanceAvgFields.id'),
-      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinanceAvgFields.totalSalesAmount'),
-      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDouble(json['totalOrderCount'], 'PaymentLogFinanceAvgFields.totalOrderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogFinanceAvgFields.id'),
+      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinanceAvgFields.totalSalesAmount'),
+      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDecimal(json['totalOrderCount'], 'PaymentLogFinanceAvgFields.totalOrderCount'),
     );
   }
 
@@ -16193,7 +16193,7 @@ class PaymentLogFinanceDto {
 
   final bool isFromPersistentSource;
   final int id;
-  final double totalSalesAmount;
+  final String totalSalesAmount;
   final int totalOrderCount;
 
   /// Dart field name → GraphQL wire field name.
@@ -16208,7 +16208,7 @@ class PaymentLogFinanceDto {
     return PaymentLogFinanceDto(
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'PaymentLogFinanceDto.isFromPersistentSource'),
       id: tkwfDecodeInt(json['id'], 'PaymentLogFinanceDto.id'),
-      totalSalesAmount: tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinanceDto.totalSalesAmount'),
+      totalSalesAmount: tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinanceDto.totalSalesAmount'),
       totalOrderCount: tkwfDecodeInt(json['totalOrderCount'], 'PaymentLogFinanceDto.totalOrderCount'),
     );
   }
@@ -16310,9 +16310,9 @@ class PaymentLogFinanceMaxFields {
     this.totalOrderCount,
   });
 
-  final double? id;
-  final double? totalSalesAmount;
-  final double? totalOrderCount;
+  final String? id;
+  final String? totalSalesAmount;
+  final String? totalOrderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16323,9 +16323,9 @@ class PaymentLogFinanceMaxFields {
 
   factory PaymentLogFinanceMaxFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogFinanceMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogFinanceMaxFields.id'),
-      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinanceMaxFields.totalSalesAmount'),
-      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDouble(json['totalOrderCount'], 'PaymentLogFinanceMaxFields.totalOrderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogFinanceMaxFields.id'),
+      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinanceMaxFields.totalSalesAmount'),
+      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDecimal(json['totalOrderCount'], 'PaymentLogFinanceMaxFields.totalOrderCount'),
     );
   }
 
@@ -16345,9 +16345,9 @@ class PaymentLogFinanceMinFields {
     this.totalOrderCount,
   });
 
-  final double? id;
-  final double? totalSalesAmount;
-  final double? totalOrderCount;
+  final String? id;
+  final String? totalSalesAmount;
+  final String? totalOrderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16358,9 +16358,9 @@ class PaymentLogFinanceMinFields {
 
   factory PaymentLogFinanceMinFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogFinanceMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogFinanceMinFields.id'),
-      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinanceMinFields.totalSalesAmount'),
-      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDouble(json['totalOrderCount'], 'PaymentLogFinanceMinFields.totalOrderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogFinanceMinFields.id'),
+      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinanceMinFields.totalSalesAmount'),
+      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDecimal(json['totalOrderCount'], 'PaymentLogFinanceMinFields.totalOrderCount'),
     );
   }
 
@@ -16420,9 +16420,9 @@ class PaymentLogFinanceSumFields {
     this.totalOrderCount,
   });
 
-  final double? id;
-  final double? totalSalesAmount;
-  final double? totalOrderCount;
+  final String? id;
+  final String? totalSalesAmount;
+  final String? totalOrderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16433,9 +16433,9 @@ class PaymentLogFinanceSumFields {
 
   factory PaymentLogFinanceSumFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogFinanceSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogFinanceSumFields.id'),
-      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDouble(json['totalSalesAmount'], 'PaymentLogFinanceSumFields.totalSalesAmount'),
-      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDouble(json['totalOrderCount'], 'PaymentLogFinanceSumFields.totalOrderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogFinanceSumFields.id'),
+      totalSalesAmount: json['totalSalesAmount'] == null ? null : tkwfDecodeDecimal(json['totalSalesAmount'], 'PaymentLogFinanceSumFields.totalSalesAmount'),
+      totalOrderCount: json['totalOrderCount'] == null ? null : tkwfDecodeDecimal(json['totalOrderCount'], 'PaymentLogFinanceSumFields.totalOrderCount'),
     );
   }
 
@@ -16508,9 +16508,9 @@ class PaymentLogInput {
   final String recommender;
   final OrderStatusTypeEnum orderStatus;
   final String? orderRemark;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
   final String? discountRemark;
   final TradeTypeEnum tradeType;
   final String paymentMethod;
@@ -16595,9 +16595,9 @@ class PaymentLogInput {
       recommender: tkwfDecodeString(json['recommender'], 'PaymentLogInput.recommender'),
       orderStatus: OrderStatusTypeEnum.fromWire(tkwfDecodeString(json['orderStatus'], 'PaymentLogInput.orderStatus')),
       orderRemark: json['orderRemark'] == null ? null : tkwfDecodeString(json['orderRemark'], 'PaymentLogInput.orderRemark'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogInput.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogInput.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogInput.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogInput.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogInput.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogInput.actualAmount'),
       discountRemark: json['discountRemark'] == null ? null : tkwfDecodeString(json['discountRemark'], 'PaymentLogInput.discountRemark'),
       tradeType: TradeTypeEnum.fromWire(tkwfDecodeString(json['tradeType'], 'PaymentLogInput.tradeType')),
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentLogInput.paymentMethod'),
@@ -16679,13 +16679,13 @@ class PaymentLogMaxFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16700,13 +16700,13 @@ class PaymentLogMaxFields {
 
   factory PaymentLogMaxFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogMaxFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogMaxFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogMaxFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogMaxFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogMaxFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogMaxFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogMaxFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogMaxFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogMaxFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogMaxFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogMaxFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogMaxFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogMaxFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogMaxFields.actualAmount'),
     );
   }
 
@@ -16734,13 +16734,13 @@ class PaymentLogMinFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -16755,13 +16755,13 @@ class PaymentLogMinFields {
 
   factory PaymentLogMinFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogMinFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogMinFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogMinFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogMinFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogMinFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogMinFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogMinFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogMinFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogMinFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogMinFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogMinFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogMinFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogMinFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogMinFields.actualAmount'),
     );
   }
 
@@ -17004,10 +17004,10 @@ class PaymentLogStatView {
   final String projectName;
   final String groupName;
   final String? tags;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
-  final double paidActualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
+  final String paidActualAmount;
   final int totalCount;
   final int paidCount;
   final int unpaidCount;
@@ -17047,10 +17047,10 @@ class PaymentLogStatView {
       projectName: tkwfDecodeString(json['projectName'], 'PaymentLogStatView.projectName'),
       groupName: tkwfDecodeString(json['groupName'], 'PaymentLogStatView.groupName'),
       tags: json['tags'] == null ? null : tkwfDecodeString(json['tags'], 'PaymentLogStatView.tags'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatView.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatView.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatView.actualAmount'),
-      paidActualAmount: tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatView.paidActualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatView.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatView.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatView.actualAmount'),
+      paidActualAmount: tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatView.paidActualAmount'),
       totalCount: tkwfDecodeInt(json['totalCount'], 'PaymentLogStatView.totalCount'),
       paidCount: tkwfDecodeInt(json['paidCount'], 'PaymentLogStatView.paidCount'),
       unpaidCount: tkwfDecodeInt(json['unpaidCount'], 'PaymentLogStatView.unpaidCount'),
@@ -17141,15 +17141,15 @@ class PaymentLogStatViewAvgFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17166,15 +17166,15 @@ class PaymentLogStatViewAvgFields {
 
   factory PaymentLogStatViewAvgFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogStatViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogStatViewAvgFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatViewAvgFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatViewAvgFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatViewAvgFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatViewAvgFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogStatViewAvgFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogStatViewAvgFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogStatViewAvgFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogStatViewAvgFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogStatViewAvgFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatViewAvgFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatViewAvgFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatViewAvgFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatViewAvgFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogStatViewAvgFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogStatViewAvgFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogStatViewAvgFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogStatViewAvgFields.refundCount'),
     );
   }
 
@@ -17265,10 +17265,10 @@ class PaymentLogStatViewDto {
   final String projectName;
   final String groupName;
   final String? tags;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
-  final double paidActualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
+  final String paidActualAmount;
   final int totalCount;
   final int paidCount;
   final int unpaidCount;
@@ -17308,10 +17308,10 @@ class PaymentLogStatViewDto {
       projectName: tkwfDecodeString(json['projectName'], 'PaymentLogStatViewDto.projectName'),
       groupName: tkwfDecodeString(json['groupName'], 'PaymentLogStatViewDto.groupName'),
       tags: json['tags'] == null ? null : tkwfDecodeString(json['tags'], 'PaymentLogStatViewDto.tags'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatViewDto.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatViewDto.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatViewDto.actualAmount'),
-      paidActualAmount: tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatViewDto.paidActualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatViewDto.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatViewDto.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatViewDto.actualAmount'),
+      paidActualAmount: tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatViewDto.paidActualAmount'),
       totalCount: tkwfDecodeInt(json['totalCount'], 'PaymentLogStatViewDto.totalCount'),
       paidCount: tkwfDecodeInt(json['paidCount'], 'PaymentLogStatViewDto.paidCount'),
       unpaidCount: tkwfDecodeInt(json['unpaidCount'], 'PaymentLogStatViewDto.unpaidCount'),
@@ -17506,15 +17506,15 @@ class PaymentLogStatViewMaxFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17531,15 +17531,15 @@ class PaymentLogStatViewMaxFields {
 
   factory PaymentLogStatViewMaxFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogStatViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogStatViewMaxFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatViewMaxFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatViewMaxFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatViewMaxFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatViewMaxFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogStatViewMaxFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogStatViewMaxFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogStatViewMaxFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogStatViewMaxFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogStatViewMaxFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatViewMaxFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatViewMaxFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatViewMaxFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatViewMaxFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogStatViewMaxFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogStatViewMaxFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogStatViewMaxFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogStatViewMaxFields.refundCount'),
     );
   }
 
@@ -17571,15 +17571,15 @@ class PaymentLogStatViewMinFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17596,15 +17596,15 @@ class PaymentLogStatViewMinFields {
 
   factory PaymentLogStatViewMinFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogStatViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogStatViewMinFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatViewMinFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatViewMinFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatViewMinFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatViewMinFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogStatViewMinFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogStatViewMinFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogStatViewMinFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogStatViewMinFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogStatViewMinFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatViewMinFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatViewMinFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatViewMinFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatViewMinFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogStatViewMinFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogStatViewMinFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogStatViewMinFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogStatViewMinFields.refundCount'),
     );
   }
 
@@ -17746,15 +17746,15 @@ class PaymentLogStatViewSumFields {
     this.refundCount,
   });
 
-  final double? id;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
-  final double? paidActualAmount;
-  final double? totalCount;
-  final double? paidCount;
-  final double? unpaidCount;
-  final double? refundCount;
+  final String? id;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
+  final String? paidActualAmount;
+  final String? totalCount;
+  final String? paidCount;
+  final String? unpaidCount;
+  final String? refundCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17771,15 +17771,15 @@ class PaymentLogStatViewSumFields {
 
   factory PaymentLogStatViewSumFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogStatViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogStatViewSumFields.id'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatViewSumFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogStatViewSumFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogStatViewSumFields.actualAmount'),
-      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDouble(json['paidActualAmount'], 'PaymentLogStatViewSumFields.paidActualAmount'),
-      totalCount: json['totalCount'] == null ? null : tkwfDecodeDouble(json['totalCount'], 'PaymentLogStatViewSumFields.totalCount'),
-      paidCount: json['paidCount'] == null ? null : tkwfDecodeDouble(json['paidCount'], 'PaymentLogStatViewSumFields.paidCount'),
-      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDouble(json['unpaidCount'], 'PaymentLogStatViewSumFields.unpaidCount'),
-      refundCount: json['refundCount'] == null ? null : tkwfDecodeDouble(json['refundCount'], 'PaymentLogStatViewSumFields.refundCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogStatViewSumFields.id'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatViewSumFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogStatViewSumFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogStatViewSumFields.actualAmount'),
+      paidActualAmount: json['paidActualAmount'] == null ? null : tkwfDecodeDecimal(json['paidActualAmount'], 'PaymentLogStatViewSumFields.paidActualAmount'),
+      totalCount: json['totalCount'] == null ? null : tkwfDecodeDecimal(json['totalCount'], 'PaymentLogStatViewSumFields.totalCount'),
+      paidCount: json['paidCount'] == null ? null : tkwfDecodeDecimal(json['paidCount'], 'PaymentLogStatViewSumFields.paidCount'),
+      unpaidCount: json['unpaidCount'] == null ? null : tkwfDecodeDecimal(json['unpaidCount'], 'PaymentLogStatViewSumFields.unpaidCount'),
+      refundCount: json['refundCount'] == null ? null : tkwfDecodeDecimal(json['refundCount'], 'PaymentLogStatViewSumFields.refundCount'),
     );
   }
 
@@ -17813,9 +17813,9 @@ class PaymentLogStatsDto {
   final int paidCount;
   final int unpaidCount;
   final int refundCount;
-  final double totalAmount;
-  final double totalDiscount;
-  final double totalActual;
+  final String totalAmount;
+  final String totalDiscount;
+  final String totalActual;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17834,9 +17834,9 @@ class PaymentLogStatsDto {
       paidCount: tkwfDecodeInt(json['paidCount'], 'PaymentLogStatsDto.paidCount'),
       unpaidCount: tkwfDecodeInt(json['unpaidCount'], 'PaymentLogStatsDto.unpaidCount'),
       refundCount: tkwfDecodeInt(json['refundCount'], 'PaymentLogStatsDto.refundCount'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogStatsDto.totalAmount'),
-      totalDiscount: tkwfDecodeDouble(json['totalDiscount'], 'PaymentLogStatsDto.totalDiscount'),
-      totalActual: tkwfDecodeDouble(json['totalActual'], 'PaymentLogStatsDto.totalActual'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogStatsDto.totalAmount'),
+      totalDiscount: tkwfDecodeDecimal(json['totalDiscount'], 'PaymentLogStatsDto.totalDiscount'),
+      totalActual: tkwfDecodeDecimal(json['totalActual'], 'PaymentLogStatsDto.totalActual'),
     );
   }
 
@@ -17864,13 +17864,13 @@ class PaymentLogSumFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -17885,13 +17885,13 @@ class PaymentLogSumFields {
 
   factory PaymentLogSumFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogSumFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogSumFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogSumFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogSumFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogSumFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogSumFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogSumFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogSumFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogSumFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogSumFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogSumFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogSumFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogSumFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogSumFields.actualAmount'),
     );
   }
 
@@ -18007,9 +18007,9 @@ class PaymentLogView {
   final String comboName;
   final DateTime paymentTime;
   final String orderPerson;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
   final String? orderRemark;
   final String paymentMethod;
   final PaymentStatusTypeEnum paymentStatus;
@@ -18062,9 +18062,9 @@ class PaymentLogView {
       comboName: tkwfDecodeString(json['comboName'], 'PaymentLogView.comboName'),
       paymentTime: tkwfDecodeDateTime(json['paymentTime'], 'PaymentLogView.paymentTime'),
       orderPerson: tkwfDecodeString(json['orderPerson'], 'PaymentLogView.orderPerson'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogView.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogView.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogView.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogView.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogView.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogView.actualAmount'),
       orderRemark: json['orderRemark'] == null ? null : tkwfDecodeString(json['orderRemark'], 'PaymentLogView.orderRemark'),
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentLogView.paymentMethod'),
       paymentStatus: PaymentStatusTypeEnum.fromWire(tkwfDecodeString(json['paymentStatus'], 'PaymentLogView.paymentStatus')),
@@ -18164,13 +18164,13 @@ class PaymentLogViewAvgFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -18185,13 +18185,13 @@ class PaymentLogViewAvgFields {
 
   factory PaymentLogViewAvgFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogViewAvgFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogViewAvgFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogViewAvgFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogViewAvgFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogViewAvgFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogViewAvgFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogViewAvgFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogViewAvgFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogViewAvgFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogViewAvgFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogViewAvgFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogViewAvgFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogViewAvgFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogViewAvgFields.actualAmount'),
     );
   }
 
@@ -18288,9 +18288,9 @@ class PaymentLogViewDto {
   final String comboName;
   final DateTime paymentTime;
   final String orderPerson;
-  final double totalAmount;
-  final double discountAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String discountAmount;
+  final String actualAmount;
   final String? orderRemark;
   final String paymentMethod;
   final PaymentStatusTypeEnum paymentStatus;
@@ -18343,9 +18343,9 @@ class PaymentLogViewDto {
       comboName: tkwfDecodeString(json['comboName'], 'PaymentLogViewDto.comboName'),
       paymentTime: tkwfDecodeDateTime(json['paymentTime'], 'PaymentLogViewDto.paymentTime'),
       orderPerson: tkwfDecodeString(json['orderPerson'], 'PaymentLogViewDto.orderPerson'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentLogViewDto.totalAmount'),
-      discountAmount: tkwfDecodeDouble(json['discountAmount'], 'PaymentLogViewDto.discountAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentLogViewDto.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogViewDto.totalAmount'),
+      discountAmount: tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogViewDto.discountAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogViewDto.actualAmount'),
       orderRemark: json['orderRemark'] == null ? null : tkwfDecodeString(json['orderRemark'], 'PaymentLogViewDto.orderRemark'),
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentLogViewDto.paymentMethod'),
       paymentStatus: PaymentStatusTypeEnum.fromWire(tkwfDecodeString(json['paymentStatus'], 'PaymentLogViewDto.paymentStatus')),
@@ -18579,13 +18579,13 @@ class PaymentLogViewMaxFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -18600,13 +18600,13 @@ class PaymentLogViewMaxFields {
 
   factory PaymentLogViewMaxFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogViewMaxFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogViewMaxFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogViewMaxFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogViewMaxFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogViewMaxFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogViewMaxFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogViewMaxFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogViewMaxFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogViewMaxFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogViewMaxFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogViewMaxFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogViewMaxFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogViewMaxFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogViewMaxFields.actualAmount'),
     );
   }
 
@@ -18634,13 +18634,13 @@ class PaymentLogViewMinFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -18655,13 +18655,13 @@ class PaymentLogViewMinFields {
 
   factory PaymentLogViewMinFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogViewMinFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogViewMinFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogViewMinFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogViewMinFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogViewMinFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogViewMinFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogViewMinFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogViewMinFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogViewMinFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogViewMinFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogViewMinFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogViewMinFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogViewMinFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogViewMinFields.actualAmount'),
     );
   }
 
@@ -18829,13 +18829,13 @@ class PaymentLogViewSumFields {
     this.actualAmount,
   });
 
-  final double? id;
-  final double? portfolioGroupId;
-  final double? portfolioItemId;
-  final double? quantity;
-  final double? totalAmount;
-  final double? discountAmount;
-  final double? actualAmount;
+  final String? id;
+  final String? portfolioGroupId;
+  final String? portfolioItemId;
+  final String? quantity;
+  final String? totalAmount;
+  final String? discountAmount;
+  final String? actualAmount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -18850,13 +18850,13 @@ class PaymentLogViewSumFields {
 
   factory PaymentLogViewSumFields.fromJson(Map<String, dynamic> json) {
     return PaymentLogViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'PaymentLogViewSumFields.id'),
-      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDouble(json['portfolioGroupId'], 'PaymentLogViewSumFields.portfolioGroupId'),
-      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDouble(json['portfolioItemId'], 'PaymentLogViewSumFields.portfolioItemId'),
-      quantity: json['quantity'] == null ? null : tkwfDecodeDouble(json['quantity'], 'PaymentLogViewSumFields.quantity'),
-      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDouble(json['totalAmount'], 'PaymentLogViewSumFields.totalAmount'),
-      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDouble(json['discountAmount'], 'PaymentLogViewSumFields.discountAmount'),
-      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDouble(json['actualAmount'], 'PaymentLogViewSumFields.actualAmount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'PaymentLogViewSumFields.id'),
+      portfolioGroupId: json['portfolioGroupId'] == null ? null : tkwfDecodeDecimal(json['portfolioGroupId'], 'PaymentLogViewSumFields.portfolioGroupId'),
+      portfolioItemId: json['portfolioItemId'] == null ? null : tkwfDecodeDecimal(json['portfolioItemId'], 'PaymentLogViewSumFields.portfolioItemId'),
+      quantity: json['quantity'] == null ? null : tkwfDecodeDecimal(json['quantity'], 'PaymentLogViewSumFields.quantity'),
+      totalAmount: json['totalAmount'] == null ? null : tkwfDecodeDecimal(json['totalAmount'], 'PaymentLogViewSumFields.totalAmount'),
+      discountAmount: json['discountAmount'] == null ? null : tkwfDecodeDecimal(json['discountAmount'], 'PaymentLogViewSumFields.discountAmount'),
+      actualAmount: json['actualAmount'] == null ? null : tkwfDecodeDecimal(json['actualAmount'], 'PaymentLogViewSumFields.actualAmount'),
     );
   }
 
@@ -18882,7 +18882,7 @@ class PaymentMethodDistDto {
   });
 
   final String paymentMethod;
-  final double totalAmount;
+  final String totalAmount;
   final int count;
   final double percentage;
 
@@ -18897,7 +18897,7 @@ class PaymentMethodDistDto {
   factory PaymentMethodDistDto.fromJson(Map<String, dynamic> json) {
     return PaymentMethodDistDto(
       paymentMethod: tkwfDecodeString(json['paymentMethod'], 'PaymentMethodDistDto.paymentMethod'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentMethodDistDto.totalAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentMethodDistDto.totalAmount'),
       count: tkwfDecodeInt(json['count'], 'PaymentMethodDistDto.count'),
       percentage: tkwfDecodeDouble(json['percentage'], 'PaymentMethodDistDto.percentage'),
     );
@@ -18954,17 +18954,17 @@ class PaymentMethodsLog {
     required this.paidByCardName,
   });
 
-  final double paidByMeituan;
-  final double paidByDouyin;
-  final double paidByCash;
-  final double paidByPOS;
-  final double paidByCard;
-  final double paidByAlipay;
-  final double paidByOther;
-  final double paidByCoupon;
+  final String paidByMeituan;
+  final String paidByDouyin;
+  final String paidByCash;
+  final String paidByPOS;
+  final String paidByCard;
+  final String paidByAlipay;
+  final String paidByOther;
+  final String paidByCoupon;
   final String originalPaymentMethod;
-  final double priceBalanced;
-  final double marketingFee;
+  final String priceBalanced;
+  final String marketingFee;
   final String paidByCardName;
 
   /// Dart field name → GraphQL wire field name.
@@ -18985,17 +18985,17 @@ class PaymentMethodsLog {
 
   factory PaymentMethodsLog.fromJson(Map<String, dynamic> json) {
     return PaymentMethodsLog(
-      paidByMeituan: tkwfDecodeDouble(json['paidByMeituan'], 'PaymentMethodsLog.paidByMeituan'),
-      paidByDouyin: tkwfDecodeDouble(json['paidByDouyin'], 'PaymentMethodsLog.paidByDouyin'),
-      paidByCash: tkwfDecodeDouble(json['paidByCash'], 'PaymentMethodsLog.paidByCash'),
-      paidByPOS: tkwfDecodeDouble(json['paidByPOS'], 'PaymentMethodsLog.paidByPOS'),
-      paidByCard: tkwfDecodeDouble(json['paidByCard'], 'PaymentMethodsLog.paidByCard'),
-      paidByAlipay: tkwfDecodeDouble(json['paidByAlipay'], 'PaymentMethodsLog.paidByAlipay'),
-      paidByOther: tkwfDecodeDouble(json['paidByOther'], 'PaymentMethodsLog.paidByOther'),
-      paidByCoupon: tkwfDecodeDouble(json['paidByCoupon'], 'PaymentMethodsLog.paidByCoupon'),
+      paidByMeituan: tkwfDecodeDecimal(json['paidByMeituan'], 'PaymentMethodsLog.paidByMeituan'),
+      paidByDouyin: tkwfDecodeDecimal(json['paidByDouyin'], 'PaymentMethodsLog.paidByDouyin'),
+      paidByCash: tkwfDecodeDecimal(json['paidByCash'], 'PaymentMethodsLog.paidByCash'),
+      paidByPOS: tkwfDecodeDecimal(json['paidByPOS'], 'PaymentMethodsLog.paidByPOS'),
+      paidByCard: tkwfDecodeDecimal(json['paidByCard'], 'PaymentMethodsLog.paidByCard'),
+      paidByAlipay: tkwfDecodeDecimal(json['paidByAlipay'], 'PaymentMethodsLog.paidByAlipay'),
+      paidByOther: tkwfDecodeDecimal(json['paidByOther'], 'PaymentMethodsLog.paidByOther'),
+      paidByCoupon: tkwfDecodeDecimal(json['paidByCoupon'], 'PaymentMethodsLog.paidByCoupon'),
       originalPaymentMethod: tkwfDecodeString(json['originalPaymentMethod'], 'PaymentMethodsLog.originalPaymentMethod'),
-      priceBalanced: tkwfDecodeDouble(json['priceBalanced'], 'PaymentMethodsLog.priceBalanced'),
-      marketingFee: tkwfDecodeDouble(json['marketingFee'], 'PaymentMethodsLog.marketingFee'),
+      priceBalanced: tkwfDecodeDecimal(json['priceBalanced'], 'PaymentMethodsLog.priceBalanced'),
+      marketingFee: tkwfDecodeDecimal(json['marketingFee'], 'PaymentMethodsLog.marketingFee'),
       paidByCardName: tkwfDecodeString(json['paidByCardName'], 'PaymentMethodsLog.paidByCardName'),
     );
   }
@@ -19034,17 +19034,17 @@ class PaymentMethodsLogInput {
     required this.paidByCardName,
   });
 
-  final double paidByMeituan;
-  final double paidByDouyin;
-  final double paidByCash;
-  final double paidByPOS;
-  final double paidByCard;
-  final double paidByAlipay;
-  final double paidByOther;
-  final double paidByCoupon;
+  final String paidByMeituan;
+  final String paidByDouyin;
+  final String paidByCash;
+  final String paidByPOS;
+  final String paidByCard;
+  final String paidByAlipay;
+  final String paidByOther;
+  final String paidByCoupon;
   final String originalPaymentMethod;
-  final double priceBalanced;
-  final double marketingFee;
+  final String priceBalanced;
+  final String marketingFee;
   final String paidByCardName;
 
   /// Dart field name → GraphQL wire field name.
@@ -19065,17 +19065,17 @@ class PaymentMethodsLogInput {
 
   factory PaymentMethodsLogInput.fromJson(Map<String, dynamic> json) {
     return PaymentMethodsLogInput(
-      paidByMeituan: tkwfDecodeDouble(json['paidByMeituan'], 'PaymentMethodsLogInput.paidByMeituan'),
-      paidByDouyin: tkwfDecodeDouble(json['paidByDouyin'], 'PaymentMethodsLogInput.paidByDouyin'),
-      paidByCash: tkwfDecodeDouble(json['paidByCash'], 'PaymentMethodsLogInput.paidByCash'),
-      paidByPOS: tkwfDecodeDouble(json['paidByPOS'], 'PaymentMethodsLogInput.paidByPOS'),
-      paidByCard: tkwfDecodeDouble(json['paidByCard'], 'PaymentMethodsLogInput.paidByCard'),
-      paidByAlipay: tkwfDecodeDouble(json['paidByAlipay'], 'PaymentMethodsLogInput.paidByAlipay'),
-      paidByOther: tkwfDecodeDouble(json['paidByOther'], 'PaymentMethodsLogInput.paidByOther'),
-      paidByCoupon: tkwfDecodeDouble(json['paidByCoupon'], 'PaymentMethodsLogInput.paidByCoupon'),
+      paidByMeituan: tkwfDecodeDecimal(json['paidByMeituan'], 'PaymentMethodsLogInput.paidByMeituan'),
+      paidByDouyin: tkwfDecodeDecimal(json['paidByDouyin'], 'PaymentMethodsLogInput.paidByDouyin'),
+      paidByCash: tkwfDecodeDecimal(json['paidByCash'], 'PaymentMethodsLogInput.paidByCash'),
+      paidByPOS: tkwfDecodeDecimal(json['paidByPOS'], 'PaymentMethodsLogInput.paidByPOS'),
+      paidByCard: tkwfDecodeDecimal(json['paidByCard'], 'PaymentMethodsLogInput.paidByCard'),
+      paidByAlipay: tkwfDecodeDecimal(json['paidByAlipay'], 'PaymentMethodsLogInput.paidByAlipay'),
+      paidByOther: tkwfDecodeDecimal(json['paidByOther'], 'PaymentMethodsLogInput.paidByOther'),
+      paidByCoupon: tkwfDecodeDecimal(json['paidByCoupon'], 'PaymentMethodsLogInput.paidByCoupon'),
       originalPaymentMethod: tkwfDecodeString(json['originalPaymentMethod'], 'PaymentMethodsLogInput.originalPaymentMethod'),
-      priceBalanced: tkwfDecodeDouble(json['priceBalanced'], 'PaymentMethodsLogInput.priceBalanced'),
-      marketingFee: tkwfDecodeDouble(json['marketingFee'], 'PaymentMethodsLogInput.marketingFee'),
+      priceBalanced: tkwfDecodeDecimal(json['priceBalanced'], 'PaymentMethodsLogInput.priceBalanced'),
+      marketingFee: tkwfDecodeDecimal(json['marketingFee'], 'PaymentMethodsLogInput.marketingFee'),
       paidByCardName: tkwfDecodeString(json['paidByCardName'], 'PaymentMethodsLogInput.paidByCardName'),
     );
   }
@@ -19109,7 +19109,7 @@ class PaymentStatisticsModel {
 
   final String dimension;
   final String tagName;
-  final double totalAmount;
+  final String totalAmount;
   final int orderCount;
   final int priority;
 
@@ -19126,7 +19126,7 @@ class PaymentStatisticsModel {
     return PaymentStatisticsModel(
       dimension: tkwfDecodeString(json['dimension'], 'PaymentStatisticsModel.dimension'),
       tagName: tkwfDecodeString(json['tagName'], 'PaymentStatisticsModel.tagName'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentStatisticsModel.totalAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentStatisticsModel.totalAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'PaymentStatisticsModel.orderCount'),
       priority: tkwfDecodeInt(json['priority'], 'PaymentStatisticsModel.priority'),
     );
@@ -19192,8 +19192,8 @@ class PaymentTrendDto {
   });
 
   final String label;
-  final double totalAmount;
-  final double actualAmount;
+  final String totalAmount;
+  final String actualAmount;
   final int count;
 
   /// Dart field name → GraphQL wire field name.
@@ -19207,8 +19207,8 @@ class PaymentTrendDto {
   factory PaymentTrendDto.fromJson(Map<String, dynamic> json) {
     return PaymentTrendDto(
       label: tkwfDecodeString(json['label'], 'PaymentTrendDto.label'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'PaymentTrendDto.totalAmount'),
-      actualAmount: tkwfDecodeDouble(json['actualAmount'], 'PaymentTrendDto.actualAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'PaymentTrendDto.totalAmount'),
+      actualAmount: tkwfDecodeDecimal(json['actualAmount'], 'PaymentTrendDto.actualAmount'),
       count: tkwfDecodeInt(json['count'], 'PaymentTrendDto.count'),
     );
   }
@@ -20145,7 +20145,7 @@ class RechargeRequestDtoInput {
   final String requestId;
   final String memberUId;
   final int? balanceActivityId;
-  final double rechargeAmount;
+  final String rechargeAmount;
   final BalancePaymentMethodEnum paymentMethod;
 
   /// Dart field name → GraphQL wire field name.
@@ -20162,7 +20162,7 @@ class RechargeRequestDtoInput {
       requestId: tkwfDecodeString(json['requestId'], 'RechargeRequestDtoInput.requestId'),
       memberUId: tkwfDecodeString(json['memberUId'], 'RechargeRequestDtoInput.memberUId'),
       balanceActivityId: json['balanceActivityId'] == null ? null : tkwfDecodeInt(json['balanceActivityId'], 'RechargeRequestDtoInput.balanceActivityId'),
-      rechargeAmount: tkwfDecodeDouble(json['rechargeAmount'], 'RechargeRequestDtoInput.rechargeAmount'),
+      rechargeAmount: tkwfDecodeDecimal(json['rechargeAmount'], 'RechargeRequestDtoInput.rechargeAmount'),
       paymentMethod: BalancePaymentMethodEnum.fromWire(tkwfDecodeString(json['paymentMethod'], 'RechargeRequestDtoInput.paymentMethod')),
     );
   }
@@ -20191,9 +20191,9 @@ class RechargeResponseDto {
   final bool success;
   final String? errorMessage;
   final int rechargeRecordId;
-  final double bonusAmount;
-  final double totalAmount;
-  final double balanceAfter;
+  final String bonusAmount;
+  final String totalAmount;
+  final String balanceAfter;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -20210,9 +20210,9 @@ class RechargeResponseDto {
       success: tkwfDecodeBool(json['success'], 'RechargeResponseDto.success'),
       errorMessage: json['errorMessage'] == null ? null : tkwfDecodeString(json['errorMessage'], 'RechargeResponseDto.errorMessage'),
       rechargeRecordId: tkwfDecodeInt(json['rechargeRecordId'], 'RechargeResponseDto.rechargeRecordId'),
-      bonusAmount: tkwfDecodeDouble(json['bonusAmount'], 'RechargeResponseDto.bonusAmount'),
-      totalAmount: tkwfDecodeDouble(json['totalAmount'], 'RechargeResponseDto.totalAmount'),
-      balanceAfter: tkwfDecodeDouble(json['balanceAfter'], 'RechargeResponseDto.balanceAfter'),
+      bonusAmount: tkwfDecodeDecimal(json['bonusAmount'], 'RechargeResponseDto.bonusAmount'),
+      totalAmount: tkwfDecodeDecimal(json['totalAmount'], 'RechargeResponseDto.totalAmount'),
+      balanceAfter: tkwfDecodeDecimal(json['balanceAfter'], 'RechargeResponseDto.balanceAfter'),
     );
   }
 
@@ -20696,7 +20696,7 @@ class RewardDto {
   });
 
   final String type_;
-  final double value;
+  final String value;
   final String name;
 
   /// Dart field name → GraphQL wire field name.
@@ -20709,7 +20709,7 @@ class RewardDto {
   factory RewardDto.fromJson(Map<String, dynamic> json) {
     return RewardDto(
       type_: tkwfDecodeString(json['type'], 'RewardDto.type'),
-      value: tkwfDecodeDouble(json['value'], 'RewardDto.value'),
+      value: tkwfDecodeDecimal(json['value'], 'RewardDto.value'),
       name: tkwfDecodeString(json['name'], 'RewardDto.name'),
     );
   }
@@ -20927,9 +20927,9 @@ class SaveLotteryPrizeRequestDtoInput {
 
   final LotteryPrizeTypeEnum prizeType;
   final String prizeName;
-  final double prizeValue;
+  final String prizeValue;
   final String? prizeIcon;
-  final double probability;
+  final String probability;
   final int sortOrder;
   final bool isJackpot;
   final int? totalQuantity;
@@ -20950,9 +20950,9 @@ class SaveLotteryPrizeRequestDtoInput {
     return SaveLotteryPrizeRequestDtoInput(
       prizeType: LotteryPrizeTypeEnum.fromWire(tkwfDecodeString(json['prizeType'], 'SaveLotteryPrizeRequestDtoInput.prizeType')),
       prizeName: tkwfDecodeString(json['prizeName'], 'SaveLotteryPrizeRequestDtoInput.prizeName'),
-      prizeValue: tkwfDecodeDouble(json['prizeValue'], 'SaveLotteryPrizeRequestDtoInput.prizeValue'),
+      prizeValue: tkwfDecodeDecimal(json['prizeValue'], 'SaveLotteryPrizeRequestDtoInput.prizeValue'),
       prizeIcon: json['prizeIcon'] == null ? null : tkwfDecodeString(json['prizeIcon'], 'SaveLotteryPrizeRequestDtoInput.prizeIcon'),
-      probability: tkwfDecodeDouble(json['probability'], 'SaveLotteryPrizeRequestDtoInput.probability'),
+      probability: tkwfDecodeDecimal(json['probability'], 'SaveLotteryPrizeRequestDtoInput.probability'),
       sortOrder: tkwfDecodeInt(json['sortOrder'], 'SaveLotteryPrizeRequestDtoInput.sortOrder'),
       isJackpot: tkwfDecodeBool(json['isJackpot'], 'SaveLotteryPrizeRequestDtoInput.isJackpot'),
       totalQuantity: json['totalQuantity'] == null ? null : tkwfDecodeInt(json['totalQuantity'], 'SaveLotteryPrizeRequestDtoInput.totalQuantity'),
@@ -21181,7 +21181,7 @@ class ShareActivityDto {
   final String? shareIcon;
   final String shareLink;
   final String rewardDescription;
-  final double inviteRewardPoints;
+  final String inviteRewardPoints;
   final int? dailyShareLimit;
   final bool isEnabled;
   final DateTime createTime;
@@ -21218,7 +21218,7 @@ class ShareActivityDto {
       shareIcon: json['shareIcon'] == null ? null : tkwfDecodeString(json['shareIcon'], 'ShareActivityDto.shareIcon'),
       shareLink: tkwfDecodeString(json['shareLink'], 'ShareActivityDto.shareLink'),
       rewardDescription: tkwfDecodeString(json['rewardDescription'], 'ShareActivityDto.rewardDescription'),
-      inviteRewardPoints: tkwfDecodeDouble(json['inviteRewardPoints'], 'ShareActivityDto.inviteRewardPoints'),
+      inviteRewardPoints: tkwfDecodeDecimal(json['inviteRewardPoints'], 'ShareActivityDto.inviteRewardPoints'),
       dailyShareLimit: json['dailyShareLimit'] == null ? null : tkwfDecodeInt(json['dailyShareLimit'], 'ShareActivityDto.dailyShareLimit'),
       isEnabled: tkwfDecodeBool(json['isEnabled'], 'ShareActivityDto.isEnabled'),
       createTime: tkwfDecodeDateTime(json['createTime'], 'ShareActivityDto.createTime'),
@@ -21426,10 +21426,10 @@ class ShareInviteRankingAvgFields {
     this.rank,
   });
 
-  final double? id;
-  final double? shareActivityId;
-  final double? inviteCount;
-  final double? rank;
+  final String? id;
+  final String? shareActivityId;
+  final String? inviteCount;
+  final String? rank;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -21441,10 +21441,10 @@ class ShareInviteRankingAvgFields {
 
   factory ShareInviteRankingAvgFields.fromJson(Map<String, dynamic> json) {
     return ShareInviteRankingAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ShareInviteRankingAvgFields.id'),
-      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDouble(json['shareActivityId'], 'ShareInviteRankingAvgFields.shareActivityId'),
-      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDouble(json['inviteCount'], 'ShareInviteRankingAvgFields.inviteCount'),
-      rank: json['rank'] == null ? null : tkwfDecodeDouble(json['rank'], 'ShareInviteRankingAvgFields.rank'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ShareInviteRankingAvgFields.id'),
+      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDecimal(json['shareActivityId'], 'ShareInviteRankingAvgFields.shareActivityId'),
+      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDecimal(json['inviteCount'], 'ShareInviteRankingAvgFields.inviteCount'),
+      rank: json['rank'] == null ? null : tkwfDecodeDecimal(json['rank'], 'ShareInviteRankingAvgFields.rank'),
     );
   }
 
@@ -21646,10 +21646,10 @@ class ShareInviteRankingMaxFields {
     this.rank,
   });
 
-  final double? id;
-  final double? shareActivityId;
-  final double? inviteCount;
-  final double? rank;
+  final String? id;
+  final String? shareActivityId;
+  final String? inviteCount;
+  final String? rank;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -21661,10 +21661,10 @@ class ShareInviteRankingMaxFields {
 
   factory ShareInviteRankingMaxFields.fromJson(Map<String, dynamic> json) {
     return ShareInviteRankingMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ShareInviteRankingMaxFields.id'),
-      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDouble(json['shareActivityId'], 'ShareInviteRankingMaxFields.shareActivityId'),
-      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDouble(json['inviteCount'], 'ShareInviteRankingMaxFields.inviteCount'),
-      rank: json['rank'] == null ? null : tkwfDecodeDouble(json['rank'], 'ShareInviteRankingMaxFields.rank'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ShareInviteRankingMaxFields.id'),
+      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDecimal(json['shareActivityId'], 'ShareInviteRankingMaxFields.shareActivityId'),
+      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDecimal(json['inviteCount'], 'ShareInviteRankingMaxFields.inviteCount'),
+      rank: json['rank'] == null ? null : tkwfDecodeDecimal(json['rank'], 'ShareInviteRankingMaxFields.rank'),
     );
   }
 
@@ -21686,10 +21686,10 @@ class ShareInviteRankingMinFields {
     this.rank,
   });
 
-  final double? id;
-  final double? shareActivityId;
-  final double? inviteCount;
-  final double? rank;
+  final String? id;
+  final String? shareActivityId;
+  final String? inviteCount;
+  final String? rank;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -21701,10 +21701,10 @@ class ShareInviteRankingMinFields {
 
   factory ShareInviteRankingMinFields.fromJson(Map<String, dynamic> json) {
     return ShareInviteRankingMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ShareInviteRankingMinFields.id'),
-      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDouble(json['shareActivityId'], 'ShareInviteRankingMinFields.shareActivityId'),
-      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDouble(json['inviteCount'], 'ShareInviteRankingMinFields.inviteCount'),
-      rank: json['rank'] == null ? null : tkwfDecodeDouble(json['rank'], 'ShareInviteRankingMinFields.rank'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ShareInviteRankingMinFields.id'),
+      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDecimal(json['shareActivityId'], 'ShareInviteRankingMinFields.shareActivityId'),
+      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDecimal(json['inviteCount'], 'ShareInviteRankingMinFields.inviteCount'),
+      rank: json['rank'] == null ? null : tkwfDecodeDecimal(json['rank'], 'ShareInviteRankingMinFields.rank'),
     );
   }
 
@@ -21776,10 +21776,10 @@ class ShareInviteRankingSumFields {
     this.rank,
   });
 
-  final double? id;
-  final double? shareActivityId;
-  final double? inviteCount;
-  final double? rank;
+  final String? id;
+  final String? shareActivityId;
+  final String? inviteCount;
+  final String? rank;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -21791,10 +21791,10 @@ class ShareInviteRankingSumFields {
 
   factory ShareInviteRankingSumFields.fromJson(Map<String, dynamic> json) {
     return ShareInviteRankingSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'ShareInviteRankingSumFields.id'),
-      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDouble(json['shareActivityId'], 'ShareInviteRankingSumFields.shareActivityId'),
-      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDouble(json['inviteCount'], 'ShareInviteRankingSumFields.inviteCount'),
-      rank: json['rank'] == null ? null : tkwfDecodeDouble(json['rank'], 'ShareInviteRankingSumFields.rank'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'ShareInviteRankingSumFields.id'),
+      shareActivityId: json['shareActivityId'] == null ? null : tkwfDecodeDecimal(json['shareActivityId'], 'ShareInviteRankingSumFields.shareActivityId'),
+      inviteCount: json['inviteCount'] == null ? null : tkwfDecodeDecimal(json['inviteCount'], 'ShareInviteRankingSumFields.inviteCount'),
+      rank: json['rank'] == null ? null : tkwfDecodeDecimal(json['rank'], 'ShareInviteRankingSumFields.rank'),
     );
   }
 
@@ -22049,8 +22049,8 @@ class StoreCountAvgFields {
     this.totalStoreCount,
   });
 
-  final double? id;
-  final double? totalStoreCount;
+  final String? id;
+  final String? totalStoreCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22060,8 +22060,8 @@ class StoreCountAvgFields {
 
   factory StoreCountAvgFields.fromJson(Map<String, dynamic> json) {
     return StoreCountAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreCountAvgFields.id'),
-      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDouble(json['totalStoreCount'], 'StoreCountAvgFields.totalStoreCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreCountAvgFields.id'),
+      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDecimal(json['totalStoreCount'], 'StoreCountAvgFields.totalStoreCount'),
     );
   }
 
@@ -22229,8 +22229,8 @@ class StoreCountMaxFields {
     this.totalStoreCount,
   });
 
-  final double? id;
-  final double? totalStoreCount;
+  final String? id;
+  final String? totalStoreCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22240,8 +22240,8 @@ class StoreCountMaxFields {
 
   factory StoreCountMaxFields.fromJson(Map<String, dynamic> json) {
     return StoreCountMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreCountMaxFields.id'),
-      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDouble(json['totalStoreCount'], 'StoreCountMaxFields.totalStoreCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreCountMaxFields.id'),
+      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDecimal(json['totalStoreCount'], 'StoreCountMaxFields.totalStoreCount'),
     );
   }
 
@@ -22259,8 +22259,8 @@ class StoreCountMinFields {
     this.totalStoreCount,
   });
 
-  final double? id;
-  final double? totalStoreCount;
+  final String? id;
+  final String? totalStoreCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22270,8 +22270,8 @@ class StoreCountMinFields {
 
   factory StoreCountMinFields.fromJson(Map<String, dynamic> json) {
     return StoreCountMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreCountMinFields.id'),
-      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDouble(json['totalStoreCount'], 'StoreCountMinFields.totalStoreCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreCountMinFields.id'),
+      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDecimal(json['totalStoreCount'], 'StoreCountMinFields.totalStoreCount'),
     );
   }
 
@@ -22324,8 +22324,8 @@ class StoreCountSumFields {
     this.totalStoreCount,
   });
 
-  final double? id;
-  final double? totalStoreCount;
+  final String? id;
+  final String? totalStoreCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22335,8 +22335,8 @@ class StoreCountSumFields {
 
   factory StoreCountSumFields.fromJson(Map<String, dynamic> json) {
     return StoreCountSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreCountSumFields.id'),
-      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDouble(json['totalStoreCount'], 'StoreCountSumFields.totalStoreCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreCountSumFields.id'),
+      totalStoreCount: json['totalStoreCount'] == null ? null : tkwfDecodeDecimal(json['totalStoreCount'], 'StoreCountSumFields.totalStoreCount'),
     );
   }
 
@@ -22654,9 +22654,9 @@ class StoreOperationRankingDto {
 
   final int rank;
   final String storeName;
-  final double salesAmount;
+  final String salesAmount;
   final int orderCount;
-  final double avgOrderValue;
+  final String avgOrderValue;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22671,9 +22671,9 @@ class StoreOperationRankingDto {
     return StoreOperationRankingDto(
       rank: tkwfDecodeInt(json['rank'], 'StoreOperationRankingDto.rank'),
       storeName: tkwfDecodeString(json['storeName'], 'StoreOperationRankingDto.storeName'),
-      salesAmount: tkwfDecodeDouble(json['salesAmount'], 'StoreOperationRankingDto.salesAmount'),
+      salesAmount: tkwfDecodeDecimal(json['salesAmount'], 'StoreOperationRankingDto.salesAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'StoreOperationRankingDto.orderCount'),
-      avgOrderValue: tkwfDecodeDouble(json['avgOrderValue'], 'StoreOperationRankingDto.avgOrderValue'),
+      avgOrderValue: tkwfDecodeDecimal(json['avgOrderValue'], 'StoreOperationRankingDto.avgOrderValue'),
     );
   }
 
@@ -22703,7 +22703,7 @@ class StoreRankingView {
   final String bizDate;
   final String storeUid;
   final String storeName;
-  final double salesAmount;
+  final String salesAmount;
   final int orderCount;
   final bool isFromPersistentSource;
 
@@ -22724,7 +22724,7 @@ class StoreRankingView {
       bizDate: tkwfDecodeString(json['bizDate'], 'StoreRankingView.bizDate'),
       storeUid: tkwfDecodeString(json['storeUid'], 'StoreRankingView.storeUid'),
       storeName: tkwfDecodeString(json['storeName'], 'StoreRankingView.storeName'),
-      salesAmount: tkwfDecodeDouble(json['salesAmount'], 'StoreRankingView.salesAmount'),
+      salesAmount: tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingView.salesAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'StoreRankingView.orderCount'),
       isFromPersistentSource: tkwfDecodeBool(json['isFromPersistentSource'], 'StoreRankingView.isFromPersistentSource'),
     );
@@ -22795,9 +22795,9 @@ class StoreRankingViewAvgFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? salesAmount;
-  final double? orderCount;
+  final String? id;
+  final String? salesAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -22808,9 +22808,9 @@ class StoreRankingViewAvgFields {
 
   factory StoreRankingViewAvgFields.fromJson(Map<String, dynamic> json) {
     return StoreRankingViewAvgFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreRankingViewAvgFields.id'),
-      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDouble(json['salesAmount'], 'StoreRankingViewAvgFields.salesAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'StoreRankingViewAvgFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreRankingViewAvgFields.id'),
+      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingViewAvgFields.salesAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'StoreRankingViewAvgFields.orderCount'),
     );
   }
 
@@ -22879,7 +22879,7 @@ class StoreRankingViewDto {
   final String bizDate;
   final String storeUid;
   final String storeName;
-  final double salesAmount;
+  final String salesAmount;
   final int orderCount;
 
   /// Dart field name → GraphQL wire field name.
@@ -22900,7 +22900,7 @@ class StoreRankingViewDto {
       bizDate: tkwfDecodeString(json['bizDate'], 'StoreRankingViewDto.bizDate'),
       storeUid: tkwfDecodeString(json['storeUid'], 'StoreRankingViewDto.storeUid'),
       storeName: tkwfDecodeString(json['storeName'], 'StoreRankingViewDto.storeName'),
-      salesAmount: tkwfDecodeDouble(json['salesAmount'], 'StoreRankingViewDto.salesAmount'),
+      salesAmount: tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingViewDto.salesAmount'),
       orderCount: tkwfDecodeInt(json['orderCount'], 'StoreRankingViewDto.orderCount'),
     );
   }
@@ -23020,9 +23020,9 @@ class StoreRankingViewMaxFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? salesAmount;
-  final double? orderCount;
+  final String? id;
+  final String? salesAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -23033,9 +23033,9 @@ class StoreRankingViewMaxFields {
 
   factory StoreRankingViewMaxFields.fromJson(Map<String, dynamic> json) {
     return StoreRankingViewMaxFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreRankingViewMaxFields.id'),
-      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDouble(json['salesAmount'], 'StoreRankingViewMaxFields.salesAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'StoreRankingViewMaxFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreRankingViewMaxFields.id'),
+      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingViewMaxFields.salesAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'StoreRankingViewMaxFields.orderCount'),
     );
   }
 
@@ -23055,9 +23055,9 @@ class StoreRankingViewMinFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? salesAmount;
-  final double? orderCount;
+  final String? id;
+  final String? salesAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -23068,9 +23068,9 @@ class StoreRankingViewMinFields {
 
   factory StoreRankingViewMinFields.fromJson(Map<String, dynamic> json) {
     return StoreRankingViewMinFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreRankingViewMinFields.id'),
-      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDouble(json['salesAmount'], 'StoreRankingViewMinFields.salesAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'StoreRankingViewMinFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreRankingViewMinFields.id'),
+      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingViewMinFields.salesAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'StoreRankingViewMinFields.orderCount'),
     );
   }
 
@@ -23145,9 +23145,9 @@ class StoreRankingViewSumFields {
     this.orderCount,
   });
 
-  final double? id;
-  final double? salesAmount;
-  final double? orderCount;
+  final String? id;
+  final String? salesAmount;
+  final String? orderCount;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -23158,9 +23158,9 @@ class StoreRankingViewSumFields {
 
   factory StoreRankingViewSumFields.fromJson(Map<String, dynamic> json) {
     return StoreRankingViewSumFields(
-      id: json['id'] == null ? null : tkwfDecodeDouble(json['id'], 'StoreRankingViewSumFields.id'),
-      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDouble(json['salesAmount'], 'StoreRankingViewSumFields.salesAmount'),
-      orderCount: json['orderCount'] == null ? null : tkwfDecodeDouble(json['orderCount'], 'StoreRankingViewSumFields.orderCount'),
+      id: json['id'] == null ? null : tkwfDecodeDecimal(json['id'], 'StoreRankingViewSumFields.id'),
+      salesAmount: json['salesAmount'] == null ? null : tkwfDecodeDecimal(json['salesAmount'], 'StoreRankingViewSumFields.salesAmount'),
+      orderCount: json['orderCount'] == null ? null : tkwfDecodeDecimal(json['orderCount'], 'StoreRankingViewSumFields.orderCount'),
     );
   }
 
@@ -23845,7 +23845,7 @@ class TrendPointDto {
   });
 
   final String label;
-  final double value;
+  final String value;
 
   /// Dart field name → GraphQL wire field name.
   static const Map<String, String> wireNames = <String, String>{
@@ -23856,7 +23856,7 @@ class TrendPointDto {
   factory TrendPointDto.fromJson(Map<String, dynamic> json) {
     return TrendPointDto(
       label: tkwfDecodeString(json['label'], 'TrendPointDto.label'),
-      value: tkwfDecodeDouble(json['value'], 'TrendPointDto.value'),
+      value: tkwfDecodeDecimal(json['value'], 'TrendPointDto.value'),
     );
   }
 

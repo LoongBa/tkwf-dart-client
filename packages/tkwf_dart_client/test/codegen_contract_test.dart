@@ -391,6 +391,7 @@ void main() {
       expect(ir.types, hasLength(421));
       expect(ir.enums, hasLength(38));
       expect(ir.queryableEntities, hasLength(18));
+      expect(ir.scalarWires, kDefaultScalarWires);
 
       final rawManifest = raw['manifest'] as Map<String, dynamic>;
       expect(rawManifest['schemaVersion'], ir.schemaVersion);
@@ -850,6 +851,64 @@ void main() {
       final manifest = jsonDecode(rendered['contract-manifest.json']!)
           as Map<String, dynamic>;
       expect(manifest['restOperations'], isEmpty);
+    });
+
+    test(
+        'v4.10.180: Decimal maps to String/tkwfDecodeDecimal/DecimalFieldOperators and checks scalarWires',
+        () {
+      final map = _baseIr();
+      final itemFields = (map['types'] as List<Map<String, Object?>>)[0]
+          ['fields'] as List<Map<String, Object?>>;
+      itemFields.add(_field('amount', 'Decimal', isNonNull: true));
+      final qeFields =
+          (map['queryableEntities'] as List<Map<String, Object?>>)[0]['fields']
+              as List<Map<String, Object?>>;
+      qeFields.add(_qeField('amount', 'Decimal', 'decimal'));
+      map['scalarWires'] = kDefaultScalarWires;
+
+      final ir = parseContractIr(map);
+      expect(ir.scalarWires, kDefaultScalarWires);
+      final rendered = renderDartContract(ir);
+      final models = rendered['models.g.dart']!;
+      expect(models, contains('final String amount;'));
+      expect(
+        models,
+        contains("tkwfDecodeDecimal(json['amount'], 'Item.amount')"),
+      );
+      expect(
+        rendered['query_builders.g.dart']!,
+        contains(
+          'DecimalFieldOperators<ItemFields> get amount',
+        ),
+      );
+
+      // Mismatch vs scalarWires fails loud.
+      qeFields[1]['operatorFamily'] = 'number';
+      _expectIrFailure(() => renderDartContract(parseContractIr(map)),
+          'operatorFamily "number" 与 scalarWires 不一致');
+
+      // Missing key / invalid value in scalarWires fail at parse time.
+      final missingWires = Map<String, Object?>.from(kDefaultScalarWires)
+        ..remove('Decimal');
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()..['scalarWires'] = missingWires),
+        '缺少已知标量 "Decimal"',
+      );
+      final invalid = _baseIr()
+        ..['scalarWires'] = <String, Object?>{
+          ...kDefaultScalarWires,
+          'Decimal': 'float',
+        };
+      _expectIrFailure(
+          () => parseContractIr(invalid), 'scalarWires.Decimal 非法');
+
+      // Legacy IR without scalarWires falls back to same default table.
+      final legacy = _baseIr();
+      expect(parseContractIr(legacy).scalarWires, isNull);
+      expect(
+        renderDartContract(parseContractIr(legacy))['query_builders.g.dart']!,
+        contains('NumberFieldOperators<ItemFields> get id'),
+      );
     });
 
     test(
@@ -1437,7 +1496,11 @@ void main() {
       );
       final models = rendered['models.g.dart']!;
       expect(models, contains('class Payable {'));
-      expect(models, contains('final double amount;'));
+      expect(models, contains('final String amount;'));
+      expect(
+        models,
+        contains("tkwfDecodeDecimal(json['amount'], 'Payable.amount')"),
+      );
       final manifest = jsonDecode(rendered['contract-manifest.json']!)
           as Map<String, dynamic>;
       final payable = (manifest['types'] as List<dynamic>)

@@ -16,6 +16,7 @@ class ContractIR {
     required this.enums,
     required this.queryableEntities,
     required this.errorCodes,
+    this.scalarWires,
   });
 
   final int irSchemaVersion;
@@ -31,6 +32,10 @@ class ContractIR {
   /// Error-code entries extracted into the IR (framework + consumer open
   /// codes); absent in hand-written synthetic IR defaults to an empty list.
   final List<IrErrorCode> errorCodes;
+
+  /// v4.10.180 (ADR162): known GraphQL scalar -> wire kind map (optional for
+  /// legacy IR tests; extractor emits complete fixed mapping).
+  final Map<String, String>? scalarWires;
 }
 
 class IrErrorCode {
@@ -265,9 +270,42 @@ bool? _optionalBool(Object? value, String context) {
 const Set<String> _operatorFamilies = {
   'string',
   'number',
+  'decimal',
   'date',
   'boolean',
   'enum',
+};
+
+/// v4.10.180 (ADR162): default known scalar wire kinds (single source mirrored
+/// from ts-client `DEFAULT_SCALAR_WIRES`; pinned by codegen tests).
+const Map<String, String> kDefaultScalarWires = {
+  'String': 'string',
+  'ID': 'string',
+  'UUID': 'string',
+  'Url': 'string',
+  'URL': 'string',
+  'Int': 'number',
+  'Float': 'number',
+  'Byte': 'number',
+  'Short': 'number',
+  'Long': 'bigint',
+  'Decimal': 'decimal',
+  'DateTime': 'date-time',
+  'LocalDate': 'date',
+  'Boolean': 'boolean',
+  'Any': 'any',
+  'JSON': 'any',
+};
+
+const Set<String> _scalarWireKinds = {
+  'string',
+  'number',
+  'bigint',
+  'boolean',
+  'decimal',
+  'date-time',
+  'date',
+  'any',
 };
 
 /// Parses and validates the decoded JSON of `contract.ir.json`.
@@ -684,6 +722,33 @@ ContractIR parseContractIr(Object? raw) {
     }
   }
 
+  Map<String, String>? scalarWires;
+  final rawScalarWires = map['scalarWires'];
+  if (rawScalarWires != null) {
+    if (rawScalarWires is! Map) {
+      _fail(
+          'IR.scalarWires: expected object, got ${rawScalarWires.runtimeType}');
+    }
+    final wires = <String, String>{};
+    for (final key in kDefaultScalarWires.keys) {
+      if (!rawScalarWires.containsKey(key)) {
+        _fail('IR.scalarWires 缺少已知标量 "$key"（fail-loud）');
+      }
+    }
+    for (final entry in rawScalarWires.entries) {
+      final key = entry.key;
+      if (key is! String || !kDefaultScalarWires.containsKey(key)) {
+        _fail('IR.scalarWires 含未知标量 "$key"（fail-loud）');
+      }
+      final value = entry.value;
+      if (value is! String || !_scalarWireKinds.contains(value)) {
+        _fail('IR.scalarWires.$key 非法：$value（fail-loud）');
+      }
+      wires[key] = value;
+    }
+    scalarWires = Map.unmodifiable(wires);
+  }
+
   return ContractIR(
     irSchemaVersion: irSchemaVersion,
     schemaVersion: schemaVersion,
@@ -695,6 +760,7 @@ ContractIR parseContractIr(Object? raw) {
     enums: List.unmodifiable(enums),
     queryableEntities: List.unmodifiable(queryables),
     errorCodes: List.unmodifiable(errorCodes),
+    scalarWires: scalarWires,
   );
 }
 

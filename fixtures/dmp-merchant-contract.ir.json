@@ -4,6 +4,24 @@
   "contractHash": "sha256:bbb0659b027324cf57d29f7884fdf7222ccd0d8b697136973adad266659f16a8",
   "schemaHash": "sha256:074663c3e645cf630c6eaf53eb459d8ce3571087a5ad5810e58b2558335a986b",
   "domain": "merchant",
+  "scalarWires": {
+    "String": "string",
+    "ID": "string",
+    "UUID": "string",
+    "Url": "string",
+    "URL": "string",
+    "Int": "number",
+    "Float": "number",
+    "Byte": "number",
+    "Short": "number",
+    "Long": "bigint",
+    "Decimal": "decimal",
+    "DateTime": "date-time",
+    "LocalDate": "date",
+    "Boolean": "boolean",
+    "Any": "any",
+    "JSON": "any"
+  },
   "doc": {
     "domainName": "DMP-Lite Merchant",
     "ignoredFields": [
@@ -38983,7 +39001,7 @@
         {
           "name": "totalAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "orderCount",
@@ -39118,42 +39136,42 @@
         {
           "name": "totalIncome",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "technicalServiceFeeRate",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "technicalServiceFee",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "merchantMarketingFee",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "otherAdjustments",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "packingFee",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "deliveryFee",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "settlementPrice",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "remarks",
@@ -39317,7 +39335,7 @@
         {
           "name": "amountDifference",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "matchedDisplay",
@@ -39995,17 +40013,17 @@
         {
           "name": "totalAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "discountAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "actualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "discountRemark",
@@ -40119,22 +40137,22 @@
         {
           "name": "totalAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "discountAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "actualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "paidActualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "totalCount",
@@ -40181,7 +40199,7 @@
         {
           "name": "totalSalesAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "totalOrderCount",
@@ -40267,22 +40285,22 @@
         {
           "name": "totalAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "discountAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "actualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "paidActualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "totalCount",
@@ -40399,17 +40417,17 @@
         {
           "name": "totalAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "discountAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "actualAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "orderRemark",
@@ -40569,7 +40587,7 @@
         {
           "name": "salesAmount",
           "gqlType": "Decimal",
-          "operatorFamily": "number"
+          "operatorFamily": "decimal"
         },
         {
           "name": "orderCount",

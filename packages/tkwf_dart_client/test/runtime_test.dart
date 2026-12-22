@@ -339,6 +339,9 @@ void main() {
       expect(tkwfDecodeInt(4.0, 'p'), 4);
       expect(tkwfDecodeDouble(1, 'p'), 1.0);
       expect(tkwfDecodeDouble('2.5', 'p'), 2.5);
+      expect(
+          tkwfDecodeDecimal('12345678901234.5678', 'p'), '12345678901234.5678');
+      expect(tkwfDecodeDecimal('-1.5e+3', 'p'), '-1.5e+3');
       expect(tkwfDecodeBool(true, 'p'), isTrue);
       final date = DateTime.utc(2026, 5, 6);
       expect(tkwfDecodeDateTime(date, 'p'), date);
@@ -374,6 +377,10 @@ void main() {
       expect(() => tkwfDecodeInt(double.nan, 'count'), formatError('count'));
       expect(() => tkwfDecodeDouble('abc', 'amount'), formatError('amount'));
       expect(() => tkwfDecodeDouble(true, 'amount'), formatError('amount'));
+      // v4.10.180: decimal wire is strict string; JSON numbers/loose text reject.
+      for (final bad in <Object?>[12.5, 12, '.5', '12.', '1.2abc', '']) {
+        expect(() => tkwfDecodeDecimal(bad, 'amount'), formatError('amount'));
+      }
       expect(() => tkwfDecodeBool('true', 'flag'), formatError('flag'));
       expect(() => tkwfDecodeDateTime('not-a-date', 'at'), formatError('at'));
     });

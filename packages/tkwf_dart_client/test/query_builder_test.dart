@@ -705,6 +705,36 @@ void main() {
       expect(fields.id.lte(1).toFilter(), {
         'id': {'lte': 1}
       });
+      final decimal = DecimalFieldOperators<_MockFields>('amount', fields);
+      expect(decimal.eq('100').toFilter(), {
+        'amount': {'eq': TkwfGraphQLRawLiteral.decimalValue('100')}
+      });
+      expect(decimal.gt('123.45').toFilter(), {
+        'amount': {'gt': TkwfGraphQLRawLiteral.decimalValue('123.45')}
+      });
+      expect(decimal.gte('-1e3').toFilter(), {
+        'amount': {'gte': TkwfGraphQLRawLiteral.decimalValue('-1e3')}
+      });
+      expect(decimal.inList(['1', '2.5']).toFilter(), {
+        'amount': {
+          'in': [
+            TkwfGraphQLRawLiteral.decimalValue('1'),
+            TkwfGraphQLRawLiteral.decimalValue('2.5')
+          ]
+        }
+      });
+      for (final bad in <String>['', '.5', '12.', '+1', '01', '1.2abc']) {
+        expect(
+          () => decimal.gt(bad),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message',
+                  contains('invalid GraphQL decimal literal'))),
+        );
+      }
+      final decimalQb = _MockQb(_RawHarness().context);
+      decimalQb.addPredicateFilter(decimal.gt('100').toFilter());
+      expect(decimalQb.gql, contains('where: { amount: { gt: 100 } }'));
       expect(fields.id.neq(1).toFilter(), {
         'id': {'neq': 1}
       });
@@ -824,13 +854,15 @@ void main() {
         ),
         '-1.25e3',
       );
-      expect(
-        () => TkwfGraphQLRawLiteral.decimalValue('1.2abc'),
-        throwsA(isA<DomainClientError>()
-            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
-            .having((e) => e.message, 'message',
-                contains('invalid GraphQL decimal literal'))),
-      );
+      for (final bad in <String>['1.2abc', '.5', '12.', '+1', '01']) {
+        expect(
+          () => TkwfGraphQLRawLiteral.decimalValue(bad),
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message',
+                  contains('invalid GraphQL decimal literal'))),
+        );
+      }
       expect(
         () => TkwfGraphQLRawLiteral('unknown', 'Active'),
         throwsA(isA<DomainClientError>()

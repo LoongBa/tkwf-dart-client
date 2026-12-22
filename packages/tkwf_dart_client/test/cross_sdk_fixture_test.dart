@@ -101,11 +101,36 @@ final _fixtureOperatorFields = _FixtureOperatorFields();
 Map<String, dynamic> _filterForStep(
   Map<String, dynamic> step,
   List<String> enumFields,
+  List<String> decimalFields,
 ) {
   final field = step['field'] as String;
   final operator = step['operator'] as String;
   final hasValue = step.containsKey('value');
   final value = hasValue ? step['value'] : null;
+
+  // v4.10.180: decimal fields go through typed DecimalFieldOperators so literal
+  // validation/wrapping happens at predicate construction time.
+  if (decimalFields.contains(field)) {
+    final decimalOps = DecimalFieldOperators<_FixtureOperatorFields>(
+      field,
+      _fixtureOperatorFields,
+    );
+    final node = switch (operator) {
+      'eq' => decimalOps.eq(value as String),
+      'neq' => decimalOps.neq(value as String),
+      'gt' => decimalOps.gt(value as String),
+      'gte' => decimalOps.gte(value as String),
+      'lt' => decimalOps.lt(value as String),
+      'lte' => decimalOps.lte(value as String),
+      'in' => decimalOps.inList((value as List<dynamic>).cast<String>()),
+      'nin' => decimalOps.notInList((value as List<dynamic>).cast<String>()),
+      'isNull' => decimalOps.isNull(),
+      'isNotNull' => decimalOps.isNotNull(),
+      _ =>
+        throw ArgumentError('Unsupported decimal fixture operator: $operator'),
+    };
+    return node.toFilter();
+  }
 
   // Enum fields go through the real typed EnumFieldOperators DSL so validation
   // and raw-literal wrapping happen at predicate-construction time.
@@ -377,8 +402,8 @@ void main() {
   _runCallOptionsFixtureTests();
 
   group('cross-sdk fixture: version', () {
-    test('fixtureVersion is 4', () {
-      expect(vectors['fixtureVersion'], 4);
+    test('fixtureVersion is 5', () {
+      expect(vectors['fixtureVersion'], 5);
     });
   });
 
@@ -575,6 +600,10 @@ void main() {
     final enumFields =
         (qbConfig['enumFields'] as List<dynamic>?)?.cast<String>().toList() ??
             const <String>[];
+    final decimalFields = (qbConfig['decimalFields'] as List<dynamic>?)
+            ?.cast<String>()
+            .toList() ??
+        const <String>[];
 
     for (final raw in qbConfig['cases'] as List<dynamic>) {
       final vector = raw as Map<String, dynamic>;
@@ -610,7 +639,8 @@ void main() {
           final op = step['op'] as String;
           switch (op) {
             case 'where':
-              builder.addPredicateFilter(_filterForStep(step, enumFields));
+              builder.addPredicateFilter(
+                  _filterForStep(step, enumFields, decimalFields));
             case 'orderBy':
               builder.applyOrderByField(
                 step['field'] as String,

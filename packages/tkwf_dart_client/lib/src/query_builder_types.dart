@@ -23,9 +23,9 @@ class TkwfGraphQLRawLiteral {
   /// GraphQL Name token (`^[_A-Za-z][_0-9A-Za-z]*$`).
   static final RegExp _enumName = RegExp(r'^[_A-Za-z][_0-9A-Za-z]*$');
 
-  /// Decimal number token (JSON-compatible decimal syntax).
+  /// GraphQL decimal number token (same strict grammar as ts-client/ArkTS).
   static final RegExp _decimal =
-      RegExp(r'^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$');
+      RegExp(r'^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?$');
 
   final String kind;
   final String value;
@@ -207,6 +207,65 @@ class StringFieldOperators<TFields>
       LeafNode(field, 'nstartsWith', value, fields);
   PredicateNode<TFields> nendsWith(String value) =>
       LeafNode(field, 'nendsWith', value, fields);
+}
+
+/// v4.10.180 (ADR162): Decimal field operators (Decimal wire = string).
+/// Inputs are decimal strings validated at construction time and wrapped as
+/// `TkwfGraphQLRawLiteral.decimalValue` so output is an unquoted token.
+class DecimalFieldOperators<TFields>
+    extends FieldOperators<TFields, DecimalFieldOperators<TFields>> {
+  DecimalFieldOperators(super.field, super.fields);
+
+  PredicateNode<TFields> eq(String value) => LeafNode(
+        field,
+        'eq',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> neq(String value) => LeafNode(
+        field,
+        'neq',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> gt(String value) => LeafNode(
+        field,
+        'gt',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> gte(String value) => LeafNode(
+        field,
+        'gte',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> lt(String value) => LeafNode(
+        field,
+        'lt',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> lte(String value) => LeafNode(
+        field,
+        'lte',
+        TkwfGraphQLRawLiteral.decimalValue(value),
+        fields,
+      );
+  PredicateNode<TFields> inList(List<String> values) => LeafNode(
+        field,
+        'in',
+        values.map((v) => TkwfGraphQLRawLiteral.decimalValue(v)).toList(),
+        fields,
+      );
+  PredicateNode<TFields> notInList(List<String> values) => LeafNode(
+        field,
+        'nin',
+        values.map((v) => TkwfGraphQLRawLiteral.decimalValue(v)).toList(),
+        fields,
+      );
+  PredicateNode<TFields> isNull() => LeafNode(field, 'eq', null, fields);
+  PredicateNode<TFields> isNotNull() => LeafNode(field, 'neq', null, fields);
 }
 
 class NumberFieldOperators<TFields>
