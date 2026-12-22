@@ -94,11 +94,39 @@ class _FixtureDelegate implements TkwfContextDelegate {
   Future<void> dispatchError(Object error) async {}
 }
 
-Map<String, dynamic> _filterForStep(Map<String, dynamic> step) {
+class _FixtureOperatorFields {}
+
+final _fixtureOperatorFields = _FixtureOperatorFields();
+
+Map<String, dynamic> _filterForStep(
+  Map<String, dynamic> step,
+  List<String> enumFields,
+) {
   final field = step['field'] as String;
   final operator = step['operator'] as String;
   final hasValue = step.containsKey('value');
   final value = hasValue ? step['value'] : null;
+
+  // Enum fields go through the real typed EnumFieldOperators DSL so validation
+  // and raw-literal wrapping happen at predicate-construction time.
+  if (enumFields.contains(field)) {
+    final enumOps = EnumFieldOperators<_FixtureOperatorFields, String>(
+      field,
+      _fixtureOperatorFields,
+      (v) => v,
+    );
+    final node = switch (operator) {
+      'eq' => enumOps.eq(value as String),
+      'neq' => enumOps.neq(value as String),
+      'in' => enumOps.inList((value as List<dynamic>).cast<String>()),
+      'nin' => enumOps.notInList((value as List<dynamic>).cast<String>()),
+      'isNull' => enumOps.isNull(),
+      'isNotNull' => enumOps.isNotNull(),
+      _ => throw ArgumentError('Unsupported enum fixture operator: $operator'),
+    };
+    return node.toFilter();
+  }
+
   // Mirror the typed operator DSL: isNull/isNotNull/isFalse/isTrue compile to
   // eq/neq with null/bool literals in both SDKs.
   final compiledOperator = switch (operator) {
@@ -349,8 +377,8 @@ void main() {
   _runCallOptionsFixtureTests();
 
   group('cross-sdk fixture: version', () {
-    test('fixtureVersion is 3', () {
-      expect(vectors['fixtureVersion'], 3);
+    test('fixtureVersion is 4', () {
+      expect(vectors['fixtureVersion'], 4);
     });
   });
 
@@ -544,6 +572,9 @@ void main() {
     final resolverField = qbConfig['resolverField'] as String;
     final defaults =
         (qbConfig['defaultFields'] as List<dynamic>).cast<String>().toList();
+    final enumFields =
+        (qbConfig['enumFields'] as List<dynamic>?)?.cast<String>().toList() ??
+            const <String>[];
 
     for (final raw in qbConfig['cases'] as List<dynamic>) {
       final vector = raw as Map<String, dynamic>;
@@ -573,35 +604,13 @@ void main() {
         final steps =
             (vector['steps'] as List<dynamic>).cast<Map<String, dynamic>>();
         final expectedError = vector['expectedError'] as Map<String, dynamic>?;
-
-        if (expectedError != null) {
-          DomainClientError? caught;
-          try {
-            for (final step in steps) {
-              final op = step['op'] as String;
-              if (op == 'page') {
-                builder.applyPage(
-                  step['number'] as int,
-                  step['size'] as int,
-                );
-              } else {
-                fail('Unsupported error-path step: $op');
-              }
-            }
-          } on DomainClientError catch (error) {
-            caught = error;
-          }
-          expect(caught, isNotNull);
-          expect(caught!.code, expectedError['code']);
-          return;
-        }
-
         TkwfPagedResponse<_FixtureEntity>? firstPage;
-        for (final step in steps) {
+
+        Future<void> runStep(Map<String, dynamic> step) async {
           final op = step['op'] as String;
           switch (op) {
             case 'where':
-              builder.addPredicateFilter(_filterForStep(step));
+              builder.addPredicateFilter(_filterForStep(step, enumFields));
             case 'orderBy':
               builder.applyOrderByField(
                 step['field'] as String,
@@ -630,18 +639,38 @@ void main() {
           }
         }
 
+        if (expectedError != null) {
+          DomainClientError? caught;
+          try {
+            for (final step in steps) {
+              await runStep(step);
+            }
+          } on DomainClientError catch (error) {
+            caught = error;
+          }
+          expect(caught, isNotNull);
+          expect(caught!.code, expectedError['code']);
+          expect(documents, isEmpty);
+          return;
+        }
+
+        for (final step in steps) {
+          await runStep(step);
+        }
+
         final expectedDocuments = vector['expectedDocuments'] as List<dynamic>?;
         if (expectedDocuments != null) {
           expect(documents, expectedDocuments.cast<String>());
           final expectedFirst =
               vector['expectedFirstPage'] as Map<String, dynamic>;
-          expect(firstPage, isNotNull);
-          expect(firstPage!.pageNumber, expectedFirst['pageNumber']);
-          expect(firstPage.pageSize, expectedFirst['pageSize']);
-          expect(firstPage.totalCount, expectedFirst['totalCount']);
-          expect(firstPage.items.length, expectedFirst['itemCount']);
-          expect(firstPage.pageInfo?.endCursor, expectedFirst['endCursor']);
-          expect(firstPage.pageInfo?.hasNextPage, expectedFirst['hasNextPage']);
+          final first = firstPage;
+          expect(first, isNotNull);
+          expect(first!.pageNumber, expectedFirst['pageNumber']);
+          expect(first.pageSize, expectedFirst['pageSize']);
+          expect(first.totalCount, expectedFirst['totalCount']);
+          expect(first.items.length, expectedFirst['itemCount']);
+          expect(first.pageInfo?.endCursor, expectedFirst['endCursor']);
+          expect(first.pageInfo?.hasNextPage, expectedFirst['hasNextPage']);
           return;
         }
 

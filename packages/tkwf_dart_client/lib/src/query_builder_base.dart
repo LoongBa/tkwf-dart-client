@@ -408,6 +408,12 @@ abstract class QueryBuilderBase<TEntity> {
 
   static String formatScalar(Object? value) {
     if (value == null) return 'null';
+    if (value is TkwfGraphQLRawLiteral) {
+      // Re-validate as defence in depth; unknown kind must never fall through
+      // to `value.toString()`.
+      TkwfGraphQLRawLiteral.validate(value.kind, value.value);
+      return value.value;
+    }
     if (value is String) return jsonEncode(value);
     if (value is bool) return value ? 'true' : 'false';
     if (value is num) {

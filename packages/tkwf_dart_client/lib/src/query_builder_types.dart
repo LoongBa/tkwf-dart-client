@@ -1,5 +1,70 @@
 library;
 
+import 'error.dart';
+
+/// Explicit raw GraphQL literal token (emitted unquoted in a `where` clause).
+///
+/// Only typed operator families (currently `EnumFieldOperators`) create these;
+/// ordinary strings continue to be JSON-quoted by `QueryBuilderBase.formatScalar`.
+/// Construction validates the literal immediately so invalid values fail at
+/// predicate-construction time, with `formatScalar` re-validating as defence
+/// in depth. Not `const` so validation cannot be bypassed at compile time.
+class TkwfGraphQLRawLiteral {
+  TkwfGraphQLRawLiteral(this.kind, this.value) {
+    validate(kind, value);
+  }
+
+  factory TkwfGraphQLRawLiteral.enumValue(String value) =>
+      TkwfGraphQLRawLiteral('enum', value);
+
+  factory TkwfGraphQLRawLiteral.decimalValue(String value) =>
+      TkwfGraphQLRawLiteral('decimal', value);
+
+  /// GraphQL Name token (`^[_A-Za-z][_0-9A-Za-z]*$`).
+  static final RegExp _enumName = RegExp(r'^[_A-Za-z][_0-9A-Za-z]*$');
+
+  /// Decimal number token (JSON-compatible decimal syntax).
+  static final RegExp _decimal =
+      RegExp(r'^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$');
+
+  final String kind;
+  final String value;
+
+  /// Validates [value] for [kind]; unknown kinds fail loud.
+  static void validate(String kind, String value) {
+    final RegExp? pattern = switch (kind) {
+      'enum' => _enumName,
+      'decimal' => _decimal,
+      _ => null,
+    };
+    if (pattern == null) {
+      throw DomainClientError(
+        'QueryBuilder: unknown GraphQL raw literal kind "$kind".',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+    if (!pattern.hasMatch(value)) {
+      throw DomainClientError(
+        'QueryBuilder: invalid GraphQL $kind literal "$value".',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TkwfGraphQLRawLiteral &&
+          other.kind == kind &&
+          other.value == value);
+
+  @override
+  int get hashCode => Object.hash(kind, value);
+
+  @override
+  String toString() => 'TkwfGraphQLRawLiteral($kind: $value)';
+}
+
 /// Predicate node compiled into a GraphQL `where` filter fragment.
 ///
 /// [and]/[or] accept either another node or a callback `(fields) => node`,
@@ -202,14 +267,34 @@ class EnumFieldOperators<TFields, E>
 
   final String Function(E value) wireValue;
 
-  PredicateNode<TFields> eq(E value) =>
-      LeafNode(field, 'eq', wireValue(value), fields);
-  PredicateNode<TFields> neq(E value) =>
-      LeafNode(field, 'neq', wireValue(value), fields);
-  PredicateNode<TFields> inList(List<E> values) =>
-      LeafNode(field, 'in', values.map(wireValue).toList(), fields);
-  PredicateNode<TFields> notInList(List<E> values) =>
-      LeafNode(field, 'nin', values.map(wireValue).toList(), fields);
+  PredicateNode<TFields> eq(E value) => LeafNode(
+        field,
+        'eq',
+        TkwfGraphQLRawLiteral.enumValue(wireValue(value)),
+        fields,
+      );
+  PredicateNode<TFields> neq(E value) => LeafNode(
+        field,
+        'neq',
+        TkwfGraphQLRawLiteral.enumValue(wireValue(value)),
+        fields,
+      );
+  PredicateNode<TFields> inList(List<E> values) => LeafNode(
+        field,
+        'in',
+        values
+            .map((v) => TkwfGraphQLRawLiteral.enumValue(wireValue(v)))
+            .toList(),
+        fields,
+      );
+  PredicateNode<TFields> notInList(List<E> values) => LeafNode(
+        field,
+        'nin',
+        values
+            .map((v) => TkwfGraphQLRawLiteral.enumValue(wireValue(v)))
+            .toList(),
+        fields,
+      );
   PredicateNode<TFields> isNull() => LeafNode(field, 'eq', null, fields);
   PredicateNode<TFields> isNotNull() => LeafNode(field, 'neq', null, fields);
 }

@@ -726,12 +726,29 @@ void main() {
       final enumOps = EnumFieldOperators<_MockFields, String>(
           'status', fields, (v) => v.toUpperCase());
       expect(enumOps.eq('active').toFilter(), {
-        'status': {'eq': 'ACTIVE'}
+        'status': {'eq': TkwfGraphQLRawLiteral.enumValue('ACTIVE')}
+      });
+      expect(enumOps.neq('active').toFilter(), {
+        'status': {'neq': TkwfGraphQLRawLiteral.enumValue('ACTIVE')}
       });
       expect(enumOps.inList(['a', 'b']).toFilter(), {
         'status': {
-          'in': ['A', 'B']
+          'in': [
+            TkwfGraphQLRawLiteral.enumValue('A'),
+            TkwfGraphQLRawLiteral.enumValue('B')
+          ]
         }
+      });
+      expect(enumOps.notInList(['a', 'b']).toFilter(), {
+        'status': {
+          'nin': [
+            TkwfGraphQLRawLiteral.enumValue('A'),
+            TkwfGraphQLRawLiteral.enumValue('B')
+          ]
+        }
+      });
+      expect(fields.userName.eq('Active').toFilter(), {
+        'userName': {'eq': 'Active'}
       });
 
       expect(fields.userName.asc().field, 'userName');
@@ -740,6 +757,120 @@ void main() {
       const sort = SortNode('id');
       expect(sort.desc().isDesc, isTrue);
       expect(const SelectFieldToken('id').name, 'id');
+    });
+  });
+
+  group('QueryBuilder raw GraphQL literals (enum/decimal)', () {
+    test('enum operators emit bare GraphQL names and reject invalid names', () {
+      final harness = _RawHarness();
+      final fields = _MockFields();
+      final enumOps = EnumFieldOperators<_MockFields, String>(
+          'status', fields, (v) => v.toUpperCase());
+
+      harness.builder.addPredicateFilter(enumOps.eq('active').toFilter());
+      expect(
+        harness.builder.gql,
+        contains('where: { status: { eq: ACTIVE } }'),
+      );
+      expect(harness.builder.gql, isNot(contains('"ACTIVE"')));
+
+      final inList = _MockQb(harness.context);
+      inList
+          .addPredicateFilter(enumOps.inList(['active', 'pending']).toFilter());
+      expect(
+        inList.gql,
+        contains('where: { status: { in: [ACTIVE, PENDING] } }'),
+      );
+
+      // Construction-time validation (where callback), before compile/send.
+      for (final call in <void Function()>[
+        () => enumOps.eq('Bad-Name'),
+        () => enumOps.neq(''),
+        () => enumOps.inList(['Active', 'Bad-Name']),
+        () => enumOps.notInList(['1Active']),
+      ]) {
+        expect(
+          call,
+          throwsA(isA<DomainClientError>()
+              .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+              .having((e) => e.message, 'message',
+                  contains('invalid GraphQL enum literal'))),
+        );
+      }
+
+      // Ordinary String filters stay JSON-quoted even with enum-like values.
+      final stringQb = _MockQb(harness.context);
+      stringQb.addPredicateFilter(fields.userName.eq('Active').toFilter());
+      expect(stringQb.gql, contains('where: { userName: { eq: "Active" } }'));
+    });
+
+    test(
+        'formatScalar handles raw literals, re-validates and rejects unknown kind',
+        () {
+      expect(
+        QueryBuilderBase.formatScalar(
+            TkwfGraphQLRawLiteral.enumValue('Active')),
+        'Active',
+      );
+      expect(
+        QueryBuilderBase.formatScalar(
+          TkwfGraphQLRawLiteral.decimalValue('12345678901234.5678'),
+        ),
+        '12345678901234.5678',
+      );
+      expect(
+        QueryBuilderBase.formatScalar(
+          TkwfGraphQLRawLiteral.decimalValue('-1.25e3'),
+        ),
+        '-1.25e3',
+      );
+      expect(
+        () => TkwfGraphQLRawLiteral.decimalValue('1.2abc'),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('invalid GraphQL decimal literal'))),
+      );
+      expect(
+        () => TkwfGraphQLRawLiteral('unknown', 'Active'),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('unknown GraphQL raw literal kind'))),
+      );
+      // Defence in depth: formatScalar must reject a tampered/unknown kind
+      // instead of falling through to value.toString().
+      expect(
+        () => QueryBuilderBase.formatScalar(_UnknownKindLiteral()),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('unknown GraphQL raw literal kind'))),
+      );
+      expect(
+        () => QueryBuilderBase.formatScalar(
+          _TamperedValueLiteral(),
+        ),
+        throwsA(isA<DomainClientError>()
+            .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
+            .having((e) => e.message, 'message',
+                contains('invalid GraphQL enum literal'))),
+      );
+    });
+
+    test('toHCWhereCondition emits bare literals inside list elements', () {
+      expect(
+        QueryBuilderBase.toHCWhereCondition(<String, dynamic>{
+          'status': {
+            'in': [
+              TkwfGraphQLRawLiteral.enumValue('Active'),
+              TkwfGraphQLRawLiteral.enumValue('Pending'),
+            ]
+          },
+          'userName': {'eq': 'Active'},
+        }),
+        '{ status: { in: [Active, Pending] }, userName: { eq: "Active" } }',
+      );
     });
   });
 
@@ -778,6 +909,20 @@ void main() {
       );
     });
   });
+}
+
+class _UnknownKindLiteral extends TkwfGraphQLRawLiteral {
+  _UnknownKindLiteral() : super('enum', 'Active');
+
+  @override
+  String get kind => 'unknown';
+}
+
+class _TamperedValueLiteral extends TkwfGraphQLRawLiteral {
+  _TamperedValueLiteral() : super('enum', 'Active');
+
+  @override
+  String get value => 'Bad-Name';
 }
 
 class _PlainTransport extends TkwfTransport {
