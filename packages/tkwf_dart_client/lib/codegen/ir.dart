@@ -288,6 +288,7 @@ const Map<String, String> kDefaultScalarWires = {
   'Float': 'number',
   'Byte': 'number',
   'Short': 'number',
+  'UnsignedByte': 'number',
   'Long': 'bigint',
   'Decimal': 'decimal',
   'DateTime': 'date-time',

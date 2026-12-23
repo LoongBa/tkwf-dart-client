@@ -31,7 +31,7 @@ const Map<String, String> contractSourceSha256 = <String, String>{
 
 /// Raw-byte SHA-256 of `fixtures/contract/contract.ir.json`.
 const String contractIrSha256 =
-    '907ea6d7840e7316b4ccf309982a818c7a2aa83a15b13533db6786ddbd7b6e16';
+    '06f9c358978ef4882aea979bfdc254552299cfb9e845e7f91f17b71d4a61800a';
 
 /// `manifest.sourceHashes` recorded by the extractor inside the IR.
 ///

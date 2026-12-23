@@ -13,7 +13,7 @@ behaviour can be exercised against generated types without the 1.2 MB DMP IR.
 | `api-contract.json` | `1b1b744c5b71737a071b4c90449a075299f6acc3d8e3080889fdd57d3fbe6557` |
 | `error-codes.json` | `24affaffddd2f5f3b957c79dcd8e703f1d873a3622f08064e2ab9463dd668d41` |
 | `tkwf-codegen.json` | `08aa6f936afdcd5d455f8ac6db029a923da33affc2b047fc93a622f45f711ed9` |
-| `contract.ir.json` | `907ea6d7840e7316b4ccf309982a818c7a2aa83a15b13533db6786ddbd7b6e16` |
+| `contract.ir.json` | `06f9c358978ef4882aea979bfdc254552299cfb9e845e7f91f17b71d4a61800a` |
 
 IR manifest `sourceHashes` (note: `apiContract` / `errorCodes` / `config` are
 **canonical JSON** hashes produced by the extractor, not raw-file hashes):
@@ -30,7 +30,7 @@ IR manifest `sourceHashes` (note: `apiContract` / `errorCodes` / `config` are
 - `schemaHash`: `sha256:3df9b30303c3990a7be296295d553430fee96880abd2a1e3c2be976745436827`
 - `contractHash`: `sha256:d6ac02997acfeac5fb7934426579ade9845f1581abc2511f1b5547e1e24a6ec7`
 - generator: `tkwf_dart_codegen v0.1.0`
-- extracted with: `tkwf-tsclient` `@tkwf/tsclient` 1.6.0 (`tkwf-contract extract`)
+- extracted with: `tkwf-tsclient` `@tkwf/tsclient` 1.8.0 (`tkwf-contract extract`; `scalarWires` gains `UnsignedByte`)
 
 ## Refresh procedure
 

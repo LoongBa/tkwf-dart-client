@@ -434,6 +434,7 @@ class _EmitPlan {
       case 'Int':
       case 'Byte':
       case 'Short':
+      case 'UnsignedByte':
       case 'Long':
         return 'int';
       case 'Float':
@@ -539,6 +540,7 @@ class _EmitPlan {
       case 'Int':
       case 'Byte':
       case 'Short':
+      case 'UnsignedByte':
       case 'Long':
         return 'tkwfDecodeInt($expr, $path)';
       case 'Float':

@@ -853,6 +853,20 @@ void main() {
       expect(manifest['restOperations'], isEmpty);
     });
 
+    test('v4.10.184: UnsignedByte maps to int / tkwfDecodeInt', () {
+      final map = _baseIr();
+      final itemFields = (map['types'] as List<Map<String, Object?>>)[0]
+          ['fields'] as List<Map<String, Object?>>;
+      itemFields.add(_field('flags', 'UnsignedByte', isNonNull: true));
+      map['scalarWires'] = kDefaultScalarWires;
+      final rendered = renderDartContract(parseContractIr(map));
+      expect(rendered['models.g.dart']!, contains('final int flags;'));
+      expect(
+        rendered['models.g.dart']!,
+        contains("tkwfDecodeInt(json['flags'], 'Item.flags')"),
+      );
+    });
+
     test(
         'v4.10.180: Decimal maps to String/tkwfDecodeDecimal/DecimalFieldOperators and checks scalarWires',
         () {
@@ -893,6 +907,12 @@ void main() {
       _expectIrFailure(
         () => parseContractIr(_baseIr()..['scalarWires'] = missingWires),
         '缺少已知标量 "Decimal"',
+      );
+      final missingUnsignedByte = Map<String, Object?>.from(kDefaultScalarWires)
+        ..remove('UnsignedByte');
+      _expectIrFailure(
+        () => parseContractIr(_baseIr()..['scalarWires'] = missingUnsignedByte),
+        '缺少已知标量 "UnsignedByte"',
       );
       final invalid = _baseIr()
         ..['scalarWires'] = <String, Object?>{
