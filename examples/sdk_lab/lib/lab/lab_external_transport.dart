@@ -27,7 +27,7 @@ class LabExternalTransport extends TkwfTransport
   Future<ExternalLoginResult> loginByExternal({
     required String channelType,
     required Map<String, String> parameters,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     loginCalls++;
     final error = loginError;
@@ -38,7 +38,7 @@ class LabExternalTransport extends TkwfTransport
   @override
   Future<ExternalLoginResult> refreshToken({
     required String refreshToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     refreshCalls++;
     final error = refreshError;

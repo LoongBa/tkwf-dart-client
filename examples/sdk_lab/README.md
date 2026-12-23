@@ -6,7 +6,7 @@
 
 ## 基线
 
-- `tkwf_dart_client` 0.5.0；共享夹具 `cross-sdk-vectors.json` **fixtureVersion 5**
+- `tkwf_dart_client` 0.6.0；共享夹具 `cross-sdk-vectors.json` **fixtureVersion 6**
 - 契约：自持（`fixtures/contract/`），`contract.ir.json` 为唯一契约源
 - generator：`tkwf_dart_codegen v0.1.0`；`contractHash` / `schemaHash` 见
   `lib/lab/lab_fixture_meta.dart` 与 `fixtures/contract/PROVENANCE.md`

@@ -176,6 +176,15 @@ void main() {
         ]),
         TkwfErrorCodes.serviceNotConfigured,
       );
+      expect(
+        toErrorCode(200, graphqlErrors: [
+          {
+            'message': 'Invalid pagination cursor',
+            'extensions': {'code': 'INVALID_ARGUMENT'},
+          }
+        ]),
+        TkwfErrorCodes.invalidArgument,
+      );
     });
 
     test('clientOnly NETWORK_ERROR is not part of the server code map', () {
@@ -347,9 +356,11 @@ void main() {
 
   group('generated error codes', () {
     test('TkwfErrorCodes covers generated + client-only codes', () {
-      expect(TkwfServerErrorCodes.all.length, 16);
+      expect(TkwfServerErrorCodes.all.length, 17);
       expect(TkwfServerErrorCodes.all, contains(TkwfErrorCodes.networkError));
-      expect(TkwfServerErrorCodes.serverCodeMap.length, 15);
+      expect(TkwfServerErrorCodes.all,
+          contains(TkwfErrorCodes.invalidArgument));
+      expect(TkwfServerErrorCodes.serverCodeMap.length, 16);
       expect(TkwfServerErrorCodes.serverCodeMap['NETWORK_ERROR'], isNull);
       expect(TkwfErrorCodes.all, containsAll(TkwfServerErrorCodes.all));
       expect(TkwfErrorCodes.all, contains(TkwfErrorCodes.authExpired));
@@ -401,7 +412,7 @@ void main() {
       final expectedHash = 'sha256:'
           '${crypto.sha256.convert(utf8.encode(normalizedSource))}';
       expect(artifact.readAsStringSync(), contains('sourceHash=$expectedHash'));
-      expect(artifact.readAsStringSync(), contains('codeCount=16'));
+      expect(artifact.readAsStringSync(), contains('codeCount=17'));
       expect(
         renderServerErrorCodes(normalizedSource.replaceAll('\n', '\r\n')),
         rendered,

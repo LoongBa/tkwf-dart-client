@@ -1,4 +1,4 @@
-// GENERATED — DO NOT EDIT. sourceHash=sha256:2d3bf92d95b605d9a949fc8a72f9ac413b12dcd5ecff03c35e1eb1acf73442a4 generator=tkwf_dart_codegen v0.1.0 codeCount=16
+// GENERATED — DO NOT EDIT. sourceHash=sha256:d699782a0ae66d4510ab4a9360844058ba9a3f41deed8bb979e589d142c54132 generator=tkwf_dart_codegen v0.1.0 codeCount=17
 
 /// Server error codes generated from `contracts/error-codes.json`.
 ///
@@ -12,6 +12,7 @@ class TkwfServerErrorCodes {
   static const String forbidden = 'FORBIDDEN';
   static const String notFound = 'NOT_FOUND';
   static const String validationError = 'VALIDATION_ERROR';
+  static const String invalidArgument = 'INVALID_ARGUMENT';
   static const String conflict = 'CONFLICT';
   static const String domainError = 'DOMAIN_ERROR';
   static const String internalError = 'INTERNAL_ERROR';
@@ -31,6 +32,7 @@ class TkwfServerErrorCodes {
     'FORBIDDEN',
     'NOT_FOUND',
     'VALIDATION_ERROR',
+    'INVALID_ARGUMENT',
     'CONFLICT',
     'DOMAIN_ERROR',
     'INTERNAL_ERROR',
@@ -51,6 +53,7 @@ class TkwfServerErrorCodes {
     'FORBIDDEN': 'FORBIDDEN',
     'NOT_FOUND': 'NOT_FOUND',
     'VALIDATION_ERROR': 'VALIDATION_ERROR',
+    'INVALID_ARGUMENT': 'INVALID_ARGUMENT',
     'CONFLICT': 'CONFLICT',
     'DOMAIN_ERROR': 'DOMAIN_ERROR',
     'INTERNAL_ERROR': 'INTERNAL_ERROR',

@@ -140,12 +140,13 @@ class FakeExternalTransport extends TkwfTransport
   Future<ExternalLoginResult> loginByExternal({
     required String channelType,
     required Map<String, String> parameters,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     calls.add({
       'op': 'loginByExternal',
       'channelType': channelType,
       'parameters': Map<String, String>.from(parameters),
+      'options': options,
     });
     final error = loginError;
     if (error != null) throw error;
@@ -155,9 +156,9 @@ class FakeExternalTransport extends TkwfTransport
   @override
   Future<ExternalLoginResult> refreshToken({
     required String refreshToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
-    calls.add({'op': 'refreshToken', 'refreshToken': refreshToken});
+    calls.add({'op': 'refreshToken', 'refreshToken': refreshToken, 'options': options});
     final error = refreshError;
     if (error != null) throw error;
     return refreshResult();

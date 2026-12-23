@@ -140,12 +140,12 @@ abstract class TkwfExternalLoginTransport extends TkwfTransport {
   Future<ExternalLoginResult> loginByExternal({
     required String channelType,
     required Map<String, String> parameters,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   });
 
   Future<ExternalLoginResult> refreshToken({
     required String refreshToken,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   });
 }
 

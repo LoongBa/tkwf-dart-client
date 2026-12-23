@@ -397,13 +397,210 @@ void _runCallOptionsFixtureTests() {
   });
 }
 
+// ── v4.10.185 (B-30/C-33) host convenience methods CallOptions vectors ─────
+
+class _FixtureCrypto implements TkwfCryptoApi {
+  _FixtureCrypto(this.delayMs);
+
+  final int delayMs;
+
+  @override
+  Future<List<int>> pbkdf2(
+      String password, String saltHex, int iterations) async {
+    if (delayMs > 0) {
+      await Future<void>.delayed(Duration(milliseconds: delayMs));
+    }
+    return List<int>.filled(32, 0);
+  }
+
+  @override
+  Future<String> hmac(List<int> keyBytes, String tokenBase64) async =>
+      'deadbeef';
+
+  @override
+  String randomSalt() => '00';
+
+  @override
+  String randomCodeVerifier() => 'v' * 43;
+
+  @override
+  String bytesToHex(List<int> bytes) =>
+      bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+
+  @override
+  List<int> hexToBytes(String hex) => const [];
+
+  @override
+  List<int> base64ToBytes(String base64) => const [];
+}
+
+void _runHostCallOptionsFixtureTests() {
+  final vectors = _loadVectors();
+  final hostCallOptions = vectors['hostCallOptions'] as Map<String, dynamic>;
+  final cases = hostCallOptions['cases'] as List<dynamic>;
+
+  group('cross-sdk fixture: hostCallOptions', () {
+    test('hostCallOptions fixture has all 9 cases', () {
+      expect(cases.length, 9);
+    });
+    for (final raw in cases) {
+      final vector = raw as Map<String, dynamic>;
+      test(vector['name'] as String, () async {
+        var requests = 0;
+        String? seenTenant;
+        var secureStep = 0;
+        final transportMode = vector['transport'] as String;
+        final globalErrors = <DomainClientError>[];
+
+        final client = MockClient((request) async {
+          requests++;
+          final tenant = _tenantHeaderValue(request);
+          if (tenant != null) seenTenant = tenant;
+          if (transportMode == 'hang') {
+            return Completer<http.Response>().future;
+          }
+          if (transportMode == 'secure') {
+            secureStep++;
+            if (secureStep == 1) {
+              return http.Response(
+                '{"data":{"requestChallenge":{"challengeToken":"Y3Q=","salt":"00112233445566778899aabbccddeeff","iterations":1000}}}',
+                200,
+              );
+            }
+            return http.Response(
+              '{"data":{"loginByContext":{"success":true,"sessionKey":"sk","userName":"fixture"}}}',
+              200,
+            );
+          }
+          if (transportMode == 'register') {
+            return http.Response(
+              '{"data":{"registerSecure":{"success":true}}}',
+              200,
+            );
+          }
+          return http.Response(
+            '{"data":{"loginByPassword":{"success":true,"sessionKey":"sk","userName":"fixture"}}}',
+            200,
+          );
+        });
+
+        final host = TkwfHost.init(
+          storageKey: 'fixture-host-call-options',
+          contracts: emptyContracts(),
+          options: TkwfOptions(
+            endpoint: 'http://localhost/graphql',
+            storage: RecordingStorage(),
+            httpClient: client,
+            useSecureLogin: vector['entry'] == 'loginAsSecure',
+            tenantId: vector['hostTenantId'],
+            onGlobalError: globalErrors.add,
+            retry: const TkwfRetryConfig(
+              maxAttempts: 1,
+              baseDelaySeconds: 0,
+              maxDelaySeconds: 0,
+              jitter: false,
+              retryOn: <String>[],
+            ),
+          ),
+        );
+
+        try {
+          final timeoutMs = vector['timeoutMs'] as int?;
+          final TenantScopeValue? tenantOverride = switch (
+              vector['tenantMode'] as String?) {
+            'specific' => TenantSpecific(vector['tenantValue'] as String),
+            'suppress' => const TenantSuppress(),
+            _ => null,
+          };
+          TkwfCancelToken? preCancelled;
+          if (vector['preCancelled'] == true) {
+            preCancelled = TkwfCancelToken()..cancel();
+          }
+          final callOptions = TkwfCallOptions(
+            cancelToken: preCancelled,
+            timeoutMs: timeoutMs,
+            tenantId: tenantOverride,
+          );
+
+          final phases = <String>[];
+          String outcome = 'success';
+          String? errorCode;
+          try {
+            final entry = vector['entry'] as String;
+            final crypto = _FixtureCrypto(vector['cryptoDelayMs'] as int? ?? 0);
+            if (entry == 'secureLogin') {
+              await host.guest.loginSecure(
+                'fixture',
+                'secret',
+                options: callOptions,
+                crypto: crypto,
+                iterations: 1000,
+                onProgress: phases.add,
+              );
+            } else if (entry == 'registerSecure') {
+              await host.guest.registerSecure(
+                'fixture',
+                'secret',
+                options: callOptions,
+                crypto: crypto,
+                iterations: 1000,
+              );
+            } else if (entry == 'loginAsSecure') {
+              await host.guest.loginAs(
+                userName: 'fixture',
+                password: 'secret',
+                options: callOptions,
+                crypto: crypto,
+                iterations: 1000,
+                onProgress: phases.add,
+              );
+            } else {
+              await host.guest.loginAs(
+                userName: 'fixture',
+                password: 'secret',
+                options: callOptions,
+              );
+            }
+          } on DomainClientError catch (err) {
+            outcome = 'error';
+            errorCode = err.code;
+          }
+
+          final expected = vector['expected'] as Map<String, dynamic>;
+          expect(outcome, expected['outcome']);
+          expect(errorCode, expected['code']);
+          expect(seenTenant, expected['observedTenantId']);
+          final expectedRequests = expected['requests'] as int?;
+          if (expectedRequests != null) {
+            expect(requests, expectedRequests);
+          }
+          final expectedPhases = expected['progressPhases'] as List<dynamic>?;
+          if (expectedPhases != null) {
+            expect(phases, expectedPhases.cast<String>());
+          }
+          if (outcome == 'error' && errorCode != null) {
+            expect(
+              globalErrors.map((e) => e.code),
+              contains(errorCode),
+              reason: 'host method errors must be routed to onGlobalError',
+            );
+          }
+        } finally {
+          await host.dispose();
+        }
+      });
+    }
+  });
+}
+
 void main() {
   final vectors = _loadVectors();
   _runCallOptionsFixtureTests();
+  _runHostCallOptionsFixtureTests();
 
   group('cross-sdk fixture: version', () {
-    test('fixtureVersion is 5', () {
-      expect(vectors['fixtureVersion'], 5);
+    test('fixtureVersion is 6', () {
+      expect(vectors['fixtureVersion'], 6);
     });
   });
 

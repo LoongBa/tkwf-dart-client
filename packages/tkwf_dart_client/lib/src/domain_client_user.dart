@@ -161,6 +161,50 @@ class DomainClientUser {
   Future<Map<String, dynamic>> _send(TkwfRequest request) =>
       _context.executeRequest(request);
 
+  /// v4.10.185 (C-33): fail-loud timeout validation before pre-cancel / I/O (ADR158).
+  Future<void> _validateCallOptionsTimeout(TkwfCallOptions? options) async {
+    final timeoutMs = options?.timeoutMs;
+    if (timeoutMs != null && timeoutMs <= 0) {
+      final err = DomainClientError(
+        'timeoutMs must be a positive integer.',
+        TkwfErrorCodes.invalidArgument,
+      );
+      await _dispatchError(err);
+      throw err;
+    }
+  }
+
+  /// v4.10.185 (C-33, R1-C3): derives a child call budget from the compound-call deadline.
+  /// Caller cancellation wins over timeout (first-wins, matching transport semantics).
+  Future<TkwfCallOptions?> _stepCallOptions(
+    TkwfCallOptions? options,
+    int? deadline,
+    String operation,
+  ) async {
+    final token = options?.cancelToken;
+    if (token != null && token.isCancelled) {
+      final err = cancellationError(token);
+      await _dispatchError(err);
+      throw err;
+    }
+    if (deadline == null) return options;
+    final remaining = deadline - DateTime.now().millisecondsSinceEpoch;
+    if (remaining <= 0) {
+      final err = DomainClientError(
+        '$operation timed out before completing all steps.',
+        TkwfErrorCodes.timeout,
+      );
+      await _dispatchError(err);
+      throw err;
+    }
+    return TkwfCallOptions(
+      cancelToken: options?.cancelToken,
+      timeoutMs: remaining,
+      tenantId: options?.tenantId,
+      idempotencyKey: options?.idempotencyKey,
+    );
+  }
+
   /// Raw send bypassing `handleError` (used by best-effort logout / silent ping).
   Future<Map<String, dynamic>> _sendRaw(TkwfRequest request) {
     final sessionKey = _sessionKey;
@@ -276,7 +320,7 @@ class DomainClientUser {
   Future<TkwfLoginPayload> loginAs({
     required String userName,
     required String password,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
     TkwfCryptoApi? crypto,
     int? iterations,
     void Function(String phase)? onProgress,
@@ -285,20 +329,20 @@ class DomainClientUser {
       return loginSecure(
         userName,
         password,
-        cancel: cancel,
+        options: options,
         crypto: crypto,
         iterations: iterations,
         onProgress: onProgress,
       );
     }
-    return loginByPassword(userName, password, cancel: cancel);
+    return loginByPassword(userName, password, options: options);
   }
 
   /// Plaintext password login (use only over SSL / when secure login is disabled).
   Future<TkwfLoginPayload> loginByPassword(
     String userName,
     String password, {
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     final body = await _send(TkwfRequest(
       field: 'loginByPassword',
@@ -309,7 +353,7 @@ class DomainClientUser {
         'password': 'String!',
       },
       selection: _loginSelection,
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: options,
     ));
     final payload = await _runDecode(
       'loginByPassword',
@@ -334,7 +378,7 @@ class DomainClientUser {
     String? authType,
     String? authInfo,
     String? deviceId,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     final input = <String, dynamic>{
       'userName': userName,
@@ -350,7 +394,7 @@ class DomainClientUser {
       variables: {'input': input},
       variableTypes: const {'input': 'LoginContextInput!'},
       selection: _loginSelection,
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: options,
     ));
     final payload = await _runDecode(
       'loginByContext',
@@ -373,13 +417,19 @@ class DomainClientUser {
   Future<TkwfLoginPayload> loginSecure(
     String userName,
     String password, {
+    TkwfCallOptions? options,
     TkwfCryptoApi? crypto,
     int? iterations,
     void Function(String phase)? onProgress,
-    TkwfCancelToken? cancel,
   }) async {
+    await _validateCallOptionsTimeout(options);
+    final deadline = options?.timeoutMs == null
+        ? null
+        : DateTime.now().millisecondsSinceEpoch + options!.timeoutMs!;
     final cryptoImpl = crypto ?? AuthCrypto.instance;
 
+    final challengeOptions =
+        await _stepCallOptions(options, deadline, 'loginSecure');
     onProgress?.call('hashing');
     final challengeBody = await _send(TkwfRequest(
       field: 'requestChallenge',
@@ -387,7 +437,7 @@ class DomainClientUser {
       variables: {'userName': userName},
       variableTypes: const {'userName': 'String!'},
       selection: 'challengeToken salt iterations',
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: challengeOptions,
     ));
     final challenge = await _runDecode(
       'requestChallenge',
@@ -399,24 +449,28 @@ class DomainClientUser {
       ),
     );
     final iters = iterations ?? challenge.iterations;
+    await _stepCallOptions(options, deadline, 'loginSecure');
     final clientHash = await _runCrypto(
       'loginSecure',
       () => cryptoImpl.pbkdf2(password, challenge.salt, iters),
     );
 
+    await _stepCallOptions(options, deadline, 'loginSecure');
     onProgress?.call('signing');
     final response = await _runCrypto(
       'loginSecure',
       () => cryptoImpl.hmac(clientHash, challenge.challengeToken),
     );
 
+    final submitOptions =
+        await _stepCallOptions(options, deadline, 'loginSecure');
     onProgress?.call('submitting');
     return loginByContext(
       userName,
       response,
       authType: 'SECURE_PASSWORD',
       authInfo: challenge.challengeToken,
-      cancel: cancel,
+      options: submitOptions,
     );
   }
 
@@ -424,12 +478,17 @@ class DomainClientUser {
   Future<TkwfRegisterResult> registerSecure(
     String userName,
     String password, {
+    TkwfCallOptions? options,
     TkwfCryptoApi? crypto,
     int? iterations,
-    TkwfCancelToken? cancel,
   }) async {
+    await _validateCallOptionsTimeout(options);
+    final deadline = options?.timeoutMs == null
+        ? null
+        : DateTime.now().millisecondsSinceEpoch + options!.timeoutMs!;
     final cryptoImpl = crypto ?? AuthCrypto.instance;
     final iters = iterations ?? 600000;
+    await _stepCallOptions(options, deadline, 'registerSecure');
     late String salt;
     late String clientHash;
     await _runCrypto('registerSecure', () async {
@@ -437,6 +496,8 @@ class DomainClientUser {
       final clientHashBytes = await cryptoImpl.pbkdf2(password, salt, iters);
       clientHash = cryptoImpl.bytesToHex(clientHashBytes);
     });
+    final submitOptions =
+        await _stepCallOptions(options, deadline, 'registerSecure');
     final body = await _send(TkwfRequest(
       field: 'registerSecure',
       kind: TkwfOperationKind.query,
@@ -445,7 +506,7 @@ class DomainClientUser {
       },
       variableTypes: const {'input': 'RegisterSecureInput!'},
       selection: 'success message',
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: submitOptions,
     ));
     return _runDecode(
       'registerSecure',
@@ -498,7 +559,7 @@ class DomainClientUser {
   Future<ExternalLoginResult> loginByExternal(
     String channelType,
     Map<String, String> parameters, {
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     if (channelType.trim().isEmpty) {
       throw DomainClientError(
@@ -528,7 +589,7 @@ class DomainClientUser {
       result = await channel.loginByExternal(
         channelType: channelType.trim(),
         parameters: parameters,
-        cancel: cancel,
+        options: options,
       );
     } catch (err) {
       await _dispatchError(err);
@@ -542,7 +603,7 @@ class DomainClientUser {
   ///
   /// `JWT_SESSION_INVALID` clears the external session (force re-login);
   /// network/timeout/cancel and other service errors keep the session.
-  Future<ExternalLoginResult> refreshJwt({TkwfCancelToken? cancel}) async {
+  Future<ExternalLoginResult> refreshJwt({TkwfCallOptions? options}) async {
     final external = _externalSession;
     if (external == null) {
       throw DomainClientError(
@@ -562,7 +623,7 @@ class DomainClientUser {
     try {
       final result = await channel.refreshToken(
         refreshToken: external.refreshToken,
-        cancel: cancel,
+        options: options,
       );
       if (result.accessToken.isEmpty) {
         throw DomainClientError(
@@ -605,7 +666,7 @@ class DomainClientUser {
   // ── Logout / heartbeat ──
 
   /// Logout: best-effort remote broadcast, then clear local state + storage.
-  Future<void> logout({bool broadcast = false, TkwfCancelToken? cancel}) async {
+  Future<void> logout({bool broadcast = false, TkwfCallOptions? options}) async {
     if (isAuthenticated) {
       try {
         await _sendRaw(TkwfRequest(
@@ -614,8 +675,7 @@ class DomainClientUser {
           variables: {'broadcast': broadcast},
           variableTypes: const {'broadcast': 'Boolean!'},
           selection: 'success',
-          callOptions:
-              cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+          callOptions: options,
         ));
       } catch (_) {
         // Best-effort: local state is cleared regardless.
@@ -626,14 +686,13 @@ class DomainClientUser {
 
   /// Session heartbeat: sends `ping` mutation; returns `null` on failure.
   /// Failures are silent (never routed to global error handlers).
-  Future<TkwfPingResult?> ping({TkwfCancelToken? cancel}) async {
+  Future<TkwfPingResult?> ping({TkwfCallOptions? options}) async {
     try {
       final body = await _sendRaw(TkwfRequest(
         field: 'ping',
         kind: TkwfOperationKind.mutation,
         selection: 'success isAuthenticated userName sessionKey',
-        callOptions:
-            cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+        callOptions: options,
       ));
       return decodeOperationField<TkwfPingResult>(
         body,
@@ -690,7 +749,7 @@ class DomainClientUser {
     Map<String, String>? variableTypes,
     String? selection,
     T Function(Object? data)? decode,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     await _validateRawVariables('queryRaw', field, variables, variableTypes);
     final body = await _send(TkwfRequest(
@@ -699,7 +758,7 @@ class DomainClientUser {
       variables: variables,
       variableTypes: variableTypes,
       selection: selection,
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: options,
     ));
     return _runDecode(
       'queryRaw("$field")',
@@ -718,7 +777,7 @@ class DomainClientUser {
     Map<String, String>? variableTypes,
     String? selection,
     T Function(Object? data)? decode,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   }) async {
     await _validateRawVariables('mutate', field, variables, variableTypes);
     final body = await _send(TkwfRequest(
@@ -727,7 +786,7 @@ class DomainClientUser {
       variables: variables,
       variableTypes: variableTypes,
       selection: selection,
-      callOptions: cancel == null ? null : TkwfCallOptions(cancelToken: cancel),
+      callOptions: options,
     ));
     return _runDecode(
       'mutate("$field")',

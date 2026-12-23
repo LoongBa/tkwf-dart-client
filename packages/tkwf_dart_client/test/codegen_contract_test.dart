@@ -2036,7 +2036,7 @@ void main() {
             'error-codes --input contracts/error-codes.json '
             '--out lib/src/generated/server_error_codes.g.dart',
       );
-      expect(rendered, contains('codeCount=16'));
+      expect(rendered, contains('codeCount=17'));
       expect(rendered,
           contains("static const String networkError = 'NETWORK_ERROR';"));
       expect(

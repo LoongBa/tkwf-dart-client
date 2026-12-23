@@ -282,6 +282,7 @@ class TkwfErrorCodes {
   static const String forbidden = TkwfServerErrorCodes.forbidden;
   static const String notFound = TkwfServerErrorCodes.notFound;
   static const String validationError = TkwfServerErrorCodes.validationError;
+  static const String invalidArgument = TkwfServerErrorCodes.invalidArgument;
   static const String conflict = TkwfServerErrorCodes.conflict;
   static const String domainError = TkwfServerErrorCodes.domainError;
   static const String internalError = TkwfServerErrorCodes.internalError;
@@ -305,7 +306,6 @@ class TkwfErrorCodes {
   static const String timeout = 'TIMEOUT';
   static const String cancelled = 'CANCELLED';
   static const String unknown = 'UNKNOWN';
-  static const String invalidArgument = 'INVALID_ARGUMENT';
   static const String externalLoginFailed = 'EXTERNAL_LOGIN_FAILED';
   static const String jwtSessionInvalid = 'JWT_SESSION_INVALID';
 
@@ -324,7 +324,6 @@ class TkwfErrorCodes {
     timeout,
     cancelled,
     unknown,
-    invalidArgument,
     externalLoginFailed,
     jwtSessionInvalid,
   ];

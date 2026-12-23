@@ -918,12 +918,19 @@ void main() {
       final states = <TkwfAuthState>[];
       host.authChanges.listen(states.add);
       await host.bootstrap();
+      final externalCallOptions = TkwfCallOptions(
+        timeoutMs: 1500,
+        tenantId: const TenantSpecific('external-tenant'),
+        idempotencyKey: 'external-login-key',
+      );
       final result = await host.guest.loginByExternal(
         ' wechat ',
         {'ticket': 't-1'},
+        options: externalCallOptions,
       );
       expect(result.accessToken, 'jwt_a');
       expect(external.calls.first['channelType'], 'wechat');
+      expect(external.calls.first['options'], same(externalCallOptions));
       expect(host.authState, isA<TkwfExternalJwtAuth>());
       expect(states.last, isA<TkwfExternalJwtAuth>());
       final stored =
@@ -935,9 +942,14 @@ void main() {
       expect(requests.last.bearerToken, 'jwt_a');
       expect(requests.last.sessionKey, isNull);
 
-      await host.user.refreshJwt();
+      final refreshOptions = TkwfCallOptions(
+        timeoutMs: 1600,
+        idempotencyKey: 'refresh-key',
+      );
+      await host.user.refreshJwt(options: refreshOptions);
       expect(external.calls.last['op'], 'refreshToken');
       expect(external.calls.last['refreshToken'], 'refresh_a');
+      expect(external.calls.last['options'], same(refreshOptions));
       final current = host.authState as TkwfExternalJwtAuth;
       expect(current.externalSession.accessToken, 'jwt_b');
       expect(current.externalSession.refreshToken, 'refresh_b');

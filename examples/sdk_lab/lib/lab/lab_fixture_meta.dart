@@ -7,7 +7,7 @@
 library;
 
 /// Version of `fixtures/cross-sdk-vectors.json` this lab was written against.
-const int supportedFixtureVersion = 5;
+const int supportedFixtureVersion = 6;
 
 /// SHA-256 (lowercase hex) of the repository-root `fixtures/cross-sdk-vectors.json`.
 ///
@@ -15,7 +15,7 @@ const int supportedFixtureVersion = 5;
 /// tkwf-arkts-client; this constant only pins the copy used by this repository
 /// (three-repo identity is enforced by the lockstep commits, not here).
 const String crossSdkFixtureSha256 =
-    'b71508cc3a68c3db7c6f25dcd723bd9a225bafcfcb4a443d43d7e6de1f69729c';
+    'fda960bc02471d1f52b07069a0de03315e266cb8548eafc45f505099e4494612';
 
 /// Raw-byte SHA-256 of each contract source file in `fixtures/contract/`.
 const Map<String, String> contractSourceSha256 = <String, String>{

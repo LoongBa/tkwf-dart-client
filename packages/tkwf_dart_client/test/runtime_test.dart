@@ -904,6 +904,87 @@ void main() {
       await host.dispose();
     });
 
+    test('v4.10.185 C-33: queryRaw/mutate/ping accept TkwfCallOptions and forward it',
+        () async {
+      final transport = _PlainTransport((request) async {
+        if (request.field == 'ping') {
+          return {
+            'data': {
+              'ping': {
+                'success': true,
+                'isAuthenticated': true,
+                'userName': 'u',
+                'sessionKey': 'sk',
+              }
+            }
+          };
+        }
+        return {
+          'data': {
+            request.field: {'value': request.kind.name}
+          }
+        };
+      });
+      final host = buildHost(transport);
+      await host.bootstrap();
+      final guest = host.guest;
+      final token = TkwfCancelToken();
+      final options = TkwfCallOptions(
+        cancelToken: token,
+        timeoutMs: 1234,
+        tenantId: const TenantSpecific('call-tenant'),
+        idempotencyKey: 'raw-key',
+      );
+
+      await guest.queryRaw<Object?>('q', options: options);
+      expect(transport.requests.last.callOptions, same(options));
+      await guest.mutate<Object?>('m', options: options);
+      expect(transport.requests.last.callOptions, same(options));
+      final ping = await guest.ping(options: options);
+      expect(ping?.success, isTrue);
+      expect(transport.requests.last.callOptions, same(options));
+
+      final logoutTransport = _PlainTransport((request) async {
+        if (request.field == 'loginByPassword') {
+          return {
+            'data': {
+              'loginByPassword': {
+                'success': true,
+                'userName': 'u',
+                'sessionKey': 'sk',
+              }
+            }
+          };
+        }
+        return {
+          'data': {
+            'logout': {'success': true}
+          }
+        };
+      });
+      final logoutHost = TkwfHost.init(
+        storageKey: 'session-logout-options',
+        contracts: TkwfContracts(services: const {}, queryBuilders: const {}),
+        options: TkwfOptions(
+          storage: InMemoryStorage(),
+          transport: logoutTransport,
+          useSecureLogin: false,
+        ),
+      );
+      await logoutHost.bootstrap();
+      await logoutHost.guest.loginAs(userName: 'u', password: 'p');
+      final logoutOptions = TkwfCallOptions(
+        timeoutMs: 900,
+        idempotencyKey: 'logout-key',
+      );
+      await logoutHost.guest.logout(options: logoutOptions);
+      final logoutRequest = logoutTransport.requests.last;
+      expect(logoutRequest.field, 'logout');
+      expect(logoutRequest.callOptions, same(logoutOptions));
+      await logoutHost.dispose();
+      await host.dispose();
+    });
+
     test(
         'queryRaw/mutate reject untyped null/object variables and dispatch INVALID_ARGUMENT',
         () async {
