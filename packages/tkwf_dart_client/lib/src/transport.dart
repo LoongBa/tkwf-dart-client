@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'cancel.dart';
 import 'event.dart';
 import 'request.dart';
 
@@ -125,6 +124,11 @@ abstract class TkwfTransport {
   Future<void> close() async {}
 }
 
+/// v4.10.188 (C-1 / R1 M-4): capability marker — the transport returns the raw operation result
+/// (REST flat DTO) instead of a GraphQL `{data: {field: ...}}` envelope. `TkwfService` checks
+/// this marker and decodes the flat body directly (explicit capability, no field-name guessing).
+mixin TkwfRawResultTransport on TkwfTransport {}
+
 /// Capability interface: raw GraphQL document execution (QueryBuilder).
 abstract class TkwfRawGraphQLTransport extends TkwfTransport {
   Future<Map<String, dynamic>> executeRawGraphQL(
@@ -149,6 +153,24 @@ abstract class TkwfExternalLoginTransport extends TkwfTransport {
   });
 }
 
+/// v4.10.188 (C-1): multipart upload payload (text fields + one file field) carried through
+/// `BaseHttpTransport.executeHttp` so uploadFile shares the full CallOptions/retry/hooks pipeline.
+class TkwfMultipartPayload {
+  const TkwfMultipartPayload({
+    required this.fieldName,
+    required this.fileName,
+    required this.bytes,
+    this.contentType,
+    this.fields = const <String, String>{},
+  });
+
+  final String fieldName;
+  final String fileName;
+  final List<int> bytes;
+  final String? contentType;
+  final Map<String, String> fields;
+}
+
 /// Capability interface: multipart file upload (REST only).
 abstract class TkwfUploadTransport extends TkwfTransport {
   Future<T> uploadFile<T>(
@@ -156,7 +178,9 @@ abstract class TkwfUploadTransport extends TkwfTransport {
     TkwfUploadFile file, {
     String fieldName = 'file',
     Map<String, String>? extraFields,
+    String? sessionKey,
+    String? bearerToken,
     T Function(Map<String, dynamic> json)? decode,
-    TkwfCancelToken? cancel,
+    TkwfCallOptions? options,
   });
 }

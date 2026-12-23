@@ -85,15 +85,20 @@ abstract class TkwfService {
     required T Function(Object? data) decode,
     TkwfCallOptions? options,
   }) async {
-    final body = await context.executeRequest(TkwfRequest(
+    final request = TkwfRequest(
       field: operation.field,
       kind: operation.kind,
       variables: variables,
       variableTypes: operation.variableTypes,
       selection: operation.selection,
       callOptions: options,
-    ));
+    );
+    final body = await context.executeRequest(request);
     try {
+      // v4.10.188 (C-1 / R1 M-4): raw-result transports (REST) return the flat DTO directly.
+      if (context.transport is TkwfRawResultTransport) {
+        return decode(body);
+      }
       return decodeOperationField<T>(body, operation.field, decode);
     } on DomainClientError catch (err) {
       await context.dispatchError(err);

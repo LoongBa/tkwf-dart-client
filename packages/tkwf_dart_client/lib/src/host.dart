@@ -52,6 +52,13 @@ class TkwfOptions {
     this.heartbeat,
     this.tenantId,
     this.tenantIdProvider,
+    this.restPathPrefix = '/api',
+    this.restUrlMap,
+    this.restOperations,
+    this.restModulePrefixes,
+    this.restPrefixDiagnostics = 'warn',
+    this.restPrefixManifestPath = '/_tk/rest-routing',
+    this.onRestPrefixDrift,
   });
 
   final String endpoint;
@@ -83,6 +90,15 @@ class TkwfOptions {
   final TkwfHeartbeatConfig? heartbeat;
   final Object? tenantId;
   final Object? Function()? tenantIdProvider;
+
+  // ── v4.10.188 (C-1): REST 运行期配置（仅 transportType == rest 生效；endpoint 须为 host 根 URL）──
+  final String restPathPrefix;
+  final Map<String, String>? restUrlMap;
+  final Map<String, TkwfRestOperationMeta>? restOperations;
+  final Map<String, String>? restModulePrefixes;
+  final String restPrefixDiagnostics;
+  final String restPrefixManifestPath;
+  final void Function(List<TkwfRestPrefixDrift> drifts)? onRestPrefixDrift;
 }
 
 /// Application-level host instance (not a global singleton).
@@ -140,27 +156,44 @@ class TkwfHost implements TkwfContextDelegate, TkwfHostBridge {
   TkwfTransport _buildTransport(TkwfOptions options) {
     final injected = options.transport;
     if (injected != null) return injected;
-    final transportOptions = TransportOptions(
-      url: options.endpoint,
-      signHandler: options.onSign,
-      onRequest: options.onRequest,
-      onResponse: (res) {
-        options.onResponse?.call(res);
-        final events = res.events;
-        if (events != null && events.isNotEmpty) {
-          _eventBus.dispatch(events);
-        }
-      },
-      retry: options.retry,
-      tenantId: options.tenantId,
-      tenantIdProvider: options.tenantIdProvider,
-      httpClient: options.httpClient,
-    );
+    void onResponse(ResponseContext res) {
+      options.onResponse?.call(res);
+      final events = res.events;
+      if (events != null && events.isNotEmpty) {
+        _eventBus.dispatch(events);
+      }
+    }
+
     switch (options.transportType) {
       case TkwfTransportType.graphql:
-        return GraphQLTransport(transportOptions);
+        return GraphQLTransport(TransportOptions(
+          url: options.endpoint,
+          signHandler: options.onSign,
+          onRequest: options.onRequest,
+          onResponse: onResponse,
+          retry: options.retry,
+          tenantId: options.tenantId,
+          tenantIdProvider: options.tenantIdProvider,
+          httpClient: options.httpClient,
+        ));
       case TkwfTransportType.rest:
-        return TkwfRestTransport(transportOptions);
+        return TkwfRestTransport(TkwfRestTransportOptions(
+          url: options.endpoint,
+          signHandler: options.onSign,
+          onRequest: options.onRequest,
+          onResponse: onResponse,
+          retry: options.retry,
+          tenantId: options.tenantId,
+          tenantIdProvider: options.tenantIdProvider,
+          httpClient: options.httpClient,
+          pathPrefix: options.restPathPrefix,
+          urlMap: options.restUrlMap,
+          restOperations: options.restOperations,
+          restModulePrefixes: options.restModulePrefixes,
+          restPrefixDiagnostics: options.restPrefixDiagnostics,
+          restPrefixManifestPath: options.restPrefixManifestPath,
+          onRestPrefixDrift: options.onRestPrefixDrift,
+        ));
     }
   }
 

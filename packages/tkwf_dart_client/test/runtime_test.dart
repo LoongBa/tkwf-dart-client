@@ -53,47 +53,44 @@ class _EchoQueryBuilder extends QueryBuilderBase<String> {
 }
 
 void main() {
-  group('TkwfRestTransport skeleton', () {
-    test('fails loud on execute without issuing HTTP', () async {
+  group('TkwfRestTransport runtime (v4.10.188 C-1)', () {
+    test(
+        'fails loud on missing metadata without issuing HTTP + rejects non-object response',
+        () async {
       var httpCalls = 0;
-      final transport = TkwfRestTransport(TransportOptions(
+      final transport = TkwfRestTransport(TkwfRestTransportOptions(
         url: 'https://example.test',
         httpClient: MockClient((_) async {
           httpCalls++;
           return http.Response('{}', 200);
         }),
       ));
-      expect(
-        () => transport.execute(const TkwfRequest(
+      await expectLater(
+        transport.execute(const TkwfRequest(
           field: 'listUsers',
           kind: TkwfOperationKind.query,
         )),
         throwsA(
           isA<DomainClientError>()
               .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
-              .having(
-                (e) => e.message,
-                'message',
-                'REST transport is not available in this SDK slice '
-                    '(operation "listUsers"). Configure transportType: '
-                    'TkwfTransportType.graphql or inject a custom TkwfTransport.',
-              ),
+              .having((e) => e.message, 'message',
+                  contains('has no rest metadata')),
         ),
       );
       expect(httpCalls, 0);
       expect(
-        () => transport.parseResponse(<String, dynamic>{}, 200),
+        () => transport.parseResponse(<dynamic>[], 200),
         throwsA(
           isA<DomainClientError>()
               .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
-              .having((e) => e.httpStatus, 'httpStatus', 200)
-              .having((e) => e.message, 'message',
-                  'REST transport is not available in this SDK slice.'),
+              .having((e) => e.httpStatus, 'httpStatus', 200),
         ),
       );
     });
 
-    test('host with transportType.rest fails loud on service calls', () async {
+    test('host with transportType.rest decodes flat REST response via marker',
+        () async {
+      var httpCalls = 0;
       final host = TkwfHost.init(
         storageKey: 'session',
         contracts: TkwfContracts(
@@ -104,17 +101,48 @@ void main() {
           endpoint: 'https://example.test',
           transportType: TkwfTransportType.rest,
           storage: InMemoryStorage(),
+          restPrefixDiagnostics: 'off',
+          httpClient: MockClient((request) async {
+            httpCalls++;
+            expect(request.method, 'GET');
+            expect(request.url.path, '/api/echo');
+            expect(request.url.queryParameters['text'], 'hi');
+            return http.Response('{"value":"hi"}', 200,
+                headers: {'content-type': 'application/json'});
+          }),
+          restOperations: const {
+            'echo': TkwfRestOperationMeta(
+              method: 'GET',
+              route: '/echo',
+              moduleKey: '',
+              moduleDefaultPrefix: '',
+              bindings: [
+                TkwfRestBinding(
+                  name: 'text',
+                  source: 'Query',
+                  wireName: 'text',
+                  isBodyWrapper: false,
+                ),
+              ],
+            ),
+          },
         ),
       );
       await host.bootstrap();
       final service = host.guest.use<_EchoService>();
-      await expectLater(
-        service.echo(),
+      expect(await service.echo(), 'hi');
+      expect(httpCalls, 1);
+      await host.dispose();
+    });
+
+    test('REST endpoint with path fails fast at construction', () {
+      expect(
+        () => TkwfRestTransport(
+            TkwfRestTransportOptions(url: 'https://example.test/graphql')),
         throwsA(isA<DomainClientError>()
             .having((e) => e.code, 'code', TkwfErrorCodes.invalidArgument)
-            .having((e) => e.message, 'message', contains('REST transport'))),
+            .having((e) => e.message, 'message', contains('host root URL'))),
       );
-      await host.dispose();
     });
   });
 
@@ -835,7 +863,7 @@ void main() {
         options: TkwfOptions(
           storage: InMemoryStorage(),
           transport: TkwfRestTransport(
-            const TransportOptions(url: 'https://example.test'),
+            TkwfRestTransportOptions(url: 'https://example.test'),
           ),
         ),
       );
@@ -904,7 +932,8 @@ void main() {
       await host.dispose();
     });
 
-    test('v4.10.185 C-33: queryRaw/mutate/ping accept TkwfCallOptions and forward it',
+    test(
+        'v4.10.185 C-33: queryRaw/mutate/ping accept TkwfCallOptions and forward it',
         () async {
       final transport = _PlainTransport((request) async {
         if (request.field == 'ping') {

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show HandshakeException, SocketException;
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -70,7 +71,7 @@ abstract class BaseHttpTransport extends TkwfTransport {
       String url,
       String method,
       Map<String, String> headers,
-      String? body
+      Object? body
     }) request,
     RequestContext ctx,
   ) async {
@@ -133,14 +134,14 @@ abstract class BaseHttpTransport extends TkwfTransport {
         request.headers['X-Tenant-Id'] = tenantId;
       }
 
-      // ② signHandler — merges extra headers.
+      // ② signHandler — merges extra headers（v4.10.188: multipart payload does not fake a body string）.
       final signHandler = options.signHandler;
       if (signHandler != null) {
         final extra = await signHandler(TkwfSignContext(
           url: request.url,
           method: request.method,
           headers: request.headers,
-          body: request.body,
+          body: request.body is String ? request.body as String : null,
           timestamp: ctx.timestamp,
         ));
         request.headers.addAll(extra);
@@ -197,6 +198,42 @@ abstract class BaseHttpTransport extends TkwfTransport {
         final text = raw.toString().trim();
         return text.isEmpty ? null : text;
     }
+  }
+
+  /// Builds authentication headers (shared by GraphQL/REST transports): trimmed
+  /// credentials; whitespace-only or both X-Session-Key and Authorization fail loud.
+  static Map<String, String> buildAuthHeaders(
+      String? rawSessionKey, String? rawBearerToken) {
+    final rawSession = rawSessionKey ?? '';
+    final rawBearer = rawBearerToken ?? '';
+    final sessionKey = rawSession.trim();
+    final bearerToken = rawBearer.trim();
+    if (rawSession.isNotEmpty && sessionKey.isEmpty) {
+      throw DomainClientError(
+        'X-Session-Key 凭据不能为空白。',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+    if (rawBearer.isNotEmpty && bearerToken.isEmpty) {
+      throw DomainClientError(
+        'Authorization Bearer 凭据不能为空白。',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+    if (sessionKey.isNotEmpty && bearerToken.isNotEmpty) {
+      throw DomainClientError(
+        'X-Session-Key 与 Authorization Bearer 互斥，不能同时提供。',
+        TkwfErrorCodes.invalidArgument,
+      );
+    }
+    final headers = <String, String>{'Content-Type': 'application/json'};
+    if (sessionKey.isNotEmpty) {
+      headers['X-Session-Key'] = sessionKey;
+    }
+    if (bearerToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $bearerToken';
+    }
+    return headers;
   }
 
   /// Parses error envelope fields from a ProblemDetails / JSON error body.
@@ -289,7 +326,7 @@ abstract class BaseHttpTransport extends TkwfTransport {
       String url,
       String method,
       Map<String, String> headers,
-      String? body
+      Object? body
     }) request,
     RequestContext ctx,
     TkwfCancelToken? cancel,
@@ -303,8 +340,32 @@ abstract class BaseHttpTransport extends TkwfTransport {
       final req = http.Request(request.method, uri);
       req.headers.addAll(request.headers);
       final body = request.body;
-      if (body != null && body.isNotEmpty) {
-        req.body = body;
+      if (body is String) {
+        if (body.isNotEmpty) {
+          req.body = body;
+        }
+      } else if (body is TkwfMultipartPayload) {
+        final boundary =
+            '----tkwf${DateTime.now().microsecondsSinceEpoch}${Random().nextInt(0x7fffffff)}';
+        final buffer = BytesBuilder(copy: false);
+        void addText(String text) => buffer.add(utf8.encode(text));
+        for (final entry in body.fields.entries) {
+          addText('--$boundary\r\n');
+          addText(
+              'Content-Disposition: form-data; name="${entry.key}"\r\n\r\n');
+          addText(entry.value);
+          addText('\r\n');
+        }
+        final safeName = body.fileName.replaceAll('"', '\\"');
+        addText('--$boundary\r\n');
+        addText(
+            'Content-Disposition: form-data; name="${body.fieldName}"; filename="$safeName"\r\n');
+        addText(
+            'Content-Type: ${body.contentType ?? 'application/octet-stream'}\r\n\r\n');
+        buffer.add(body.bytes);
+        addText('\r\n--$boundary--\r\n');
+        req.bodyBytes = buffer.toBytes();
+        req.headers['Content-Type'] = 'multipart/form-data; boundary=$boundary';
       }
       final streamed = await _client.send(req);
       return http.Response.fromStream(streamed);
